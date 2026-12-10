@@ -33,7 +33,7 @@ jobs:
         working-directory: android
         run: |
           set -o pipefail
-          gradle compileJpReleaseJavaWithJavac compileEsReleaseJavaWithJavac compileItReleaseJavaWithJavac --no-daemon --console=plain 2>&1 | tee ../build.log
+          gradle compileJpReleaseJavaWithJavac compileEsReleaseJavaWithJavac compileItaReleaseJavaWithJavac --no-daemon --console=plain 2>&1 | tee ../build.log
 
       - name: Signing key
         env:
@@ -77,7 +77,7 @@ jobs:
           mkdir out
           cp android/app/build/outputs/apk/jp/release/app-jp-release.apk out/nihongo.apk
           cp android/app/build/outputs/apk/es/release/app-es-release.apk out/espanol.apk
-          cp android/app/build/outputs/apk/it/release/app-it-release.apk out/italiano.apk
+          cp android/app/build/outputs/apk/ita/release/app-ita-release.apk out/italiano.apk
 
       - name: Publish download
         uses: softprops/action-gh-release@v2
