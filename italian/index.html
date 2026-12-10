@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11141A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Italiano">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon2-192.png">
+<link rel="apple-touch-icon" href="icon2-180.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Italian Speaking Flashcards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one-column phone study app — header, level picker, direction switch, the card, controls under it. Azzurro ink on warm paper, Fraunces for Italian words. */
+:root{
+  --bg:#F3F0EA; --surface:#FFFFFF; --ink:#1C2230; --muted:#5F6573; --line:#DCD8CF;
+  --accent:#1F5FA8; --accent-soft:#DFE9F6; --good:#23775A; --good-soft:#DDF0E7; --bad:#B0402C; --bad-soft:#F7E1DC; --hard:#9A6A12; --casual:#8A5300; --casual-soft:#FBEBCB;
+  --word:"Fraunces",Georgia,"Times New Roman",serif;
+  --ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11141A; --surface:#1A1F28; --ink:#E7EAF0; --muted:#9CA3B0; --line:#2C3340;
+  --accent:#8DB8EC; --accent-soft:#1D2A3D; --good:#5CC79C; --good-soft:#163328; --bad:#EB8A76; --bad-soft:#3A1E1A; --hard:#E2B357; --casual:#EDBB62; --casual-soft:#3B2C12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11141A; --surface:#1A1F28; --ink:#E7EAF0; --muted:#9CA3B0; --line:#2C3340;
+  --accent:#8DB8EC; --accent-soft:#1D2A3D; --good:#5CC79C; --good-soft:#163328; --bad:#EB8A76; --bad-soft:#3A1E1A; --hard:#E2B357; --casual:#EDBB62; --casual-soft:#3B2C12; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.45}
+.app{max-width:520px;margin:0 auto;padding-block:14px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:baseline;gap:8px}
+.brand b{font-family:var(--word);font-size:24px;font-weight:700}
+.brand span{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.counts{display:flex;gap:6px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.pill{padding:3px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.pill strong{color:var(--ink);font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.iconbtn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface)}
+.iconbtn svg{width:20px;height:20px}
+.decks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.decks button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:11.5px;color:var(--muted)}
+.decks b{font-family:var(--word);font-size:19px;font-weight:700;color:var(--ink);line-height:1.2}
+.decks button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.decks button[aria-pressed="true"] b{color:var(--accent)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{padding:9px 6px;border-radius:9px;font-size:14px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:280px;position:relative}
+.tag{position:absolute;top:12px;left:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tag.new{color:var(--accent)}
+.front{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-width:0;padding-top:18px}
+.es{font-family:var(--word);font-weight:700;font-size:clamp(34px,11vw,52px);line-height:1.15;overflow-wrap:anywhere;text-wrap:balance}
+.es.long{font-size:clamp(24px,7vw,32px)}
+.es .art{font-weight:500;color:var(--muted)}
+.en-front{font-size:clamp(24px,7.5vw,34px);font-weight:500;text-wrap:balance}
+.answer{width:100%;border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.answer .pic{font-size:64px;line-height:1.1;margin-bottom:4px;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.answer .es{font-size:30px}
+.answer .en{font-size:20px;font-weight:600;text-wrap:balance}
+.fixarea{display:flex;flex-direction:column;align-items:center}
+#fbBar{align-self:center}
+.fix-btn{margin-top:4px;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px}
+.fix{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-align:left;box-sizing:border-box}
+.fix-kinds{display:flex;flex-wrap:wrap;gap:6px}
+.fix-kinds button{font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.fix-kinds button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.fix-label{font-size:13px;color:var(--muted)}
+.fix input{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.fix-note{margin:0;font-size:12.5px;color:var(--muted)}
+.fix .btn{text-decoration:none;font-size:14px;padding:11px 8px}
+.alts-btn{margin-top:8px;font-size:13.5px;font-weight:500;color:var(--accent);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.alts{display:flex;flex-direction:column;gap:8px;margin-top:6px;width:100%}
+.alts .grp{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+.alts .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);width:100%}
+.chip{font-size:14px;padding:4px 10px;border-radius:8px;background:var(--accent-soft);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.chip.esc{font-family:var(--word);font-size:16px}
+.chip.casual{background:var(--casual-soft);color:var(--casual)}
+.chip small{font-family:var(--ui);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border-radius:4px;border:1px solid currentColor}
+.feedback{font-size:14px;padding:7px 12px;border-radius:10px;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.feedback.ok{background:var(--good-soft);color:var(--good)}
+.feedback.no{background:var(--bad-soft);color:var(--bad)}
+.feedback.info{background:var(--accent-soft);color:var(--accent)}
+.row{display:flex;gap:10px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:500}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn.listening{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.btn:disabled{opacity:.45;cursor:default}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grades button{padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:1px;font-weight:600}
+.grades small{font-weight:400;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.grades button[data-g="0"]{color:var(--bad)} .grades button[data-g="1"]{color:var(--hard)}
+.grades button[data-g="2"]{color:var(--good)} .grades button[data-g="3"]{color:var(--accent)}
+.after{display:flex;flex-direction:column;gap:10px}
+.after .row .btn{padding:16px 10px}
+.next{flex:1.4;font-size:17px;font-weight:600}
+#flip.wrong{color:var(--bad);border-color:var(--bad)}
+#flip.right{color:var(--good);border-color:var(--good)}
+.mark{text-align:center;font-size:13px;color:var(--muted)}
+.mark b{font-weight:600}.mark .ok{color:var(--good)}.mark .no{color:var(--bad)}
+.more summary{font-size:13px;color:var(--muted);cursor:pointer;text-align:center;list-style:none;padding:4px}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary{margin-bottom:8px}
+.walk{border-radius:16px;padding:14px;background:var(--accent-soft);display:flex;flex-direction:column;gap:10px}
+.walk .status{font-size:17px;font-weight:600;color:var(--ink);min-height:1.45em}
+.grace{display:flex;gap:8px}
+#pocket{position:fixed;inset:0;background:#000;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding-bottom:max(40px,env(safe-area-inset-bottom,0px));touch-action:none;user-select:none;-webkit-user-select:none}
+#pocket p{margin:0;color:#262626;font-size:12px;text-align:center}
+.grace .btn{padding:14px 6px;font-size:14px}
+.whelp{font-size:13.5px;color:var(--muted)}
+.whelp ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.whelp p{margin:8px 0 0}
+.whelp b{color:var(--ink);font-weight:600}
+.walkseg{background:var(--surface)}
+.notice{font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.notice strong{color:var(--ink)}
+.settings{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px}
+.settings label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.settings select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.voicerow{display:grid;gap:6px;font-size:14px}
+.vr{display:flex;gap:8px}
+.vr select{flex:1;min-width:0}
+.test{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:500;white-space:nowrap}
+.vnote{margin:0;font-size:12.5px;color:var(--muted)}
+.vnote b{color:var(--ink);font-weight:600}
+.danger{color:var(--bad);font-weight:500;justify-self:start;padding:4px 0}
+.done{text-align:center;color:var(--muted)}
+.done b{display:block;font-family:var(--word);font-size:30px;color:var(--ink);margin-bottom:6px}
+@media (prefers-reduced-motion:no-preference){.btn.listening svg{animation:pulse 1s ease-in-out infinite}}
+@keyframes pulse{50%{transform:scale(1.25)}}
+
+/* ---------- stats screen ---------- */
+.app.stats-open > :not(header):not(#stats){display:none!important}
+#stats{display:flex;flex-direction:column;gap:14px}
+#stats[hidden]{display:none}
+.st-head{display:flex;align-items:center;gap:10px}
+.st-head h2{margin:0;font-size:20px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tile b{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile span{font-size:12.5px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.panel h3{margin:0;font-size:14px;font-weight:600}
+.cap{margin:0;font-size:12.5px;color:var(--muted)}
+.bars{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:120px;border-bottom:1px solid var(--line)}
+.bars button{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0;border-radius:4px 4px 0 0}
+.bars .b{display:block;background:color-mix(in oklab,var(--accent) 55%,var(--surface));border-radius:4px 4px 0 0;min-height:0}
+.bars .b.zero{height:2px!important;background:var(--line)}
+.bars button.today .b{background:var(--accent)}
+.bars button[aria-pressed="true"] .b{outline:2px solid var(--ink);outline-offset:1px}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;font-size:10.5px;color:var(--muted);text-align:center;margin-top:-4px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.s-new{background:var(--line)}
+.s-learn{background:color-mix(in oklab,var(--accent) 30%,var(--surface))}
+.s-known{background:color-mix(in oklab,var(--accent) 62%,var(--surface))}
+.s-master{background:var(--accent)}
+.drow{display:grid;gap:5px}
+.drow .top{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+.drow .top span{color:var(--muted);font-variant-numeric:tabular-nums}
+.pstack{display:flex;gap:2px;height:12px;background:var(--surface)}
+.pstack i{display:block;height:100%;min-width:0}
+.pstack i:first-child{border-radius:4px 0 0 4px}.pstack i:last-child{border-radius:0 4px 4px 0}.pstack i:only-child{border-radius:4px}
+#stDecks{display:grid;gap:12px}
+.due{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.due b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.due span{font-size:12px;color:var(--muted)}
+.tricky{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.tricky .w{font-weight:600}
+.tricky .m{color:var(--muted)}
+.backup{display:grid;gap:8px;font-size:14px}
+.backup .vr .test{flex:1}
+.hbtns{display:flex;gap:6px}
+
+/* keep settings inside the screen: long voice names must not stretch the panel */
+.settings{grid-template-columns:minmax(0,1fr)}
+.settings > *{min-width:0}
+.settings select{max-width:100%;text-overflow:ellipsis}
+.voicerow,.vr,.backup{min-width:0}
+.vr select{width:100%;min-width:0}
+.app{overflow-x:clip}
+
+.rc{display:flex;gap:8px}
+.rc .btn{padding:11px 8px;font-size:14px}
+.rc #rcBtn{flex:1.6}
+.rc #rcBtn.recording{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+
+.en-front.ph{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:clamp(22px,6.5vw,30px)}
+.tw{color:var(--accent);font-weight:700}
+.phnote{font-size:13px;color:var(--muted);font-weight:400}
+.phsingle{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:4px}
+.phans{font-weight:500}
+.phans .tw{font-weight:700}
+.phword{font-size:14px;color:var(--muted)}
+
+.feedback.close{background:var(--accent-soft);color:var(--ink);text-align:left}
+.feedback .fbcmp{display:block;margin-top:4px}
+.feedback .fbl{display:inline-block;min-width:68px;font-size:12px;color:var(--muted)}
+.feedback .dw{color:var(--bad);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.feedback .fbsub{display:block;margin-top:5px;font-size:12.5px;color:var(--muted)}
+#pocket{-webkit-touch-callout:none}
+#pocket.holding p{color:#8a8a8a;transition:color 1.4s linear}
+#pocket.holding::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:100%;background:#3a3a3a;transform-origin:left;animation:pkfill 1.5s linear forwards}
+@keyframes pkfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+
+<div class="app">
+  <header>
+    <div class="brand"><b>Italiano</b><span id="brandSub">A1</span></div>
+    <div class="counts"><span class="pill"><strong id="cDue">0</strong> due</span><span class="pill"><strong id="cNew">0</strong> new</span></div>
+    <div class="hbtns"><button class="iconbtn" id="statsBtn" aria-label="Progress and stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></button>
+    <button class="iconbtn" id="setBtn" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
+  </header>
+
+  <section id="stats" hidden aria-label="Your progress">
+    <div class="st-head"><button class="iconbtn" id="statsBack" aria-label="Back to cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><h2>Your progress</h2></div>
+    <div class="seg" role="group" aria-label="Direction"><button id="stJE" aria-pressed="true"></button><button id="stEJ" aria-pressed="false"></button></div>
+    <div class="tiles">
+      <div class="tile"><b id="stStreak">0</b><span>day streak</span></div>
+      <div class="tile"><b id="stWeek">0</b><span>reviews this week</span></div>
+      <div class="tile"><b id="stAcc">–</b><span>right this week</span></div>
+      <div class="tile"><b id="stKnown">0</b><span>cards learned</span></div>
+    </div>
+    <div class="panel">
+      <h3>Last 14 days</h3>
+      <div class="bars" id="stBars" role="list"></div>
+      <p class="cap" id="stBarInfo">Tap a day to see the details.</p>
+    </div>
+    <div class="panel">
+      <h3>Cards by level</h3>
+      <div class="legend"><span><i class="sw s-new"></i>New</span><span><i class="sw s-learn"></i>Learning</span><span><i class="sw s-known"></i>Known</span><span><i class="sw s-master"></i>Mastered</span></div>
+      <div id="stDecks"></div>
+      <p class="cap">Known: answered right and spaced out to a day or more. Mastered: next review is 3 weeks or more away.</p>
+    </div>
+    <div class="panel">
+      <h3>Coming up</h3>
+      <div class="due" id="stDue"></div>
+    </div>
+    <div class="panel">
+      <h3>Trickiest cards</h3>
+      <ol class="tricky" id="stTricky"></ol>
+    </div>
+  </section>
+
+  <div class="settings" id="settings" hidden>
+    <label>Cards <select id="sTypes"><option value="both">Words and phrases</option><option value="words">Words only</option><option value="phrases">Phrases only</option></select></label>
+    <label>Phrase help <select id="sPhrase"><option value="auto">Automatic</option><option value="always">Always phrases</option><option value="off">Off</option></select></label>
+    <label>Answer checking <select id="sCheck"><option value="lenient">Forgiving</option><option value="strict">Strict</option></select></label>
+    <label id="srModeRow" hidden>Speech recognition <select id="sSrMode"><option value="chrome">Like Chrome</option><option value="search">Short words (voice search)</option></select></label>
+    <label>Scheduling <select id="sAlgo"><option value="fsrs">FSRS (recommended)</option><option value="sm2">Classic (SM-2)</option></select></label>
+    <label>Target memory <select id="sRet"><option value="0.85">85% · fewer reviews</option><option value="0.9">90%</option><option value="0.95">95% · more reviews</option></select></label>
+    <label>New cards per day <select id="sNew"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option><option>50</option><option>100</option><option value="100000">No limit</option></select></label>
+    <p class="vnote" style="margin:-4px 0 4px">Words you already know (<b>Know it</b>, or right first time in walk mode) don’t count towards this.</p>
+    <label>Time to answer (walk mode) <select id="sGap"><option value="4">4 s</option><option value="6">6 s</option><option value="8">8 s</option><option value="10">10 s</option></select></label>
+    <label>Italian voice speed <select id="sRate"><option value="0.7">Slow</option><option value="0.85">Relaxed</option><option value="1">Natural</option></select></label>
+    <label>Play audio when a card appears <select id="sAuto"><option value="1">On</option><option value="0">Off</option></select></label>
+    <div class="voicerow"><label for="sVoiceT">Italian voice</label><div class="vr"><select id="sVoiceT"></select><button class="test" data-test="t">▶ Test</button></div></div>
+    <div class="voicerow"><label for="sVoiceE">English voice</label><div class="vr"><select id="sVoiceE"></select><button class="test" data-test="e">▶ Test</button></div></div>
+    <p class="vnote" id="vNote"></p>
+    <div class="backup">
+      <span class="blabel">Progress backup</span>
+      <div class="vr"><button class="test" id="bkSave">Save backup file</button><button class="test" id="bkRestore">Restore from file</button></div>
+      <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+      <button class="btn primary" id="bkConfirm" hidden>Replace my progress with this backup</button>
+      <p class="vnote" id="bkNote">Save your progress as a file, then restore it after reinstalling, on a new phone, or in the other version of the app.</p>
+    </div>
+    <button class="danger" id="reset">Reset all progress</button>
+  </div>
+
+  <div class="decks" role="group" aria-label="Levels">
+    <button data-deck="a1" aria-pressed="true"><b>A1</b>Beginner</button>
+    <button data-deck="a2" aria-pressed="false"><b>A2</b>Elementary</button>
+    <button data-deck="b1" aria-pressed="false"><b>B1</b>Intermediate</button>
+  </div>
+
+  <div class="seg" role="group" aria-label="Direction">
+    <button id="dJE" aria-pressed="true">Italiano → English</button>
+    <button id="dEJ" aria-pressed="false">English → Italiano</button>
+  </div>
+
+  <div class="card" id="card"></div>
+  <div class="feedback" id="fbBar" hidden></div>
+
+  <div class="row" id="actions">
+    <button class="btn" id="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Play</button>
+    <button class="btn" id="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Speak</button>
+    <button class="btn primary" id="reveal">Show answer</button>
+  </div>
+  <div class="after" id="after" hidden>
+    <div class="row">
+      <button class="btn" id="flip"></button>
+      <button class="btn primary next" id="next">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="mark" id="mark"></div>
+    <div class="rc" id="rcRow">
+      <button class="btn" id="hearAgain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Hear again</span></button>
+      <button class="btn" id="rcBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>Record &amp; compare</span></button>
+      <button class="btn" id="rcMine" hidden>▶ Mine</button>
+      <button class="btn" id="rcNative" hidden>▶ Native</button>
+    </div>
+    <details class="more"><summary>Rate it yourself</summary><div class="grades" id="grades"></div></details>
+    <div id="fixArea" class="fixarea"></div>
+  </div>
+
+  <div class="walk">
+    <div class="status" id="wStatus">Walk mode</div>
+    <div class="seg walkseg" id="walkModes" role="group" aria-label="Walk mode type">
+      <button id="wmSpeak" aria-pressed="true">Speak answers</button>
+      <button id="wmListen" aria-pressed="false">Listen only</button>
+    </div>
+    <div id="wHelp" class="whelp"></div>
+    <div class="grace" id="grace" hidden></div>
+    <button class="btn primary" id="walkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.6"/><path d="M10 21l2-6-2.5-2.5L11 8l4 3 3 1M9.5 12.5L7 14M12 15l3 2 1 4"/></svg><span>Start walk mode</span></button>
+    <button class="btn" id="pocketBtn" hidden>Black screen (pocket mode)</button>
+  </div>
+  <div id="pocket" hidden><p id="pocketStatus"></p><p>Hold anywhere for a second and a half to show the screen</p></div>
+
+  <div class="notice" id="micNote" hidden></div>
+</div>
+
+<script>
+const DATA={"a1w":[["io","I",[],["me"],"🙋",["[Io] sono di Londra.","[I] am from London."]],["tu","you (informal)",[],["you"],"👉",["[Tu] parli inglese?","Do [you] speak English?"]],["Lei","you (formal)",[],[],"🤝",["[Lei] è il professore?","Are [you] the teacher?"]],["lui","he",[],[],"👨",["[Lui] lavora in banca.","[He] works in a bank."]],["lei","she",[],[],"👩",["[Lei] abita a Roma.","[She] lives in Rome."]],["noi","we",[],[],"👥",["[Noi] andiamo al mare.","[We] are going to the seaside."]],["voi","you (plural)",[],["you all","you guys"],"👥",["[Voi] siete italiani?","Are [you] Italian?"]],["loro","they",[],[],"👥",["[Loro] sono miei amici.","[They] are my friends."]],["l'uomo","man",["il signore"],["gentleman"],"👨",["L'[uomo] porta un cappello.","The [man] is wearing a hat."]],["la donna","woman",["la signora"],["lady"],"👩",["La [donna] è nel negozio.","The [woman] is in the shop."]],["il bambino","child; little boy",["il bimbo"],["kid"],"👦",["Il [bambino] gioca nel parco.","The [child] is playing in the park."]],["la bambina","little girl",["la bimba"],["kid"],"👧",["La [bambina] ha sei anni.","The [little girl] is six years old."]],["il ragazzo","boy; young man; boyfriend",[],["lad","guy"],"👦",["Il [ragazzo] è molto alto.","The [boy] is very tall."]],["la ragazza","girl; young woman; girlfriend",[],[],"👧",["La [ragazza] parla tre lingue.","The [girl] speaks three languages."]],["la gente","people",["le persone"],[],"👥",["C'è molta [gente] in strada.","There are a lot of [people] in the street."]],["la persona","person",[],[],"🧑",["È una [persona] molto gentile.","He's a very kind [person]."]],["la famiglia","family",[],[],"👨‍👩‍👧"],["il padre","father",["~il papà","~il babbo"],["dad"],"👨",["Mio [padre] fa il medico.","My [father] is a doctor."]],["la madre","mother",["~la mamma"],["mum","mom"],"👩",["Mia [madre] cucina molto bene.","My [mother] cooks very well."]],["i genitori","parents",[],[],"👨‍👩‍👧"],["il figlio","son",[],[],"👦",["Mio [figlio] ha dieci anni.","My [son] is ten."]],["la figlia","daughter",[],[],"👧",["Mia [figlia] studia a Milano.","My [daughter] studies in Milan."]],["il fratello","brother",[],[],"👦"],["la sorella","sister",[],[],"👧",["Mia [sorella] abita a Napoli.","My [sister] lives in Naples."]],["il nonno","grandfather",[],["grandad","grandpa"],"👴",["Il [nonno] legge il giornale.","[Grandad] is reading the paper."]],["la nonna","grandmother",[],["grandma","granny"],"👵",["La [nonna] fa la pasta.","[Grandma] is making pasta."]],["il marito","husband",[],[],"🤵",["Suo [marito] è italiano.","Her [husband] is Italian."]],["la moglie","wife",[],[],"👰",["Mia [moglie] lavora in ospedale.","My [wife] works in a hospital."]],["l'amico","friend (male)",[],["mate","pal"],"🧑‍🤝‍🧑",["Il mio [amico] si chiama Marco.","My [friend] is called Marco."]],["l'amica","friend (female)",[],[],"🧑‍🤝‍🧑",["La mia [amica] è di Firenze.","My [friend] is from Florence."]],["il nome","name; first name",[],[],"📛",["Qual è il tuo [nome]?","What's your [name]?"]],["il cognome","surname",[],["last name","family name"],"📛",["Il mio [cognome] è Rossi.","My [surname] is Rossi."]],["l'età","age",[],[],"🎂",["Non conosco la sua [età].","I don't know her [age]."]],["l'indirizzo","address",[],[],"🏠"],["il numero di telefono","phone number",["il numero"],[],"📞"],["il telefono","telephone; phone",[],[],"☎️"],["il cellulare","mobile phone",["il telefonino"],["cell phone","mobile"],"📱"],["la casa","house; home",[],[],"🏠",["La mia [casa] è piccola.","My [house] is small."]],["l'appartamento","flat; apartment",[],[],"🏢"],["la camera","room; bedroom",["la stanza"],[],"🛏️",["La [camera] ha due letti.","The [room] has two beds."]],["la cucina","kitchen; cooking",[],[],"🍳",["La [cucina] è molto grande.","The [kitchen] is very big."]],["il bagno","bathroom; toilet; bath",[],[],"🛁",["Il [bagno] è a destra.","The [bathroom] is on the right."]],["il soggiorno","living room",["il salotto"],["lounge","sitting room"],"🛋️"],["la porta","door",[],[],"🚪",["Chiudi la [porta], per favore.","Close the [door], please."]],["la finestra","window",[],[],"🪟"],["il letto","bed",[],[],"🛏️",["Il [letto] è comodo.","The [bed] is comfortable."]],["il tavolo","table",["la tavola"],[],"🍽️",["Il pane è sul [tavolo].","The bread is on the [table]."]],["la sedia","chair",[],[],"🪑",["Prendi una [sedia].","Take a [chair]."]],["la chiave","key",[],[],"🔑",["Non trovo la [chiave].","I can't find the [key]."]],["la scuola","school",[],[],"🏫",["La [scuola] comincia alle otto.","[School] starts at eight."]],["l'università","university",[],["college"],"🎓"],["la classe","class; classroom",[],[],"🧑‍🏫",["Siamo venti nella [classe].","There are twenty of us in the [class]."]],["il professore","teacher (male); professor",["il maestro","~il prof"],[],"🧑‍🏫"],["la professoressa","teacher (female); professor",["la maestra","~la prof"],[],"👩‍🏫"],["lo studente","student (male)",[],[],"🧑‍🎓"],["la studentessa","student (female)",[],[],"👩‍🎓"],["il libro","book",[],[],"📕",["Questo [libro] è interessante.","This [book] is interesting."]],["il quaderno","exercise book; notebook",[],[],"📓"],["la penna","pen",[],[],"🖊️",["Hai una [penna]?","Have you got a [pen]?"]],["la matita","pencil",[],[],"✏️",["Scrivo con la [matita].","I write with a [pencil]."]],["la lezione","lesson",[],[],"📖",["La [lezione] finisce alle undici.","The [lesson] ends at eleven."]],["la parola","word",[],[],"🔤",["Non conosco questa [parola].","I don't know this [word]."]],["la lingua","language; tongue",[],[],"👅",["L'italiano è una bella [lingua].","Italian is a beautiful [language]."]],["l'italiano","Italian (language)",[],[],"🇮🇹"],["l'inglese","English (language)",[],[],"🇬🇧",["Parlo [inglese] e italiano.","I speak [English] and Italian."]],["il lavoro","work; job",[],[],"💼",["Il mio [lavoro] è interessante.","My [job] is interesting."]],["l'ufficio","office",[],[],"🏢",["Sono in [ufficio] fino alle sei.","I'm at the [office] until six."]],["il medico","doctor",["il dottore","la dottoressa"],[],"🩺",["Devo andare dal [medico].","I have to go to the [doctor]."]],["il cameriere","waiter",["la cameriera"],["waitress"],"🧑‍🍳"],["la città","city; town",[],[],"🏙️",["Roma è una [città] bellissima.","Rome is a beautiful [city]."]],["il paese","country; village",[],[],"🏘️",["Il mio [paese] è molto piccolo.","My [village] is very small."]],["la strada","road; street",["la via"],[],"🛣️",["La [strada] è chiusa.","The [road] is closed."]],["la piazza","square (in a town)",[],[],"⛲",["Ci vediamo in [piazza].","See you in the [square]."]],["il negozio","shop",[],["store"],"🏪",["Il [negozio] apre alle nove.","The [shop] opens at nine."]],["il supermercato","supermarket",[],[],"🛒"],["il mercato","market",[],[],"🧺",["Compro la frutta al [mercato].","I buy fruit at the [market]."]],["la banca","bank",[],[],"🏦",["La [banca] è chiusa oggi.","The [bank] is closed today."]],["l'ospedale","hospital",[],[],"🏥"],["la farmacia","chemist's; pharmacy",[],["drugstore"],"💊"],["la stazione","station",[],[],"🚉"],["l'aeroporto","airport",[],[],"✈️"],["l'albergo","hotel",["l'hotel"],[],"🏨",["L'[albergo] è vicino alla stazione.","The [hotel] is near the station."]],["il ristorante","restaurant",[],[],"🍽️"],["il bar","café; bar",["il caffè"],[],"☕",["Prendiamo un caffè al [bar].","Let's have a coffee at the [café]."]],["la chiesa","church",[],[],"⛪",["La [chiesa] è molto antica.","The [church] is very old."]],["il museo","museum",[],[],"🏛️",["Il [museo] è chiuso il lunedì.","The [museum] is closed on Mondays."]],["il parco","park",[],[],"🌳",["Andiamo al [parco].","Let's go to the [park]."]],["la spiaggia","beach",[],[],"🏖️"],["il mare","sea",[],[],"🌊",["D'estate andiamo al [mare].","In summer we go to the [seaside]."]],["la montagna","mountain",[],[],"⛰️"],["il treno","train",[],[],"🚆",["Il [treno] parte alle tre.","The [train] leaves at three."]],["l'autobus","bus",["il bus","il pullman"],["coach"],"🚌",["Prendo l'[autobus] per andare al lavoro.","I take the [bus] to work."]],["la macchina","car",["l'auto","l'automobile"],[],"🚗"],["la bicicletta","bicycle",["~la bici"],["bike"],"🚲"],["l'aereo","plane",[],["airplane"],"✈️",["L'[aereo] arriva a mezzogiorno.","The [plane] arrives at midday."]],["il biglietto","ticket",[],[],"🎫"],["la valigia","suitcase",[],[],"🧳",["La mia [valigia] è pesante.","My [suitcase] is heavy."]],["il cibo","food",["il mangiare"],[],"🍲",["Il [cibo] italiano è buonissimo.","Italian [food] is delicious."]],["l'acqua","water",[],[],"💧",["Vorrei un bicchiere d'[acqua].","I'd like a glass of [water]."]],["il caffè","coffee",[],[],"☕",["Prendo un [caffè], grazie.","I'll have a [coffee], thanks."]],["il tè","tea",[],[],"🍵",["Preferisco il [tè] al caffè.","I prefer [tea] to coffee."]],["il latte","milk",[],[],"🥛",["Il [latte] è nel frigo.","The [milk] is in the fridge."]],["il vino","wine",[],[],"🍷",["Un bicchiere di [vino] rosso, per favore.","A glass of red [wine], please."]],["la birra","beer",[],[],"🍺",["Una [birra] piccola, per favore.","A small [beer], please."]],["il succo","juice",["il succo di frutta"],[],"🧃",["Un [succo] d'arancia, per favore.","An orange [juice], please."]],["il pane","bread",[],[],"🍞",["Compro il [pane] ogni mattina.","I buy [bread] every morning."]],["il formaggio","cheese",[],[],"🧀"],["il burro","butter",[],[],"🧈",["Pane e [burro], per favore.","Bread and [butter], please."]],["l'uovo","egg",[],[],"🥚",["Mangio un [uovo] a colazione.","I eat an [egg] for breakfast."]],["la carne","meat",[],[],"🥩",["Non mangio la [carne].","I don't eat [meat]."]],["il pollo","chicken",[],[],"🍗",["Stasera mangiamo [pollo].","Tonight we're having [chicken]."]],["il pesce","fish",[],[],"🐟",["Il [pesce] è fresco oggi.","The [fish] is fresh today."]],["il prosciutto","ham",[],[],"🍖"],["la pasta","pasta",[],[],"🍝",["Mangio la [pasta] tutti i giorni.","I eat [pasta] every day."]],["la pizza","pizza",[],[],"🍕",["Ordiniamo una [pizza]?","Shall we order a [pizza]?"]],["il riso","rice",[],[],"🍚",["Mi piace il [riso].","I like [rice]."]],["la frutta","fruit",[],[],"🍎",["Mangio molta [frutta].","I eat a lot of [fruit]."]],["la mela","apple",[],[],"🍎",["Vuoi una [mela]?","Do you want an [apple]?"]],["l'arancia","orange (fruit)",[],[],"🍊",["Questa [arancia] è dolce.","This [orange] is sweet."]],["la banana","banana",[],[],"🍌",["Mangio una [banana] dopo lo sport.","I eat a [banana] after sport."]],["la verdura","vegetables",["le verdure"],["veg","veggies"],"🥦",["La [verdura] fa bene.","[Vegetables] are good for you."]],["l'insalata","salad; lettuce",[],[],"🥗"],["la patata","potato",[],[],"🥔",["Una [patata] grande, per favore.","A big [potato], please."]],["il pomodoro","tomato",[],[],"🍅"],["lo zucchero","sugar",[],[],"🍬"],["il sale","salt",[],[],"🧂",["Mi passi il [sale]?","Can you pass me the [salt]?"]],["la colazione","breakfast",[],[],"🥐"],["il pranzo","lunch",[],[],"🥪",["Il [pranzo] è all'una.","[Lunch] is at one."]],["la cena","dinner; supper",[],[],"🍽️",["La [cena] è pronta.","[Dinner] is ready."]],["il bicchiere","glass (for drinking)",[],[],"🥛"],["la tazza","cup; mug",[],[],"☕",["Una [tazza] di tè, per favore.","A [cup] of tea, please."]],["il piatto","plate; dish",[],[],"🍽️",["Il [piatto] è caldo.","The [plate] is hot."]],["la forchetta","fork",[],[],"🍴"],["il coltello","knife",[],[],"🔪"],["il cucchiaio","spoon",[],[],"🥄"],["il conto","bill; check",[],[],"🧾",["Posso avere il [conto]?","Can I have the [bill]?"]],["i soldi","money",["il denaro"],[],"💶",["Non ho [soldi].","I haven't got any [money]."]],["l'euro","euro",["gli euro"],[],"💶",["Costa un [euro].","It costs one [euro]."]],["il giorno","day",["la giornata"],[],"📅",["Che [giorno] è oggi?","What [day] is it today?"]],["la notte","night",[],[],"🌙",["Di [notte] fa freddo.","It's cold at [night]."]],["la mattina","morning",["il mattino"],[],"🌅",["La [mattina] bevo un caffè.","In the [morning] I drink a coffee."]],["il pomeriggio","afternoon",[],[],"🌇"],["la sera","evening",[],[],"🌆",["La [sera] guardo la TV.","In the [evening] I watch TV."]],["la settimana","week",[],[],"🗓️"],["il mese","month",[],[],"🗓️",["Il [mese] prossimo vado in Italia.","Next [month] I'm going to Italy."]],["l'anno","year",[],[],"📅",["Quest'[anno] studio l'italiano.","This [year] I'm studying Italian."]],["l'ora","hour; time (o'clock)",[],[],"🕒",["Il film dura un'[ora].","The film lasts an [hour]."]],["il minuto","minute",[],[],"⏱️",["Aspetta un [minuto]!","Wait a [minute]!"]],["oggi","today",[],[],"📅",["[Oggi] fa caldo.","It's hot [today]."]],["domani","tomorrow",[],[],"📅",["Ci vediamo [domani].","See you [tomorrow]."]],["ieri","yesterday",[],[],"📅",["[Ieri] sono andato al cinema.","[Yesterday] I went to the cinema."]],["adesso","now",["ora"],["right now"],"⏰",["[Adesso] non posso.","I can't [now]."]],["sempre","always",[],[],"🔁",["Arrivi [sempre] tardi.","You [always] arrive late."]],["mai","never; ever",[],[],"🚫",["Non bevo [mai] il caffè.","I [never] drink coffee."]],["spesso","often",[],[],"🔁",["Vado [spesso] al cinema.","I [often] go to the cinema."]],["lunedì","Monday",[],[],"📅",["[Lunedì] ho un esame.","On [Monday] I have an exam."]],["martedì","Tuesday",[],[],"📅",["Ci vediamo [martedì].","See you on [Tuesday]."]],["mercoledì","Wednesday",[],[],"📅"],["giovedì","Thursday",[],[],"📅",["Il [giovedì] vado in palestra.","On [Thursdays] I go to the gym."]],["venerdì","Friday",[],[],"📅",["[Venerdì] sera usciamo.","On [Friday] evening we're going out."]],["sabato","Saturday",[],[],"📅",["[Sabato] non lavoro.","I don't work on [Saturday]."]],["domenica","Sunday",[],[],"📅"],["gennaio","January",[],[],"❄️",["A [gennaio] fa freddo.","It's cold in [January]."]],["febbraio","February",[],[],"❄️"],["marzo","March",[],[],"🌱",["Il mio compleanno è a [marzo].","My birthday is in [March]."]],["aprile","April",[],[],"🌷",["Ad [aprile] piove spesso.","It often rains in [April]."]],["maggio","May",[],[],"🌼",["A [maggio] vado a Roma.","In [May] I'm going to Rome."]],["giugno","June",[],[],"☀️",["La scuola finisce a [giugno].","School finishes in [June]."]],["luglio","July",[],[],"☀️",["A [luglio] andiamo al mare.","In [July] we go to the seaside."]],["agosto","August",[],[],"🏖️",["Ad [agosto] fa molto caldo.","It's very hot in [August]."]],["settembre","September",[],[],"🍂"],["ottobre","October",[],[],"🍂",["Torno a [ottobre].","I'm coming back in [October]."]],["novembre","November",[],[],"🍁"],["dicembre","December",[],[],"🎄"],["uno","one",[],["1"],"1️⃣",["Ne ho solo [uno].","I only have [one]."]],["due","two",[],["2"],"2️⃣",["Ho [due] fratelli.","I have [two] brothers."]],["tre","three",[],["3"],"3️⃣",["Sono le [tre].","It's [three] o'clock."]],["quattro","four",[],["4"],"4️⃣",["Siamo in [quattro].","There are [four] of us."]],["cinque","five",[],["5"],"5️⃣",["Il treno parte alle [cinque].","The train leaves at [five]."]],["sei","six",[],["6"],"6️⃣",["Mio figlio ha [sei] anni.","My son is [six]."]],["sette","seven",[],["7"],"7️⃣",["Lavoro [sette] ore al giorno.","I work [seven] hours a day."]],["otto","eight",[],["8"],"8️⃣",["Mi alzo alle [otto].","I get up at [eight]."]],["nove","nine",[],["9"],"9️⃣",["Il negozio apre alle [nove].","The shop opens at [nine]."]],["dieci","ten",[],["10"],"🔟",["Costa [dieci] euro.","It costs [ten] euros."]],["undici","eleven",[],["11"],"🔢",["Mia figlia ha [undici] anni.","My daughter is [eleven]."]],["dodici","twelve",[],["12"],"🔢",["Compro [dodici] uova.","I'm buying [twelve] eggs."]],["venti","twenty",[],["20"],"🔢",["Ho [venti] anni.","I'm [twenty]."]],["trenta","thirty",[],["30"],"🔢",["Aspetto da [trenta] minuti.","I've been waiting for [thirty] minutes."]],["cinquanta","fifty",[],["50"],"🔢"],["cento","a hundred",["100"],["one hundred","100"],"💯",["Costa [cento] euro.","It costs [a hundred] euros."]],["mille","a thousand",["1000"],["one thousand","1000"],"🔢",["Costa [mille] euro.","It costs [a thousand] euros."]],["il colore","colour",[],["color"],"🎨",["Di che [colore] è?","What [colour] is it?"]],["rosso","red",["rossa"],[],"🔴",["La mia macchina è [rossa].","My car is [red]."]],["blu","blue",["azzurro","azzurra"],[],"🔵",["Ho gli occhi [blu].","I have [blue] eyes."]],["verde","green",[],[],"🟢",["La porta è [verde].","The door is [green]."]],["giallo","yellow",["gialla"],[],"🟡",["Il limone è [giallo].","The lemon is [yellow]."]],["nero","black",["nera"],[],"⚫",["Ho un gatto [nero].","I have a [black] cat."]],["bianco","white",["bianca"],[],"⚪",["Un bicchiere di vino [bianco].","A glass of [white] wine."]],["grande","big; large",[],[],"🐘",["La casa è molto [grande].","The house is very [big]."]],["piccolo","small; little",["piccola"],[],"🐭",["Ho un cane [piccolo].","I have a [small] dog."]],["nuovo","new",["nuova"],[],"✨",["Ho un telefono [nuovo].","I've got a [new] phone."]],["vecchio","old",["vecchia"],[],"🏚️",["Questa macchina è [vecchia].","This car is [old]."]],["giovane","young",[],[],"🧒",["Mia madre è ancora [giovane].","My mother is still [young]."]],["bello","beautiful; nice",["bella"],["lovely","handsome"],"🌸",["Che [bella] giornata!","What a [beautiful] day!"]],["brutto","ugly; bad",["brutta"],[],"👹",["Oggi fa [brutto] tempo.","The weather is [bad] today."]],["buono","good; tasty",["buona"],[],"👍",["Questo gelato è molto [buono].","This ice cream is really [good]."]],["cattivo","bad; naughty",["cattiva"],[],"👎",["Il cane non è [cattivo].","The dog isn't [nasty]."]],["alto","tall; high",["alta"],[],"🦒",["Mio fratello è molto [alto].","My brother is very [tall]."]],["basso","short; low",["bassa"],[],"📏",["Sono [bassa] come mia madre.","I'm [short] like my mother."]],["caldo","hot; warm",["calda"],[],"🔥",["Il caffè è troppo [caldo].","The coffee is too [hot]."]],["freddo","cold",["fredda"],[],"🧊",["L'acqua è [fredda].","The water is [cold]."]],["facile","easy",[],[],"✅",["L'esame è [facile].","The exam is [easy]."]],["difficile","difficult; hard",[],[],"🧩"],["caro","expensive; dear",["cara"],[],"💸",["Questo ristorante è [caro].","This restaurant is [expensive]."]],["felice","happy",["contento","contenta"],[],"😄",["Sono molto [felice] oggi.","I'm very [happy] today."]],["triste","sad",[],[],"😢",["Perché sei [triste]?","Why are you [sad]?"]],["stanco","tired",["stanca"],[],"😮‍💨",["Sono [stanco] dopo il lavoro.","I'm [tired] after work."]],["pronto","ready",["pronta"],[],"✅",["La cena è [pronta].","Dinner is [ready]."]],["aperto","open",["aperta"],[],"🔓",["Il negozio è [aperto].","The shop is [open]."]],["chiuso","closed; shut",["chiusa"],[],"🔒",["Il museo è [chiuso] oggi.","The museum is [closed] today."]],["qui","here",["qua"],[],"📍",["Abito [qui] vicino.","I live near [here]."]],["lì","there",["là"],[],"👉",["Il bagno è [lì].","The bathroom is over [there]."]],["molto","very; a lot",["tanto"],[],"➕",["Ti ringrazio [molto].","Thank you [very much]."]],["poco","little; not much",[],[],"🤏",["Mangio [poco] la sera.","I eat [little] in the evening."]],["bene","well; fine",[],[],"👍",["Parli [bene] l'italiano!","You speak Italian [well]!"]],["male","badly; bad",[],[],"👎",["Dormo [male].","I sleep [badly]."]],["anche","also; too",[],[],"➕",["Vengo [anche] io.","I'm coming [too]."]],["ma","but",["però"],[],"↔️",["È caro, [ma] è buono.","It's expensive, [but] it's good."]],["e","and",[],[],"➕",["Pane [e] formaggio.","Bread [and] cheese."]],["o","or",["oppure"],[],"🔀",["Caffè [o] tè?","Coffee [or] tea?"]],["perché","why; because",[],[],"❓",["[Perché] studi l'italiano?","[Why] are you studying Italian?"]],["sì","yes",[],[],"✅",["[Sì], grazie.","[Yes], thanks."]],["no","no",[],[],"❌",["[No], grazie.","[No], thanks."]],["grazie","thank you; thanks",["grazie mille"],["thanks a lot"],"🙏",["[Grazie] di tutto.","[Thank you] for everything."]],["per favore","please",["per piacere","per cortesia"],[],"🙏"],["scusa","sorry; excuse me (informal)",["scusami"],[],"🙇",["[Scusa], non ho capito.","[Sorry], I didn't understand."]],["scusi","excuse me (formal); sorry",["mi scusi"],[],"🙇",["[Scusi], dov'è la stazione?","[Excuse me], where's the station?"]],["ciao","hi; bye (informal)",[],[],"👋",["[Ciao], come stai?","[Hi], how are you?"]],["arrivederci","goodbye",["~ciao","arrivederLa"],[],"👋"],["chi","who",[],[],"❓",["[Chi] è quella ragazza?","[Who] is that girl?"]],["che cosa","what",["cosa","~che"],[],"❓"],["dove","where",[],[],"📍",["[Dove] abiti?","[Where] do you live?"]],["quando","when",[],[],"⏰",["[Quando] parti?","[When] are you leaving?"]],["come","how; like",[],[],"❓",["[Come] stai?","[How] are you?"]],["quanto","how much; how many",["quanti","quanta","quante"],[],"🔢",["[Quanto] costa?","[How much] is it?"]],["quale","which",["qual"],[],"❓",["[Quale] preferisci?","[Which] one do you prefer?"]],["essere","to be",[],[],"🟰",["Voglio [essere] medico.","I want [to be] a doctor."]],["avere","to have",[],[],"🤲",["Vorrei [avere] un cane.","I'd like [to have] a dog."]],["fare","to do; to make",[],[],"🛠️",["Che cosa vuoi [fare] stasera?","What do you want [to do] tonight?"]],["andare","to go",[],[],"🚶",["Devo [andare] a casa.","I have [to go] home."]],["venire","to come",[],[],"👋",["Vuoi [venire] con me?","Do you want [to come] with me?"]],["stare","to stay; to be (how you are)",[],[],"🧍",["Preferisco [stare] a casa.","I prefer [to stay] at home."]],["parlare","to speak; to talk",[],[],"🗣️",["Mi piace [parlare] italiano.","I like [to speak] Italian."]],["mangiare","to eat",[],[],"🍽️"],["bere","to drink",[],[],"🥤",["Vuoi [bere] qualcosa?","Do you want [to drink] something?"]],["dormire","to sleep",[],[],"😴",["Ho bisogno di [dormire].","I need [to sleep]."]],["lavorare","to work",[],[],"💼"],["studiare","to study",[],[],"📚"],["abitare","to live (somewhere)",["vivere"],[],"🏠",["Vorrei [abitare] in Italia.","I'd like [to live] in Italy."]],["leggere","to read",[],[],"📖",["Mi piace [leggere] a letto.","I like [to read] in bed."]],["scrivere","to write",[],[],"✍️"],["ascoltare","to listen (to)",[],[],"👂"],["guardare","to look at; to watch",[],[],"👀"],["vedere","to see",[],[],"👁️",["Voglio [vedere] il Colosseo.","I want [to see] the Colosseum."]],["sentire","to hear; to feel",[],[],"👂",["Non riesco a [sentire] niente.","I can't [hear] anything."]],["capire","to understand",[],[],"💡",["È difficile [capire] il dialetto.","It's hard [to understand] the dialect."]],["sapere","to know (a fact); to know how to",[],[],"🧠",["Vorrei [sapere] la verità.","I'd like [to know] the truth."]],["conoscere","to know (a person or place); to meet",[],[],"🤝"],["volere","to want",[],[],"🙋",["Ho rotto il bicchiere senza [volere].","I broke the glass without [meaning] to."]],["potere","can; to be able to",[],[],"💪",["Spero di [potere] venire.","I hope [to be able] to come."]],["dovere","must; to have to",[],[],"☝️",["Odio [dovere] alzarmi presto.","I hate [having to] get up early."]],["comprare","to buy",[],[],"🛍️"],["pagare","to pay",[],[],"💳",["Posso [pagare] con la carta?","Can I [pay] by card?"]],["aprire","to open",[],[],"🔓",["Puoi [aprire] la finestra?","Can you [open] the window?"]],["chiudere","to close; to shut",[],[],"🔒"],["prendere","to take; to have (food or drink)",[],[],"✋"],["dare","to give",[],[],"🎁",["Mi puoi [dare] una mano?","Can you [give] me a hand?"]],["dire","to say; to tell",[],[],"💬",["Ti devo [dire] una cosa.","I need [to tell] you something."]],["chiamare","to call",[],[],"📞"],["chiamarsi","to be called (your name)",[],[],"📛"],["aspettare","to wait (for)",[],[],"⏳"],["cercare","to look for",[],[],"🔍",["Devo [cercare] un lavoro.","I have [to look for] a job."]],["trovare","to find",[],[],"🔎",["Non riesco a [trovare] le chiavi.","I can't [find] the keys."]],["arrivare","to arrive",[],[],"🛬"],["partire","to leave (on a journey)",[],[],"🛫",["Domani dobbiamo [partire] presto.","Tomorrow we have [to leave] early."]],["tornare","to come back; to go back",[],[],"↩️",["Voglio [tornare] in Italia.","I want [to go back] to Italy."]],["uscire","to go out",[],[],"🚪",["Stasera voglio [uscire].","Tonight I want [to go out]."]],["entrare","to go in; to come in",[],[],"🚪",["Posso [entrare]?","May I [come in]?"]],["cucinare","to cook",[],[],"🍳"],["giocare","to play (a game or sport)",[],[],"⚽",["I bambini vogliono [giocare].","The children want [to play]."]],["piacere","to be liked (mi piace = I like)",[],[],"👍",["Mi [piace] la pizza.","I [like] pizza."]],["amare","to love",[],[],"❤️",["È bello [amare] qualcuno.","It's lovely [to love] someone."]],["il cane","dog",[],[],"🐕",["Il mio [cane] si chiama Fido.","My [dog] is called Fido."]],["il gatto","cat",[],[],"🐈",["Il [gatto] dorme sul divano.","The [cat] is sleeping on the sofa."]],["l'animale","animal",[],[],"🐾",["Il cane è il mio [animale] preferito.","The dog is my favourite [animal]."]],["il tempo","weather; time",[],[],"⛅",["Che [tempo] fa oggi?","What's the [weather] like today?"]],["il sole","sun",[],[],"☀️",["Oggi c'è il [sole].","The [sun] is out today."]],["la pioggia","rain",[],[],"🌧️",["Non mi piace la [pioggia].","I don't like the [rain]."]],["la neve","snow",[],[],"❄️",["In montagna c'è la [neve].","There's [snow] in the mountains."]],["il vento","wind",[],[],"💨",["C'è molto [vento] oggi.","There's a lot of [wind] today."]],["l'estate","summer",[],[],"☀️",["D'[estate] fa caldo.","It's hot in [summer]."]],["l'inverno","winter",[],[],"❄️",["L'[inverno] è lungo.","[Winter] is long."]],["la primavera","spring (season)",[],[],"🌸"],["l'autunno","autumn",[],["fall"],"🍂",["In [autunno] cadono le foglie.","In [autumn] the leaves fall."]],["il corpo","body",[],[],"🧍",["Il nuoto fa bene al [corpo].","Swimming is good for the [body]."]],["la testa","head",[],[],"🙂",["Mi fa male la [testa].","My [head] hurts."]],["l'occhio","eye",[],[],"👁️",["Ho qualcosa nell'[occhio].","I've got something in my [eye]."]],["la bocca","mouth",[],[],"👄",["Non parlare con la [bocca] piena.","Don't talk with your [mouth] full."]],["la mano","hand",[],[],"✋",["Dammi la [mano].","Give me your [hand]."]],["il piede","foot",[],[],"🦶",["Mi fa male il [piede].","My [foot] hurts."]],["i vestiti","clothes",[],[],"👕",["Metto i [vestiti] in valigia.","I'm putting my [clothes] in the suitcase."]],["la maglietta","T-shirt",[],[],"👕"],["i pantaloni","trousers",[],["pants"],"👖"],["le scarpe","shoes",[],[],"👟",["Queste [scarpe] sono nuove.","These [shoes] are new."]],["la borsa","bag; handbag",[],[],"👜",["Ho perso la [borsa].","I've lost my [bag]."]],["il film","film; movie",[],[],"🎬",["Il [film] comincia alle nove.","The [film] starts at nine."]],["la musica","music",[],[],"🎵",["Ascolto [musica] in macchina.","I listen to [music] in the car."]],["lo sport","sport",[],[],"⚽",["Faccio [sport] tre volte a settimana.","I do [sport] three times a week."]],["la festa","party; holiday",[],[],"🎉",["Sabato c'è una [festa].","There's a [party] on Saturday."]],["il regalo","present; gift",[],[],"🎁",["Questo [regalo] è per te.","This [present] is for you."]],["le vacanze","holidays; vacation",["la vacanza"],[],"🏖️",["Dove vai in [vacanza]?","Where are you going on [holiday]?"]]],"a1p":[["buongiorno","good morning; hello",[],[],"🌅"],["buonasera","good evening; good afternoon",[],[],"🌇"],["buonanotte","good night",[],[],"🌙"],["Come stai?","how are you? (informal)",["come va?","tutto bene?"],["how's it going"],"🙂"],["Come sta?","how are you? (formal)",["come sta Lei?"],["how are you"],"🙂"],["Come va?","how's it going?",["come stai?","tutto bene?"],["how are things"],"🙂"],["Sto bene, grazie.","I'm fine, thanks.",["bene grazie","benissimo grazie","tutto bene grazie","sto bene"],["i'm well thanks","i'm good thanks"],"👍"],["E tu?","and you? (informal)",["e te?"],["what about you"],"👉"],["E Lei?","and you? (formal)",[],["what about you"],"🤝"],["Piacere.","nice to meet you",["piacere mio","molto piacere","piacere di conoscerti","piacere di conoscerLa","lieto di conoscerLa","lieta di conoscerLa"],["pleased to meet you"],"🤝"],["Come ti chiami?","what's your name? (informal)",["qual è il tuo nome?"],["what is your name"],"📛"],["Come si chiama?","what's your name? (formal)",["qual è il Suo nome?"],["what is your name"],"📛"],["Mi chiamo…","my name is…",["il mio nome è","sono"],["i'm called","i am"],"📛"],["Di dove sei?","where are you from? (informal)",["da dove vieni?"],["where do you come from"],"🌍"],["Di dov'è?","where are you from? (formal)",["da dove viene?"],["where do you come from"],"🌍"],["Sono inglese.","I'm English.",["sono di Londra"],["i am english"],"🇬🇧"],["Sono britannico.","I'm British.",["sono britannica"],["i am british"],"🇬🇧"],["Quanti anni hai?","how old are you? (informal)",["quanti anni ha?"],["what's your age"],"🎂"],["Ho trent'anni.","I'm thirty (years old).",["ho trenta anni","ho 30 anni"],["i am thirty","i'm 30"],"🎂"],["Parli inglese?","do you speak English? (informal)",["parla inglese?","sai l'inglese?"],["can you speak english"],"🇬🇧"],["Parla inglese?","do you speak English? (formal)",["Lei parla inglese?"],["can you speak english"],"🇬🇧"],["Parlo un po' di italiano.","I speak a little Italian.",["parlo un po' l'italiano","parlo un pochino di italiano"],["i speak some italian"],"🇮🇹"],["Non capisco.","I don't understand.",["non ho capito","non ti capisco"],["i do not understand"],"🤷"],["Può ripetere, per favore?","can you repeat that, please? (formal)",["può ripetere?","puoi ripetere?","come scusi?","scusi?"],["say that again please","again please"],"🔁"],["Puoi ripetere?","can you repeat that? (informal)",["puoi ripetere per favore?","come?","~eh?"],["say that again"],"🔁"],["Più piano, per favore.","more slowly, please",["più lentamente per favore","può parlare più piano?","puoi parlare più piano?"],["slower please","speak slowly please"],"🐢"],["Che cosa vuol dire…?","what does … mean?",["cosa vuol dire?","che cosa significa?","cosa significa?"],["what does it mean"],"❓"],["Come si dice … in italiano?","how do you say … in Italian?",["come si dice?"],["how do you say it in italian"],"❓"],["Non lo so.","I don't know.",["non so","~boh"],["no idea"],"🤷"],["Mi dispiace.","I'm sorry.",["scusa","scusi","mi scusi","mi dispiace molto"],["sorry"],"🙇"],["Prego.","you're welcome",["di niente","di nulla","figurati","si figuri"],["no problem","not at all"],"😊"],["A dopo!","see you later!",["ci vediamo dopo","a più tardi"],["see you"],"👋"],["A domani!","see you tomorrow!",["ci vediamo domani"],["until tomorrow"],"📅"],["Ci vediamo.","see you",["ci vediamo presto","a presto"],["see you around","see you soon"],"👋"],["Buona giornata!","have a good day!",["buona giornata anche a te","buona giornata anche a Lei"],["have a nice day"],"☀️"],["Un tavolo per due, per favore.","a table for two, please",["per due per favore","siamo in due"],["table for two please"],"🍽️"],["Il menù, per favore.","the menu, please",["posso avere il menù?","ci porta il menù?"],["can i have the menu"],"📜"],["Vorrei un caffè, per favore.","I'd like a coffee, please.",["un caffè per favore","mi fa un caffè?","prendo un caffè","per me un caffè"],["a coffee please","can i have a coffee"],"☕"],["Per me una birra.","a beer for me",["una birra per favore","per me una birra per favore"],["i'll have a beer"],"🍺"],["Posso avere un bicchiere d'acqua?","could I have a glass of water?",["un bicchiere d'acqua per favore","mi porta un bicchiere d'acqua?"],["can i have a glass of water","a glass of water please"],"💧"],["Il conto, per favore.","the bill, please",["ci porta il conto?","mi porta il conto?","posso avere il conto?"],["check please","the check please"],"🧾"],["Quanto costa?","how much is it?",["quant'è?","quanto viene?"],["how much does it cost"],"💶"],["Quanto costa questo?","how much is this?",["quanto viene questo?"],["how much does this cost"],"💶"],["È molto caro.","it's very expensive",["è troppo caro","è carissimo"],["it's too expensive"],"💸"],["Posso pagare con la carta?","can I pay by card?",["si può pagare con la carta?","accettate carte?","posso pagare con il bancomat?"],["do you take cards","can i pay with card"],"💳"],["Dov'è il bagno?","where is the toilet?",["dove sono i bagni?","dov'è la toilette?","scusi dov'è il bagno?"],["where's the toilet","where is the bathroom"],"🚻"],["Dov'è la stazione?","where is the station?",["dov'è la stazione dei treni?"],["where's the station"],"🚉"],["È a destra.","it's on the right",["a destra","sulla destra"],["on the right"],"👉"],["È a sinistra.","it's on the left",["a sinistra","sulla sinistra"],["on the left"],"👈"],["Sempre dritto.","straight on",["dritto","vada sempre dritto","vai sempre dritto"],["straight ahead"],"⬆️"],["Che ore sono?","what time is it?",["che ora è?","sa che ore sono?"],["what's the time"],"🕒"],["Sono le tre.","it's three o'clock",["sono le 3"],["it's three","three o'clock"],"🕒"],["È l'una.","it's one o'clock",["è l'1"],["it's one"],"🕐"],["Mi piace il caffè.","I like coffee.",["adoro il caffè"],["i like coffee"],"☕"],["Non mi piace.","I don't like it.",["non mi piace per niente","non mi piace molto"],["i don't like that"],"👎"],["Ho fame.","I'm hungry.",["ho molta fame","ho tanta fame"],["i am hungry"],"🍽️"],["Ho sete.","I'm thirsty.",["ho molta sete"],["i am thirsty"],"🥤"],["Ho freddo.","I'm cold.",["ho molto freddo","ho tanto freddo"],["i am cold"],"🥶"],["Ho caldo.","I'm hot.",["ho molto caldo","ho tanto caldo"],["i am hot"],"🥵"],["Sono stanco.","I'm tired.",["sono stanca","sono stanchissimo","sono stanchissima"],["i am tired"],"😮‍💨"],["Fa caldo.","it's hot (weather)",["fa molto caldo","che caldo"],["it's hot","it is hot"],"🥵"],["Fa freddo.","it's cold (weather)",["fa molto freddo","che freddo"],["it's cold","it is cold"],"🥶"],["Piove.","it's raining",["sta piovendo"],["it is raining"],"🌧️"],["Abito a Londra.","I live in London.",["vivo a Londra"],["i'm living in london"],"🏙️"],["Lavoro in un ufficio.","I work in an office.",[],["i'm working in an office"],"🏢"],["Studio l'italiano.","I'm studying Italian.",["sto studiando italiano","studio italiano","imparo l'italiano"],["i study italian","i'm learning italian"],"📚"],["Salute!","cheers!; bless you!",["cin cin"],["cheers"],"🥂"],["Va bene!","OK!",["d'accordo","~ok","~vabbè"],["okay","all right"],"👌"],["Certo!","of course!",["certamente","sicuro","certo che sì"],["sure"],"👍"],["Che bello!","great!; how nice!",["fantastico","~che figata","ottimo","benissimo"],["that's great","brilliant"],"🎉"]],"a2w":[["lo zio","uncle",[],[],"👨",["Mio [zio] abita in Sicilia.","My [uncle] lives in Sicily."]],["la zia","aunt",[],[],"👩",["Mia [zia] fa una torta buonissima.","My [aunt] makes a delicious cake."]],["il cugino","cousin (male)",[],[],"🧑",["Mio [cugino] gioca a calcio.","My [cousin] plays football."]],["la cugina","cousin (female)",[],[],"👩",["Mia [cugina] si sposa a giugno.","My [cousin] is getting married in June."]],["il nipote","grandson; nephew",[],[],"👦",["Mio [nipote] ha tre anni.","My [grandson] is three."]],["la nipote","granddaughter; niece",[],[],"👧",["Mia [nipote] va all'università.","My [niece] goes to university."]],["il fidanzato","boyfriend; fiancé",["il ragazzo"],[],"💑"],["la fidanzata","girlfriend; fiancée",["la ragazza"],[],"💑"],["il collega","colleague (male)",[],[],"🧑‍💼"],["la collega","colleague (female)",[],[],"👩‍💼"],["il vicino","neighbour (male)",["il vicino di casa"],["neighbor"],"🏘️",["Il mio [vicino] ha un cane.","My [neighbour] has a dog."]],["la vicina","neighbour (female)",["la vicina di casa"],["neighbor"],"🏘️",["La [vicina] è molto simpatica.","The [neighbour] is very nice."]],["il capo","boss",[],[],"🧑‍💼",["Il mio [capo] è in vacanza.","My [boss] is on holiday."]],["il cliente","customer; client",["la cliente"],[],"🧾"],["l'infermiere","nurse (male)",[],[],"🩺"],["l'infermiera","nurse (female)",[],[],"🩺"],["l'avvocato","lawyer",["l'avvocata","l'avvocatessa"],[],"⚖️"],["l'ingegnere","engineer",[],[],"👷"],["il poliziotto","police officer (male)",["il vigile"],["policeman"],"👮"],["la poliziotta","police officer (female)",[],["policewoman"],"👮"],["il cuoco","cook; chef",["la cuoca","lo chef"],[],"🧑‍🍳",["Il [cuoco] prepara la pasta.","The [cook] is making the pasta."]],["il commesso","shop assistant (male)",[],[],"🛍️"],["la commessa","shop assistant (female)",[],[],"🛍️"],["l'impiegato","office worker (male)",[],["clerk"],"🧑‍💼"],["l'impiegata","office worker (female)",[],["clerk"],"👩‍💼"],["il dentista","dentist",["la dentista"],[],"🦷"],["l'autista","driver",[],[],"🚌"],["il giardino","garden",[],["yard"],"🌷"],["il balcone","balcony",[],[],"🏙️"],["il piano","floor (storey)",[],["story"],"🏢",["Abito al terzo [piano].","I live on the third [floor]."]],["la scala","stairs; ladder",["le scale"],[],"🪜",["Prendi le [scale], l'ascensore è rotto.","Take the [stairs], the lift is broken."]],["l'ascensore","lift",[],["elevator"],"🛗"],["il muro","wall",["la parete"],[],"🧱",["Il quadro è sul [muro].","The painting is on the [wall]."]],["il pavimento","floor (surface you walk on)",[],[],"🟫"],["il tetto","roof",[],[],"🏠",["Il gatto è sul [tetto].","The cat is on the [roof]."]],["il frigorifero","fridge",["~il frigo"],["refrigerator"],"🧊"],["il forno","oven",[],[],"🔥",["La pizza è nel [forno].","The pizza is in the [oven]."]],["la lavatrice","washing machine",[],[],"🧺"],["il divano","sofa",[],["couch"],"🛋️",["Dormo sul [divano].","I'm sleeping on the [sofa]."]],["l'armadio","wardrobe",[],["closet"],"🚪"],["la lampada","lamp",[],[],"💡"],["lo specchio","mirror",[],[],"🪞"],["la doccia","shower",[],[],"🚿",["Faccio la [doccia] la mattina.","I have a [shower] in the morning."]],["l'asciugamano","towel",[],[],"🧻"],["il sapone","soap",[],[],"🧼",["Non c'è [sapone] in bagno.","There's no [soap] in the bathroom."]],["il computer","computer",[],[],"💻"],["la televisione","television",["~la tv","~la tele"],["TV"],"📺"],["la lettera","letter",[],[],"✉️"],["il messaggio","message; text message",[],[],"💬"],["la foto","photo",["la fotografia"],["picture"],"📷",["Facciamo una [foto]!","Let's take a [photo]!"]],["l'orologio","clock; watch",[],[],"⌚"],["l'ombrello","umbrella",[],[],"☂️"],["il portafoglio","wallet",[],[],"👛"],["la giacca","jacket",[],[],"🧥",["Prendi la [giacca], fa freddo.","Take your [jacket], it's cold."]],["il cappotto","coat",[],[],"🧥"],["la camicia","shirt",[],[],"👔"],["la gonna","skirt",[],[],"👗",["Questa [gonna] è troppo corta.","This [skirt] is too short."]],["il vestito","dress; suit",[],[],"👗"],["il cappello","hat",[],[],"👒"],["i calzini","socks",["le calze"],[],"🧦"],["gli occhiali","glasses",[],[],"👓"],["la taglia","size (of clothes)",[],[],"📏",["Che [taglia] porta?","What [size] are you?"]],["il prezzo","price",[],[],"🏷️",["Il [prezzo] è giusto.","The [price] is fair."]],["lo sconto","discount",[],[],"🏷️",["Mi fa uno [sconto]?","Can you give me a [discount]?"]],["lo scontrino","receipt",["la ricevuta"],[],"🧾"],["la carta di credito","credit card",["la carta"],[],"💳"],["il bancomat","cash machine; debit card",[],["ATM"],"🏧"],["il pacco","parcel; package",[],[],"📦",["È arrivato un [pacco] per te.","A [parcel] has come for you."]],["la posta","post; mail; post office",["l'ufficio postale"],[],"📮",["Devo andare alla [posta].","I have to go to the [post office]."]],["il francobollo","stamp",[],[],"📮"],["la panetteria","bakery",["il forno","il panificio"],[],"🥖"],["la macelleria","butcher's",[],[],"🥩"],["la pasticceria","cake shop; pastry shop",[],[],"🍰"],["l'edicola","newsstand; kiosk",[],[],"📰"],["la libreria","bookshop; bookcase",[],["bookstore"],"📚"],["la biblioteca","library",[],[],"📚"],["il cinema","cinema",[],["movie theater"],"🎬",["Andiamo al [cinema] stasera?","Shall we go to the [cinema] tonight?"]],["il teatro","theatre",[],["theater"],"🎭",["Il [teatro] è pieno.","The [theatre] is full."]],["lo stadio","stadium",[],[],"🏟️",["Lo [stadio] è vicino a casa mia.","The [stadium] is near my house."]],["la palestra","gym",[],[],"🏋️"],["la piscina","swimming pool",[],[],"🏊"],["il ponte","bridge",[],[],"🌉",["Attraversiamo il [ponte].","Let's cross the [bridge]."]],["l'incrocio","crossroads; junction",[],["intersection"],"🚦"],["il semaforo","traffic lights",[],[],"🚦"],["l'angolo","corner",[],[],"📐",["Il bar è all'[angolo].","The café is on the [corner]."]],["il centro","centre; town centre",["il centro città"],["center","downtown"],"🏙️",["Abito in [centro].","I live in the [town centre]."]],["la periferia","outskirts; suburbs",[],[],"🏘️"],["il quartiere","neighbourhood; area",["la zona"],["neighborhood"],"🏘️"],["la campagna","countryside",[],[],"🌾"],["il lago","lake",[],[],"🏞️",["Andiamo al [lago].","Let's go to the [lake]."]],["il fiume","river",[],[],"🏞️",["Il [fiume] è molto lungo.","The [river] is very long."]],["l'isola","island",[],[],"🏝️",["La Sicilia è un'[isola].","Sicily is an [island]."]],["il bosco","wood; woods",["la foresta"],["forest"],"🌲",["Facciamo una passeggiata nel [bosco].","Let's go for a walk in the [woods]."]],["il cielo","sky",[],[],"🌤️",["Il [cielo] è azzurro.","The [sky] is blue."]],["la nuvola","cloud",[],[],"☁️",["Non c'è una [nuvola].","There isn't a [cloud]."]],["la temperatura","temperature",[],[],"🌡️"],["il viaggio","journey; trip",[],[],"🧳"],["la metropolitana","underground; metro",["~la metro"],["subway"],"🚇"],["il binario","platform (train)",[],[],"🚉"],["la fermata","stop (bus or tram)",[],[],"🚏"],["l'orario","timetable; opening hours; schedule",[],[],"🕒",["Qual è l'[orario] del museo?","What are the museum's [opening hours]?"]],["il ritardo","delay",[],[],"⏳"],["la nave","ship",[],[],"🚢",["La [nave] parte da Genova.","The [ship] leaves from Genoa."]],["il traghetto","ferry",[],[],"⛴️"],["il passaporto","passport",[],[],"🛂"],["la carta d'identità","identity card; ID card",[],[],"🪪"],["la prenotazione","booking; reservation",[],[],"📅"],["la camera singola","single room",[],[],"🛏️"],["la camera doppia","double room",["la matrimoniale"],[],"🛏️"],["la colazione inclusa","breakfast included",[],[],"🥐"],["il menù","menu",[],[],"📜",["Posso vedere il [menù]?","Can I see the [menu]?"]],["l'antipasto","starter",[],["appetizer"],"🥗"],["il primo","first course (pasta, rice or soup)",["il primo piatto"],[],"🍝",["Come [primo] prendo gli spaghetti.","For the [first course] I'll have spaghetti."]],["il secondo","main course (meat or fish)",["il secondo piatto"],[],"🍗"],["il contorno","side dish",[],[],"🥦"],["il dolce","dessert; cake",[],[],"🍰",["Prendiamo un [dolce]?","Shall we have a [dessert]?"]],["il gelato","ice cream",[],[],"🍨",["Un [gelato] al cioccolato, per favore.","A chocolate [ice cream], please."]],["la torta","cake",[],[],"🎂",["Ho fatto una [torta].","I've made a [cake]."]],["il biscotto","biscuit",[],["cookie"],"🍪"],["il panino","sandwich; bread roll",[],[],"🥪",["Mangio un [panino] a pranzo.","I have a [sandwich] for lunch."]],["la minestra","soup",["la zuppa"],[],"🍲"],["l'olio","oil",["l'olio d'oliva"],["olive oil"],"🫒",["Un po' d'[olio] sull'insalata.","A bit of [oil] on the salad."]],["l'aceto","vinegar",[],[],"🍶",["Olio e [aceto], per favore.","Oil and [vinegar], please."]],["il pepe","pepper (spice)",[],[],"🧂",["Sale e [pepe]?","Salt and [pepper]?"]],["l'aglio","garlic",[],[],"🧄",["Non mi piace l'[aglio].","I don't like [garlic]."]],["la cipolla","onion",[],[],"🧅"],["la carota","carrot",[],[],"🥕",["Il coniglio mangia una [carota].","The rabbit is eating a [carrot]."]],["il fagiolo","bean",["i fagioli"],["beans"],"🫘"],["il limone","lemon",[],[],"🍋",["Un tè al [limone].","A [lemon] tea."]],["la fragola","strawberry",[],[],"🍓"],["l'uva","grapes",[],[],"🍇",["L'[uva] è dolce.","The [grapes] are sweet."]],["la pesca","peach; fishing",[],[],"🍑",["Questa [pesca] è matura.","This [peach] is ripe."]],["la bottiglia","bottle",[],[],"🍾"],["il chilo","kilo",["il chilogrammo"],[],"⚖️",["Un [chilo] di mele, per favore.","A [kilo] of apples, please."]],["il litro","litre",[],["liter"],"🧴",["Un [litro] di latte.","A [litre] of milk."]],["la salute","health",[],[],"💚",["Alla [salute]!","To your [health]!"]],["la malattia","illness; disease",[],[],"🤒"],["il raffreddore","cold (illness)",[],[],"🤧"],["la febbre","fever; temperature",[],[],"🌡️",["Ho la [febbre].","I've got a [temperature]."]],["la tosse","cough",[],[],"😷",["Ho la [tosse] da una settimana.","I've had a [cough] for a week."]],["la medicina","medicine",["il farmaco"],[],"💊"],["la ricetta","recipe; prescription",[],[],"📝"],["il dolore","pain",["il male"],[],"🤕",["Ho un [dolore] alla schiena.","I've got a [pain] in my back."]],["il braccio","arm",[],[],"💪"],["la gamba","leg",[],[],"🦵",["Mi sono rotto la [gamba].","I've broken my [leg]."]],["il dito","finger; toe",[],[],"☝️",["Mi sono tagliato il [dito].","I've cut my [finger]."]],["la schiena","back (body)",[],[],"🧍"],["lo stomaco","stomach",["la pancia"],["tummy","belly"],"🫃"],["il dente","tooth",[],[],"🦷",["Mi fa male un [dente].","I've got a [tooth] that hurts."]],["l'orecchio","ear",[],[],"👂"],["il naso","nose",[],[],"👃",["Ho il [naso] chiuso.","My [nose] is blocked."]],["i capelli","hair (on your head)",[],[],"💇"],["la faccia","face",["il viso"],[],"🙂",["Lavati la [faccia].","Wash your [face]."]],["il cuore","heart",[],[],"❤️",["Ti ringrazio di [cuore].","Thank you from the bottom of my [heart]."]],["il calcio","football; soccer",[],[],"⚽",["Guardi il [calcio]?","Do you watch [football]?"]],["la partita","match; game",[],[],"🏟️"],["la squadra","team",[],[],"👥"],["il gioco","game",[],[],"🎲",["È solo un [gioco].","It's only a [game]."]],["la canzone","song",[],[],"🎵"],["il concerto","concert",[],[],"🎤"],["la mostra","exhibition",[],[],"🖼️",["Andiamo a vedere la [mostra].","Let's go and see the [exhibition]."]],["il giornale","newspaper",[],[],"📰"],["la rivista","magazine",[],[],"📰"],["la notizia","piece of news",["le notizie"],["news"],"📰"],["il compleanno","birthday",[],[],"🎂"],["il Natale","Christmas",[],[],"🎄",["Buon [Natale]!","Merry [Christmas]!"]],["la Pasqua","Easter",[],[],"🐣",["Buona [Pasqua]!","Happy [Easter]!"]],["il fine settimana","weekend",["il weekend"],[],"🗓️"],["la data","date (day)",[],[],"📅",["Qual è la [data] di oggi?","What's the [date] today?"]],["il mezzogiorno","midday; noon",[],[],"🕛"],["la mezzanotte","midnight",[],[],"🕛"],["il secolo","century",[],[],"📜",["È una chiesa del sedicesimo [secolo].","It's a sixteenth-[century] church."]],["il passato","past",[],[],"⏪"],["il futuro","future",[],[],"⏩",["Nel [futuro] voglio vivere in Italia.","In the [future] I want to live in Italy."]],["il problema","problem",[],[],"⚠️"],["la domanda","question; application",[],[],"❓"],["la risposta","answer; reply",[],[],"💬"],["l'idea","idea",[],[],"💡",["Che bella [idea]!","What a good [idea]!"]],["l'esempio","example",[],[],"📝"],["il modo","way; manner",["la maniera"],[],"🧭",["Non c'è [modo] di farlo.","There's no [way] to do it."]],["la cosa","thing",[],[],"📦",["Ho una [cosa] per te.","I've got a [thing] for you."]],["il posto","place; seat; job",["il luogo"],[],"📍",["È un bel [posto].","It's a lovely [place]."]],["la parte","part; side",[],[],"🧩",["Da che [parte] è la stazione?","Which [way] is the station?"]],["la fine","end",[],[],"🏁",["Alla [fine] del film piango sempre.","At the [end] of the film I always cry."]],["l'inizio","beginning; start",[],[],"🚩",["All'[inizio] è difficile.","At the [beginning] it's hard."]],["già","already",[],[],"✅",["Ho [già] mangiato.","I've [already] eaten."]],["ancora","still; again; yet",[],[],"🔁",["Sei [ancora] qui?","Are you [still] here?"]],["subito","straight away; immediately",[],["right away"],"⚡",["Arrivo [subito]!","I'm coming [straight away]!"]],["presto","early; soon",[],[],"🌅",["Mi alzo [presto].","I get up [early]."]],["tardi","late",[],[],"🌙",["È [tardi], andiamo.","It's [late], let's go."]],["dopo","after; afterwards; later",[],[],"⏩",["Ci vediamo [dopo].","See you [later]."]],["prima","before; first",[],[],"⏪",["[Prima] mangiamo, poi usciamo.","[First] we eat, then we go out."]],["poi","then; afterwards",[],[],"➡️",["Prima studio, [poi] esco.","First I study, [then] I go out."]],["mentre","while",[],[],"⏳",["Ascolto la musica [mentre] cucino.","I listen to music [while] I cook."]],["fuori","outside; out",[],[],"🚪",["Mangiamo [fuori] stasera.","Let's eat [out] tonight."]],["dentro","inside; in",[],[],"📦",["Il gatto è [dentro].","The cat is [inside]."]],["sopra","on; above; upstairs",["su"],[],"⬆️",["Il libro è [sopra] il tavolo.","The book is [on] the table."]],["sotto","under; below; downstairs",[],[],"⬇️",["Il cane è [sotto] il letto.","The dog is [under] the bed."]],["davanti","in front",[],[],"⬆️"],["dietro","behind",[],[],"⬇️",["Il giardino è [dietro] la casa.","The garden is [behind] the house."]],["vicino","near; close (by)",[],[],"📍",["Abito [vicino] alla stazione.","I live [near] the station."]],["lontano","far; far away",[],[],"🗺️"],["a destra","on the right; to the right",[],[],"👉"],["a sinistra","on the left; to the left",[],[],"👈"],["dritto","straight on; straight ahead",["diritto","sempre dritto"],[],"⬆️",["Vada sempre [dritto].","Go [straight on]."]],["insieme","together",[],[],"🤝"],["da solo","alone; on my own",["da sola"],[],"🧍"],["forse","maybe; perhaps",["magari"],[],"🤷",["[Forse] piove domani.","[Maybe] it'll rain tomorrow."]],["quasi","almost; nearly",[],[],"🤏",["Sono [quasi] le otto.","It's [nearly] eight."]],["troppo","too; too much",[],[],"➕",["Fa [troppo] caldo.","It's [too] hot."]],["abbastanza","enough; quite",[],[],"👌"],["soprattutto","above all; especially",[],[],"⭐"],["allora","so; then; well",[],[],"➡️",["[Allora], che facciamo?","[So], what shall we do?"]],["quindi","so; therefore",[],[],"➡️",["Piove, [quindi] resto a casa.","It's raining, [so] I'm staying at home."]],["se","if",[],[],"❓",["[Se] piove, resto a casa.","[If] it rains, I'll stay at home."]],["qualcosa","something; anything",[],[],"📦"],["niente","nothing; anything",["nulla"],[],"🚫",["Non ho fatto [niente].","I haven't done [anything]."]],["qualcuno","someone; anyone",[],[],"🧑"],["nessuno","nobody; no one; anyone",[],[],"🚫"],["tutto","everything; all",[],[],"🌐",["Va [tutto] bene.","[Everything]'s fine."]],["ogni","every; each",[],[],"🔁",["Vado in palestra [ogni] giorno.","I go to the gym [every] day."]],["altro","other; another",["altra"],[],"➕",["Vuoi un [altro] caffè?","Do you want [another] coffee?"]],["stesso","same",["stessa"],[],"🟰",["Abbiamo lo [stesso] telefono.","We've got the [same] phone."]],["diverso","different",["diversa"],[],"↔️"],["importante","important",[],[],"⭐"],["interessante","interesting",[],[],"🤔"],["noioso","boring",["noiosa"],[],"🥱",["Il film è [noioso].","The film is [boring]."]],["simpatico","nice; friendly (person)",["simpatica"],[],"😊"],["antipatico","unpleasant; not likeable",["antipatica"],[],"😒"],["gentile","kind; polite",[],[],"🤗"],["divertente","fun; funny",[],[],"😂"],["famoso","famous",["famosa"],[],"⭐",["È un attore [famoso].","He's a [famous] actor."]],["pieno","full",["piena"],[],"🫙",["Il ristorante è [pieno].","The restaurant is [full]."]],["vuoto","empty",["vuota"],[],"🫙",["Il frigo è [vuoto].","The fridge is [empty]."]],["pulito","clean",["pulita"],[],"🧼",["La cucina è [pulita].","The kitchen is [clean]."]],["sporco","dirty",["sporca"],[],"🪣",["La macchina è [sporca].","The car is [dirty]."]],["lungo","long",["lunga"],[],"📏",["È un viaggio [lungo].","It's a [long] journey."]],["corto","short (in length)",["corta"],[],"✂️",["Ho i capelli [corti].","I have [short] hair."]],["largo","wide; loose",["larga"],[],"↔️",["Questi pantaloni sono [larghi].","These trousers are [loose]."]],["stretto","narrow; tight",["stretta"],[],"↕️"],["veloce","fast; quick",["rapido","rapida"],[],"⚡",["Il treno è molto [veloce].","The train is very [fast]."]],["lento","slow",["lenta"],[],"🐢",["Internet è [lento] oggi.","The internet is [slow] today."]],["forte","strong; loud",[],[],"💪",["Parla più [forte], per favore.","Speak [louder], please."]],["debole","weak",[],[],"🪶",["Mi sento [debole].","I feel [weak]."]],["leggero","light (not heavy)",["leggera"],[],"🪶"],["pesante","heavy",[],[],"🏋️"],["economico","cheap",["economica"],[],"🪙"],["gratis","free (no cost)",["gratuito","gratuita"],[],"🆓",["L'ingresso è [gratis].","Entry is [free]."]],["libero","free (not busy or taken)",["libera"],[],"🕊️",["Questo posto è [libero]?","Is this seat [free]?"]],["occupato","busy; taken; engaged",["occupata"],[],"⛔"],["malato","ill; sick",["malata"],[],"🤒",["Oggi sono [malato].","I'm [ill] today."]],["arrabbiato","angry",["arrabbiata"],[],"😠"],["preoccupato","worried",["preoccupata"],[],"😟"],["contento","pleased; happy",["contenta"],[],"😊"],["innamorato","in love",["innamorata"],[],"😍"],["sposato","married",["sposata"],[],"💍"],["single","single (not in a relationship)",[],[],"🧍",["Sono [single].","I'm [single]."]],["straniero","foreign; foreigner",["straniera"],[],"🌍"],["marrone","brown",[],[],"🟤"],["grigio","grey",["grigia"],["gray"],"🩶",["Oggi il cielo è [grigio].","The sky is [grey] today."]],["rosa","pink",[],[],"🩷",["Ha una borsa [rosa].","She has a [pink] bag."]],["arancione","orange (colour)",[],["orange color"],"🟠"],["viola","purple",[],[],"🟣",["Mi piace il [viola].","I like [purple]."]],["azzurro","light blue; sky blue",["azzurra"],[],"🩵"],["alzarsi","to get up",[],[],"🛏️"],["svegliarsi","to wake up",[],[],"⏰"],["lavarsi","to wash (yourself)",[],[],"🧼"],["vestirsi","to get dressed",[],[],"👕"],["sedersi","to sit down",[],[],"🪑"],["divertirsi","to have fun; to enjoy yourself",[],[],"🎉"],["riposarsi","to rest",[],[],"🛋️"],["fermarsi","to stop",[],[],"🛑"],["incontrare","to meet",[],[],"🤝"],["invitare","to invite",[],[],"✉️"],["visitare","to visit (a place)",[],[],"🏛️"],["viaggiare","to travel",[],[],"🧳"],["camminare","to walk",[],[],"🚶"],["correre","to run",[],[],"🏃"],["nuotare","to swim",[],[],"🏊"],["ballare","to dance",[],[],"💃"],["cantare","to sing",[],[],"🎤"],["suonare","to play (an instrument); to ring",[],[],"🎸"],["disegnare","to draw",[],[],"✏️"],["vincere","to win",[],[],"🏆"],["perdere","to lose; to miss (a train)",[],[],"📉"],["cominciare","to start; to begin",["iniziare"],[],"🚩"],["finire","to finish; to end",[],[],"🏁",["Devo [finire] questo lavoro.","I have [to finish] this work."]],["continuare","to continue; to carry on",[],[],"➡️"],["cambiare","to change",[],[],"🔄"],["usare","to use",[],[],"🛠️",["Posso [usare] il bagno?","Can I [use] the toilet?"]],["portare","to bring; to carry; to wear",[],[],"🎒"],["mettere","to put; to put on",[],[],"📥"],["lasciare","to leave (something or someone); to let",[],[],"👋"],["mandare","to send",["inviare"],[],"📤"],["ricevere","to receive; to get",[],[],"📥"],["rispondere","to answer; to reply",[],[],"💬"],["chiedere","to ask",["domandare"],[],"❓"],["spiegare","to explain",[],[],"🧑‍🏫"],["imparare","to learn",[],[],"📚"],["insegnare","to teach",[],[],"🧑‍🏫"],["ricordare","to remember",["ricordarsi"],[],"🧠"],["dimenticare","to forget",["dimenticarsi"],[],"🤔"],["pensare","to think",[],[],"💭"],["credere","to believe; to think",[],[],"🙏"],["sperare","to hope",[],[],"🤞"],["preferire","to prefer",[],[],"⭐"],["decidere","to decide",[],[],"⚖️"],["provare","to try; to try on",[],[],"🧪"],["aiutare","to help",[],[],"🤝"],["vendere","to sell",[],[],"🏷️"],["costare","to cost",[],[],"💶"],["spendere","to spend (money)",[],[],"💸"],["prenotare","to book; to reserve",[],[],"📅"],["affittare","to rent",[],[],"🔑"],["pulire","to clean",[],[],"🧽",["Devo [pulire] la casa.","I have [to clean] the house."]],["lavare","to wash (something)",[],[],"🧼",["Devo [lavare] i piatti.","I have [to wash] the dishes."]],["preparare","to prepare; to get ready",[],[],"🍳"],["salire","to go up; to get on",[],[],"⬆️",["Dobbiamo [salire] al quarto piano.","We have [to go up] to the fourth floor."]],["scendere","to go down; to get off",[],[],"⬇️"],["girare","to turn",[],[],"↪️",["Deve [girare] a destra.","You have [to turn] right."]],["attraversare","to cross",[],[],"🚸"],["guidare","to drive",[],[],"🚗"],["volare","to fly",[],[],"✈️",["Ho paura di [volare].","I'm afraid of [flying]."]],["nascere","to be born",[],[],"👶"],["morire","to die",[],[],"🪦",["Sto per [morire] di fame!","I'm [dying] of hunger!"]],["vivere","to live; to be alive",[],[],"🌱",["Voglio [vivere] al mare.","I want [to live] by the sea."]],["piangere","to cry",[],[],"😢"],["ridere","to laugh",[],[],"😂",["Mi fai [ridere]!","You make me [laugh]!"]],["sorridere","to smile",[],[],"😊"],["succedere","to happen",[],[],"❗"],["sembrare","to seem; to look like",[],[],"🤔"],["bisognare","to be necessary (bisogna = you have to)",[],[],"☝️"],["servire","to be needed; to serve",[],[],"🍽️"]],"a2p":[["Che lavoro fai?","what do you do (for work)? (informal)",["che lavoro fa?","di cosa ti occupi?"],["what's your job"],"💼"],["Faccio l'insegnante.","I'm a teacher.",["sono insegnante","lavoro come insegnante"],["i work as a teacher"],"🧑‍🏫"],["Sono in pensione.","I'm retired.",[],["i am retired"],"👴"],["Sono sposato.","I'm married.",["sono sposata"],["i am married"],"💍"],["Ho due figli.","I have two children.",["ho 2 figli"],["i've got two kids"],"👨‍👩‍👧‍👦"],["Che cosa fai nel tempo libero?","what do you do in your free time? (informal)",["cosa fai nel tempo libero?","che fa nel tempo libero?"],["what are your hobbies"],"🎨"],["Mi piace leggere.","I like reading.",["adoro leggere"],["i like to read"],"📖"],["Ti va di uscire stasera?","do you fancy going out tonight?",["vuoi uscire stasera?","usciamo stasera?"],["do you want to go out tonight"],"🌆"],["Volentieri!","I'd love to!",["con piacere","molto volentieri"],["with pleasure","gladly"],"😊"],["Mi dispiace, non posso.","sorry, I can't.",["purtroppo non posso","scusa non posso"],["i'm sorry i can't"],"🙇"],["A che ora ci vediamo?","what time shall we meet?",["a che ora ci incontriamo?"],["when shall we meet"],"🕒"],["Ci vediamo alle otto.","see you at eight.",["ci vediamo alle 8","alle otto"],["let's meet at eight"],"🕗"],["Che tempo fa?","what's the weather like?",["com'è il tempo?"],["how's the weather"],"⛅"],["C'è il sole.","it's sunny",["è soleggiato"],["it is sunny"],"☀️"],["È nuvoloso.","it's cloudy",[],[],"☁️"],["Nevica.","it's snowing",["sta nevicando"],["it is snowing"],"❄️"],["Tira vento.","it's windy",["c'è vento","c'è molto vento"],["it is windy"],"💨"],["Vorrei prenotare una camera.","I'd like to book a room.",["vorrei prenotare una stanza"],["i want to book a room"],"🛏️"],["Ho una prenotazione.","I have a reservation.",["ho prenotato"],["i've got a booking"],"📅"],["A che ora è la colazione?","what time is breakfast?",["quando è la colazione?","a che ora c'è la colazione?"],["when is breakfast"],"🥐"],["La colazione è inclusa?","is breakfast included?",["è compresa la colazione?","la colazione è compresa?"],["does it include breakfast"],"🥐"],["Un biglietto per Roma, per favore.","a ticket to Rome, please",["vorrei un biglietto per Roma"],["one ticket to rome please"],"🎫"],["Solo andata o andata e ritorno?","single or return?",[],["one way or return","one way or round trip"],"🎫"],["Da quale binario parte il treno?","which platform does the train leave from?",["da che binario parte?","quale binario?"],["what platform is it"],"🚉"],["Il treno è in ritardo.","the train is late.",["il treno ha ritardo"],["the train is delayed"],"⏳"],["A che ora parte?","what time does it leave?",["quando parte?"],["when does it leave"],"🛫"],["Quanto ci vuole?","how long does it take?",["quanto tempo ci vuole?","quanto ci si mette?"],["how long is it"],"⏱️"],["È lontano?","is it far?",["è lontano da qui?","è molto lontano?"],["is it a long way"],"🗺️"],["È qui vicino.","it's near here.",["è vicino","è qui accanto"],["it's close by"],"📍"],["Mi sono perso.","I'm lost.",["mi sono persa"],["i got lost"],"🧭"],["Può aiutarmi?","can you help me? (formal)",["mi può aiutare?","puoi aiutarmi?","mi puoi aiutare?"],["could you help me"],"🤝"],["Posso provarlo?","can I try it on?",["posso provarla?","dov'è il camerino?"],["could i try it on"],"👗"],["Che taglia porta?","what size are you? (formal)",["che taglia porti?","che taglia?"],["what size do you wear"],"📏"],["È troppo piccolo.","it's too small.",["è troppo piccola"],["it is too small"],"🤏"],["Ce l'avete in un'altra taglia?","do you have it in another size?",["ce l'ha in un'altra taglia?","avete una taglia più grande?"],["have you got it in another size"],"📏"],["Lo prendo.","I'll take it.",["la prendo","li prendo","le prendo"],["i'll have it"],"🛍️"],["Sto solo guardando.","I'm just looking.",["do solo un'occhiata","guardo soltanto"],["just looking"],"👀"],["Non mi sento bene.","I don't feel well.",["sto male","non sto bene"],["i feel ill","i'm not well"],"🤒"],["Mi fa male la testa.","I have a headache.",["ho mal di testa"],["my head hurts"],"🤕"],["Ho mal di pancia.","I have a stomach ache.",["mi fa male la pancia","ho mal di stomaco"],["my stomach hurts","i've got a tummy ache"],"🤢"],["Ho bisogno di un medico.","I need a doctor.",["mi serve un medico","ho bisogno di un dottore"],["i need to see a doctor"],"🩺"],["Chiamate un'ambulanza!","call an ambulance!",["chiamate il 118","chiami un'ambulanza"],["call an ambulance"],"🚑"],["Aiuto!","help!",[],[],"🆘"],["Che ne pensi?","what do you think? (informal)",["cosa ne pensi?","che ne dici?","che ne pensa?"],["what's your opinion"],"💭"],["Secondo me…","in my opinion…",["per me","a mio parere"],["i think","in my view"],"💭"],["Sono d'accordo.","I agree.",["d'accordo","hai ragione"],["i agree with you"],"🤝"],["Non sono d'accordo.","I don't agree.",["non sono affatto d'accordo"],["i disagree"],"🙅"],["Hai ragione.","you're right. (informal)",["ha ragione"],["you are right"],"✅"],["Non importa.","it doesn't matter.",["fa niente","non fa niente","non c'è problema"],["never mind","no matter"],"🤷"],["Che peccato!","what a shame!",["peccato"],["what a pity","that's a shame"],"😞"],["Buon appetito!","enjoy your meal!",[],[],"🍽️"],["Auguri!","best wishes!; congratulations!",["tanti auguri","congratulazioni","complimenti"],["happy birthday","congrats"],"🎉"],["Buon compleanno!","happy birthday!",["tanti auguri"],["happy birthday to you"],"🎂"],["Buon viaggio!","have a good trip!",["buon viaggio anche a te"],["safe travels","bon voyage"],"🧳"],["In bocca al lupo!","good luck!",["buona fortuna"],["break a leg"],"🍀"],["Crepi!","thanks! (reply to \"in bocca al lupo\")",["crepi il lupo"],["thank you"],"🐺"],["Benvenuto!","welcome!",["benvenuta","benvenuti","benvenute"],["welcome"],"🏠"],["Avanti!","come in!",["entra","entri pure","prego entra"],["come in please"],"🚪"],["Attenzione!","watch out!; careful!",["attento","attenta","stai attento","stai attenta"],["look out","be careful"],"⚠️"],["Non ti preoccupare.","don't worry. (informal)",["non preoccuparti","non si preoccupi","tranquillo","tranquilla"],["don't worry about it"],"😌"]],"b1w":[["il partner","partner",["la partner","il compagno","la compagna"],[],"💑"],["il matrimonio","marriage; wedding",["le nozze"],[],"💍"],["il divorzio","divorce",[],[],"💔"],["l'infanzia","childhood",[],[],"🧸"],["la gioventù","youth",["la giovinezza"],[],"🧑"],["la vecchiaia","old age",[],[],"👴"],["l'adulto","adult",["l'adulta"],[],"🧑",["Il biglietto per un [adulto] costa dieci euro.","An [adult] ticket costs ten euros."]],["il cittadino","citizen",["la cittadina"],[],"🧑"],["lo sconosciuto","stranger",["la sconosciuta","l'estraneo"],[],"❓"],["il rapporto","relationship",["la relazione"],[],"💞"],["l'amicizia","friendship",[],[],"🤝"],["il carattere","character; personality",["la personalità"],[],"🎭"],["il sentimento","feeling",["la sensazione"],[],"💭"],["l'emozione","emotion",[],[],"🎢"],["la paura","fear",[],[],"😨",["Ho [paura] dei cani.","I'm [afraid] of dogs."]],["la vergogna","shame; embarrassment",["l'imbarazzo"],[],"😳"],["la sorpresa","surprise",[],[],"🎉"],["la gioia","joy",["la felicità"],["happiness"],"😄",["Che [gioia] vederti!","What a [joy] to see you!"]],["la tristezza","sadness",[],[],"😢"],["la rabbia","anger",[],[],"😠",["Non riesco a controllare la [rabbia].","I can't control my [anger]."]],["la preoccupazione","worry",[],[],"😟"],["la speranza","hope",[],[],"🌈"],["il sogno","dream",[],[],"💤",["È il mio [sogno].","It's my [dream]."]],["il ricordo","memory; souvenir",[],[],"🖼️"],["l'esperienza","experience",[],[],"🧭"],["l'occasione","opportunity; chance; occasion",["l'opportunità"],[],"🚪"],["la decisione","decision",[],[],"⚖️"],["l'opinione","opinion",["il parere"],["view"],"💬"],["il consiglio","piece of advice; council",["i consigli"],["advice","tip"],"💡"],["il vantaggio","advantage",[],[],"➕"],["lo svantaggio","disadvantage",[],[],"➖"],["la ragione","reason",["il motivo"],[],"💡"],["la verità","truth",[],[],"✔️",["Dimmi la [verità].","Tell me the [truth]."]],["la bugia","lie",[],[],"🤥",["Non dire [bugie]!","Don't tell [lies]!"]],["l'errore","mistake; error",["lo sbaglio"],[],"❌",["Ho fatto un [errore].","I made a [mistake]."]],["il successo","success",[],[],"🏆"],["il fallimento","failure",[],[],"📉"],["lo scopo","aim; purpose",["l'obiettivo"],["goal"],"🎯",["Qual è lo [scopo] del viaggio?","What's the [purpose] of the trip?"]],["il progetto","project; plan",[],[],"📐"],["il colloquio","interview (for a job)",["il colloquio di lavoro"],[],"🤝"],["il curriculum","CV; résumé",[],[],"📄"],["lo stipendio","salary; wages",[],["pay"],"💶"],["la ditta","company; firm",["l'azienda","la società"],[],"🏢",["Lavoro per una [ditta] di Milano.","I work for a [company] in Milan."]],["il contratto","contract",[],[],"📝"],["la riunione","meeting",[],[],"👥"],["la carriera","career",[],[],"📈"],["il pensionato","pensioner; retired person",["la pensionata"],[],"👴"],["la pensione","pension; retirement; guesthouse",[],[],"🏡"],["il disoccupato","unemployed person",["la disoccupata"],[],"📉"],["la disoccupazione","unemployment",[],[],"📉"],["lo sciopero","strike (from work)",[],[],"✊"],["l'affitto","rent",[],[],"🔑"],["la bolletta","bill (gas, electricity, phone)",[],[],"🧾"],["le tasse","taxes",["la tassa","le imposte"],[],"💰",["Le [tasse] sono alte.","[Taxes] are high."]],["il risparmio","saving; savings",["i risparmi"],[],"🐷"],["il debito","debt",[],[],"💳",["Ho un [debito] con la banca.","I have a [debt] with the bank."]],["la società","society; company",[],[],"🌐"],["la politica","politics; policy",[],[],"🏛️"],["il governo","government",[],[],"🏛️"],["le elezioni","election; elections",["il voto"],[],"🗳️"],["la legge","law",[],[],"⚖️",["È contro la [legge].","It's against the [law]."]],["il diritto","right; law (subject)",[],[],"⚖️"],["il dovere","duty",[],[],"☝️",["È il mio [dovere].","It's my [duty]."]],["la libertà","freedom; liberty",[],[],"🕊️"],["la pace","peace",[],[],"☮️",["Lasciami in [pace]!","Leave me in [peace]!"]],["la guerra","war",[],[],"⚔️",["La [guerra] è finita.","The [war] is over."]],["il mondo","world",[],[],"🌍",["Voglio girare il [mondo].","I want to travel the [world]."]],["l'ambiente","environment",[],[],"🌱"],["l'inquinamento","pollution",[],[],"🏭"],["il riscaldamento globale","global warming",[],[],"🌡️"],["i rifiuti","rubbish; waste",["la spazzatura"],["trash","garbage"],"🗑️"],["la raccolta differenziata","recycling (sorting your rubbish)",["il riciclaggio"],[],"♻️"],["l'energia","energy",[],[],"⚡"],["la natura","nature",[],[],"🌿",["Amo la [natura].","I love [nature]."]],["il clima","climate",[],[],"🌦️",["Il [clima] è mite.","The [climate] is mild."]],["la tempesta","storm",["il temporale"],[],"⛈️"],["il terremoto","earthquake",[],[],"🌋"],["la salute mentale","mental health",[],[],"🧠"],["il sintomo","symptom",[],[],"🤒"],["la cura","treatment; cure; care",[],[],"💊",["Non c'è una [cura].","There's no [cure]."]],["l'incidente","accident",[],[],"💥"],["il pronto soccorso","A&E; emergency room",[],["accident and emergency","ER"],"🚑"],["l'ambulanza","ambulance",[],[],"🚑"],["l'assicurazione","insurance",[],[],"📄"],["la dieta","diet",[],[],"🥗",["Sono a [dieta].","I'm on a [diet]."]],["l'abitudine","habit",[],[],"🔁"],["lo stress","stress",[],[],"😫",["Ho troppo [stress].","I've got too much [stress]."]],["la ricerca","research; search",[],[],"🔬"],["la scienza","science",[],[],"🔬"],["la tecnologia","technology",[],[],"💻"],["lo schermo","screen",[],[],"🖥️"],["la rete","network; the internet",["internet","il web"],["net"],"🌐",["Non c'è [rete] qui.","There's no [signal] here."]],["il sito","website; site",["il sito web","il sito internet"],[],"🌐",["Guarda sul [sito].","Look on the [website]."]],["la password","password",["la parola d'ordine"],[],"🔑"],["il caricabatterie","charger",[],[],"🔌"],["l'applicazione","app",["l'app"],[],"📱"],["i social","social media",["i social network","i social media"],[],"📱",["Passo troppo tempo sui [social].","I spend too much time on [social media]."]],["la cultura","culture",[],[],"🎭"],["l'arte","art",[],[],"🎨",["Mi interessa l'[arte].","I'm interested in [art]."]],["il quadro","painting; picture",["il dipinto"],[],"🖼️",["Che bel [quadro]!","What a lovely [painting]!"]],["lo scrittore","writer (male)",["l'autore"],[],"✍️"],["la scrittrice","writer (female)",["l'autrice"],[],"✍️"],["il romanzo","novel",[],[],"📖"],["la poesia","poem; poetry",[],[],"📜",["Ho scritto una [poesia].","I wrote a [poem]."]],["il personaggio","character (in a story)",[],[],"🎭"],["la storia","story; history",[],[],"📜",["Mi racconti una [storia]?","Will you tell me a [story]?"]],["la tradizione","tradition",[],[],"🏮"],["la religione","religion",[],[],"🙏"],["la lingua straniera","foreign language",[],[],"🌍"],["il dialetto","dialect",[],[],"🗣️"],["l'accento","accent",[],[],"🗣️"],["la traduzione","translation",[],[],"🔤"],["il significato","meaning",[],[],"❓"],["il vocabolario","vocabulary; dictionary",["il dizionario"],[],"📚"],["l'esame","exam",[],[],"📝",["Domani ho un [esame].","I have an [exam] tomorrow."]],["il voto","mark; grade; vote",[],[],"💯",["Ho preso un bel [voto].","I got a good [mark]."]],["la laurea","degree (university)",[],[],"🎓",["Dopo la [laurea] voglio viaggiare.","After my [degree] I want to travel."]],["la borsa di studio","scholarship; grant",[],[],"🎓"],["il corso","course",[],[],"📚",["Faccio un [corso] di italiano.","I'm doing an Italian [course]."]],["il compito","task; homework",["i compiti"],["homework"],"📝"],["l'abitante","inhabitant; resident",[],[],"🏘️"],["il traffico","traffic",[],[],"🚗"],["il parcheggio","car park; parking space",[],["parking lot"],"🅿️"],["la multa","fine (penalty)",[],[],"🧾",["Ho preso una [multa].","I got a [fine]."]],["il marciapiede","pavement",[],["sidewalk"],"🚶"],["il viale","avenue",[],[],"🌳",["Camminiamo lungo il [viale].","Let's walk along the [avenue]."]],["il palazzo","building; block of flats; palace",["l'edificio"],[],"🏢"],["il monumento","monument",[],[],"🗿"],["la folla","crowd",[],[],"👥",["C'è una gran [folla].","There's a big [crowd]."]],["il turismo","tourism",[],[],"📸"],["il turista","tourist",["la turista"],[],"📸"],["la guida","guide; guidebook; driving",[],[],"🗺️",["Abbiamo una [guida] in inglese.","We've got a [guide] in English."]],["la frontiera","border",["il confine"],[],"🛂"],["la dogana","customs",[],[],"🛂",["Devo passare la [dogana].","I have to go through [customs]."]],["il volo","flight",[],[],"✈️",["Il [volo] è in ritardo.","The [flight] is delayed."]],["il bagaglio","luggage",["i bagagli"],["baggage"],"🧳"],["la partenza","departure",[],[],"🛫"],["l'arrivo","arrival",[],[],"🛬",["L'[arrivo] è previsto alle sei.","[Arrival] is expected at six."]],["l'andata e ritorno","return (ticket)",["andata e ritorno"],["round trip"],"🎫"],["la coincidenza","connection (train or flight); coincidence",[],[],"🔁"],["il panorama","view; panorama",["la vista"],[],"🏞️"],["la tenda","tent; curtain",[],[],"⛺",["Dormiamo in [tenda].","We're sleeping in a [tent]."]],["lo zaino","rucksack; backpack",[],[],"🎒",["Il mio [zaino] è pesante.","My [rucksack] is heavy."]],["la mancia","tip (money)",[],[],"💶",["Lasciamo la [mancia]?","Shall we leave a [tip]?"]],["la cucina italiana","Italian cooking; Italian food",[],[],"🍝"],["il sapore","taste; flavour",["il gusto"],["flavor"],"😋",["Ha un [sapore] strano.","It has a strange [taste]."]],["l'ingrediente","ingredient",[],[],"🥕"],["crudo","raw",["cruda"],[],"🥩",["Il pesce è [crudo].","The fish is [raw]."]],["cotto","cooked",["cotta"],[],"🍳",["La pasta è [cotta].","The pasta is [cooked]."]],["fresco","fresh; cool",["fresca"],[],"🥬",["Il pane è [fresco].","The bread is [fresh]."]],["piccante","spicy; hot",[],[],"🌶️"],["dolce","sweet",[],[],"🍬",["Questo vino è [dolce].","This wine is [sweet]."]],["salato","salty; savoury",["salata"],[],"🧂",["La minestra è troppo [salata].","The soup is too [salty]."]],["amaro","bitter",["amara"],[],"☕",["Il caffè è [amaro].","The coffee is [bitter]."]],["maturo","ripe; mature",["matura"],[],"🍑",["La banana non è [matura].","The banana isn't [ripe]."]],["sincero","sincere; honest",["sincera"],[],"🤝"],["onesto","honest",["onesta"],[],"🤝",["È un uomo [onesto].","He's an [honest] man."]],["geloso","jealous",["gelosa"],[],"😒",["Sei [geloso]?","Are you [jealous]?"]],["timido","shy",["timida"],[],"😳",["Mio figlio è [timido].","My son is [shy]."]],["orgoglioso","proud",["orgogliosa"],[],"🦁"],["pigro","lazy",["pigra"],[],"🛋️",["Oggi sono [pigro].","I'm [lazy] today."]],["coraggioso","brave",["coraggiosa"],[],"🦁"],["generoso","generous",["generosa"],[],"🎁"],["educato","polite; well-mannered",["educata"],[],"🙇"],["maleducato","rude",["maleducata"],[],"😤"],["paziente","patient",[],[],"⏳"],["nervoso","nervous; on edge",["nervosa"],[],"😬"],["deluso","disappointed",["delusa"],[],"😞",["Sono [deluso].","I'm [disappointed]."]],["sorpreso","surprised",["sorpresa"],[],"😮"],["spaventato","frightened; scared",["spaventata"],[],"😨"],["annoiato","bored",["annoiata"],[],"🥱"],["affascinante","fascinating; charming",[],[],"✨"],["pericoloso","dangerous",["pericolosa"],[],"⚠️"],["sicuro","safe; sure",["sicura"],[],"🛡️",["Sei [sicuro]?","Are you [sure]?"]],["necessario","necessary",["necessaria"],[],"☝️"],["possibile","possible",[],[],"✅"],["impossibile","impossible",[],[],"🚫"],["probabile","likely; probable",[],[],"🎲"],["utile","useful",[],[],"🛠️",["È molto [utile].","It's very [useful]."]],["inutile","useless; pointless",[],[],"🗑️"],["pubblico","public",["pubblica"],[],"🏛️"],["privato","private",["privata"],[],"🔒"],["moderno","modern",["moderna"],[],"🏙️"],["antico","ancient; old",["antica"],[],"🏛️",["È un palazzo [antico].","It's an [old] building."]],["tranquillo","quiet; calm",["tranquilla"],[],"😌"],["rumoroso","noisy",["rumorosa"],[],"🔊"],["comodo","comfortable; handy",["comoda"],[],"🛋️",["Il divano è [comodo].","The sofa is [comfortable]."]],["scomodo","uncomfortable; awkward",["scomoda"],[],"😣"],["attuale","current; present-day",[],[],"📅"],["recente","recent",[],[],"🆕"],["raro","rare",["rara"],[],"💎",["È un caso [raro].","It's a [rare] case."]],["normale","normal; ordinary",[],[],"🟰"],["strano","strange; odd; weird",["strana"],[],"🤨",["Che [strano]!","How [strange]!"]],["davvero","really",["veramente"],[],"❗"],["purtroppo","unfortunately",[],[],"😞"],["finalmente","at last; finally",[],[],"🎉"],["infatti","in fact; indeed",[],[],"✅"],["invece","instead; on the other hand",[],[],"🔄",["Io prendo il tè, lui [invece] il caffè.","I'm having tea; he's having coffee [instead]."]],["comunque","anyway; however",[],[],"🤷"],["ormai","by now; by then",[],[],"⏳",["[Ormai] è troppo tardi.","It's too late [by now]."]],["appena","just; as soon as",[],[],"⏱️",["Ti chiamo [appena] arrivo.","I'll call you [as soon as] I arrive."]],["eppure","and yet",[],[],"🤔",["[Eppure] ti ho detto di no.","[And yet] I told you no."]],["nemmeno","not even",["neanche","neppure"],[],"🚫"],["proprio","just; exactly; really",[],[],"🎯"],["almeno","at least",[],[],"☝️",["[Almeno] prova!","[At least] try!"]],["circa","about; around (a number)",["più o meno"],[],"≈",["Ci vogliono [circa] due ore.","It takes [about] two hours."]],["da nessuna parte","nowhere; anywhere",[],[],"🚫"],["dappertutto","everywhere",["ovunque"],[],"🌍"],["benché","although",["sebbene","anche se"],[],"🤔",["Esco, [benché] piova.","I'm going out, [although] it's raining."]],["affinché","so that",[],[],"🎯"],["nonostante","despite; in spite of",["malgrado"],[],"🤔"],["riuscire","to manage (to do something); to succeed",[],[],"🏆"],["ottenere","to obtain; to get",[],[],"📥"],["raggiungere","to reach; to catch up with",[],[],"🏁"],["evitare","to avoid",[],[],"🙅"],["sviluppare","to develop",[],[],"📈"],["migliorare","to improve; to get better",[],[],"📈"],["peggiorare","to get worse; to make worse",[],[],"📉"],["aumentare","to increase; to go up",[],[],"📈"],["diminuire","to decrease; to go down",["calare"],[],"📉"],["proteggere","to protect",[],[],"🛡️"],["risparmiare","to save (money or time)",[],[],"🐷"],["sprecare","to waste",[],[],"🗑️"],["riciclare","to recycle",[],[],"♻️"],["scegliere","to choose",[],[],"☝️"],["accettare","to accept",[],[],"✅"],["rifiutare","to refuse; to turn down",[],[],"🙅"],["permettere","to allow; to let",[],[],"✅"],["promettere","to promise",[],[],"🤞"],["proporre","to suggest; to propose",["suggerire"],[],"💡"],["convincere","to convince; to persuade",[],[],"🗣️"],["discutere","to discuss; to argue",[],[],"💬"],["litigare","to argue; to quarrel",[],[],"😠"],["lamentarsi","to complain",[],[],"😤"],["scusarsi","to apologise",[],["to apologize"],"🙇"],["arrabbiarsi","to get angry",[],[],"😠"],["preoccuparsi","to worry",[],[],"😟"],["innamorarsi","to fall in love",[],[],"😍"],["sposarsi","to get married",[],[],"💍"],["lasciarsi","to split up; to break up",[],[],"💔"],["trasferirsi","to move (house or city)",["traslocare"],[],"📦"],["crescere","to grow; to grow up",[],[],"🌱"],["invecchiare","to grow old; to age",[],[],"👴"],["accorgersi","to notice; to realise",["rendersi conto"],["to realize"],"💡"],["immaginare","to imagine",[],[],"💭"],["dubitare","to doubt",[],[],"🤨"],["fidarsi","to trust",[],[],"🤝"],["meritare","to deserve",[],[],"🏅"],["mancare","to be missing; to miss (someone)",[],[],"💔"],["sentirsi","to feel (ill, happy…)",[],[],"💭"],["interessarsi","to be interested (in)",[],[],"🤔"],["occuparsi","to deal with; to take care of",[],[],"🧰"],["prendersi cura","to look after; to take care of",[],[],"🤲"],["spostare","to move (something)",[],[],"📦"],["nascondere","to hide",[],[],"🙈"],["rompere","to break",[],[],"💥"],["riparare","to repair; to fix",["aggiustare"],[],"🔧"],["funzionare","to work (a machine)",[],[],"⚙️"],["scaricare","to download; to unload",[],[],"⬇️"],["caricare","to upload; to load; to charge",[],[],"⬆️"],["cancellare","to delete; to cancel",[],[],"🗑️"],["stampare","to print",[],[],"🖨️"],["iscriversi","to sign up; to enrol",[],[],"📝"],["laurearsi","to graduate",[],[],"🎓"],["assumere","to hire; to take on",[],[],"🤝"],["licenziare","to fire; to dismiss",[],[],"🚪"],["guadagnare","to earn",[],[],"💶"],["prestare","to lend",[],[],"🤲"],["restituire","to give back; to return",["ridare"],[],"↩️"],["ringraziare","to thank",[],[],"🙏"],["salutare","to greet; to say goodbye",[],[],"👋"],["festeggiare","to celebrate",[],[],"🎉"],["annoiarsi","to get bored",[],[],"🥱"]],"b1p":[["Da quanto tempo studi l'italiano?","how long have you been studying Italian? (informal)",["da quanto studi italiano?","da quanto tempo studia l'italiano?"],["how long have you studied italian"],"📚"],["Studio l'italiano da due anni.","I've been studying Italian for two years.",["studio italiano da due anni","da due anni"],["for two years"],"📚"],["Ci sono stato l'anno scorso.","I went there last year.",["ci sono stata l'anno scorso"],["i was there last year"],"✈️"],["Non ci sono mai stato.","I've never been there.",["non ci sono mai stata"],["i have never been there"],"🗺️"],["Ne vale la pena.","it's worth it.",["vale la pena"],["it is worth it"],"👍"],["Non vale la pena.","it's not worth it.",["non ne vale la pena"],["it isn't worth it"],"👎"],["Dipende.","it depends.",["dipende da te","dipende dal tempo"],["that depends"],"🤷"],["Ho cambiato idea.","I've changed my mind.",[],["i changed my mind"],"🔄"],["Mi sono sbagliato.","I made a mistake.",["mi sono sbagliata","ho sbagliato"],["i was wrong"],"❌"],["Non ne ho idea.","I have no idea.",["non ne ho la minima idea","non lo so proprio","~boh"],["no idea"],"🤷"],["Mi sa che…","I reckon…; I think…",["credo che","penso che"],["i suppose"],"💭"],["Spero di sì.","I hope so.",[],["hopefully"],"🤞"],["Spero di no.","I hope not.",[],[],"🤞"],["Credo di sì.","I think so.",["penso di sì"],["i believe so"],"💭"],["Credo di no.","I don't think so.",["penso di no","non credo"],["i think not"],"💭"],["Magari!","if only!; I wish!",[],[],"🌠"],["Meno male!","thank goodness!",["per fortuna"],["phew","thank god"],"😮‍💨"],["Che sfortuna!","what bad luck!",["~che sfiga"],["how unlucky"],"😣"],["Non ce la faccio più.","I can't take it any more.",["non ne posso più"],["i can't stand it any more","i can't cope"],"😫"],["Non vedo l'ora!","I can't wait!",["non vedo l'ora di vederti"],["i'm looking forward to it"],"🤩"],["Mi manchi.","I miss you.",["mi manchi tanto","mi manchi molto"],["i miss you so much"],"💔"],["Ti voglio bene.","I love you (family or friends).",["ti voglio tanto bene"],["love you"],"🤗"],["Ti amo.","I love you (romantic).",[],["i'm in love with you"],"❤️"],["Fammi sapere.","let me know. (informal)",["mi faccia sapere","fammelo sapere"],["keep me posted"],"📲"],["Ti richiamo più tardi.","I'll call you back later.",["ti chiamo dopo","ti richiamo dopo"],["i'll ring you back"],"📞"],["Pronto?","hello? (on the phone)",["pronto chi parla?"],["hello"],"📞"],["Chi parla?","who's speaking?",["con chi parlo?"],["who is this"],"📞"],["Posso lasciare un messaggio?","can I leave a message?",["vorrei lasciare un messaggio"],["could i leave a message"],"💬"],["Sono in ritardo.","I'm late.",[],["i am late","i'm running late"],"⏳"],["Scusa il ritardo.","sorry I'm late. (informal)",["scusi il ritardo","scusate il ritardo"],["sorry for being late"],"🙇"],["Non c'è fretta.","there's no hurry.",["con calma","fai con calma"],["no rush","take your time"],"🐢"],["Fa lo stesso.","it's all the same; it doesn't matter.",["è uguale","per me è uguale","non fa differenza"],["it makes no difference"],"🟰"],["Come mai?","how come?; why?",["perché?"],["why is that"],"❓"],["Sul serio?","seriously?; really?",["davvero?","dici sul serio?","~ma dai"],["are you serious","really"],"😮"],["Ma dai!","come on!; no way!",["~dai","~ma va"],["you're kidding"],"😲"],["Che figuraccia!","how embarrassing!",["ho fatto una figuraccia"],["what an embarrassment"],"😳"],["Ho fatto una bella figura.","I made a good impression.",["ho fatto bella figura"],["i came across well"],"😎"],["Mi dà fastidio.","it bothers me.",["mi dà molto fastidio","mi infastidisce"],["it annoys me"],"😤"],["Non mi va.","I don't feel like it.",["non ne ho voglia","non mi va proprio"],["i don't want to"],"😒"],["Ho voglia di un gelato.","I feel like an ice cream.",["mi va un gelato"],["i fancy an ice cream"],"🍨"],["Tocca a te.","it's your turn. (informal)",["è il tuo turno","tocca a Lei"],["your turn"],"👉"],["Lascia stare.","never mind; forget it.",["lascia perdere","lasci stare","lasci perdere"],["forget about it"],"🤷"],["Fai pure.","go ahead. (informal)",["faccia pure","prego","fai pure con calma"],["go on then"],"👍"],["Volere è potere.","where there's a will, there's a way.",[],[],"💪"],["Chi dorme non piglia pesci.","the early bird catches the worm.",[],[],"🐟"],["Meglio tardi che mai.","better late than never.",[],[],"⏰"],["Piano piano.","little by little; slowly.",["poco a poco","pian piano"],["bit by bit","step by step"],"🐢"],["Come al solito.","as usual.",["come sempre"],["same as always"],"🔁"],["Per fortuna…","luckily…",["fortunatamente","meno male che"],["fortunately"],"🍀"],["Non è colpa mia.","it's not my fault.",[],["it isn't my fault"],"🙅"],["Ho perso il treno.","I missed the train.",[],["i've missed the train"],"🚆"],["Mi hanno rubato il portafoglio.","my wallet has been stolen.",["mi hanno rubato il portafogli"],["someone stole my wallet"],"👛"],["Vorrei fare un reclamo.","I'd like to make a complaint.",["vorrei lamentarmi"],["i want to complain"],"📝"],["Potrebbe abbassare la musica?","could you turn the music down? (formal)",["potresti abbassare la musica?","puoi abbassare la musica?"],["can you turn down the music"],"🔉"],["Le dispiace se apro la finestra?","do you mind if I open the window? (formal)",["ti dispiace se apro la finestra?","posso aprire la finestra?"],["can i open the window"],"🪟"]]};
+/* each row: [italian, english, otherItalian[], otherEnglish[], picture] (internally the target-language field is still called es); a leading ~ marks a casual form */
+const LEVELS={a1:'A1',a2:'A2',b1:'B1'};
+function build(rows,type,deck){return rows.map(([es,en,esA,enA,pic,ph])=>{
+  const strip=a=>a.map(x=>x.replace(/^~/,''));
+  return{id:deck+':'+es+'|'+en,es,en,type,deck,pic:pic||'',ph:ph||null,esA:strip(esA),enA:strip(enA),
+    casual:new Set([...esA,...enA].filter(x=>x[0]==='~').map(x=>x.slice(1)))}})}
+const CARDS=[];
+for(const d of Object.keys(LEVELS)){
+  const W=build(DATA[d+'w'],'w',d),P=build(DATA[d+'p'],'p',d);let p=0;
+  const gap=W.length/Math.max(1,P.length);W.forEach((w,i)=>{if(p<P.length&&i>=Math.floor(p*gap))CARDS.push(P[p++]);CARDS.push(w)});while(p<P.length)CARDS.push(P[p++]);  // phrases spread through the whole level
+}
+
+/* ---------- storage ---------- */
+const KEY='it-speaking-v1';
+let S={cards:{},day:'',newDone:{je:0,ej:0},set:{dir:'je',newPerDay:10,gap:6,rate:0.85,auto:1,types:'both',decks:['a1'],walkMode:'speak'}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){S={...S,...s,set:{...S.set,...(s.set||{})}}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function rollDay(){if(S.day!==today()){S.day=today();S.newDone={je:0,ej:0};save()}}
+rollDay();
+let _pk='',_pool=[];
+const pool=()=>{const key=S.set.decks.join()+'/'+S.set.types;if(key!==_pk){_pk=key;_pool=CARDS.filter(c=>S.set.decks.includes(c.deck)&&(S.set.types==='both'||(S.set.types==='words')===(c.type==='w')))}return _pool};
+
+/* ---------- scheduler (Anki-style SM-2 with learning steps) ---------- */
+const MIN=60e3,DAY=864e5,STEPS=[1,10];
+const ck=c=>S.set.dir+':'+c.id;
+const st=c=>S.cards[ck(c)];
+/* ---------- FSRS-6 spaced repetition (ported from open-spaced-repetition/ts-fsrs, MIT) ---------- */
+const FW=[0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542];
+const F_DECAY=-FW[20],F_FACTOR=Math.round((Math.exp(Math.log(0.9)/F_DECAY)-1)*1e8)/1e8;
+const fClamp=(x,a,b)=>Math.min(Math.max(x,a),b);
+const fRound=x=>Math.round(x*1e8)/1e8;
+const fRetr=(t,s)=>fRound(Math.pow(1+F_FACTOR*t/s,F_DECAY));
+const fInitS=g=>fClamp(FW[g-1],0.001,36500);
+const fInitD=g=>fRound(FW[4]-Math.exp((g-1)*FW[5])+1);
+function fNextD(d,g){const nd=d+fRound((-FW[6]*(g-3))*(10-d)/9);return fClamp(fRound(FW[7]*fInitD(4)+(1-FW[7])*nd),1,10)}
+function fRecallS(d,s,r,g){return fRound(fClamp(s*(1+Math.exp(FW[8])*(11-d)*Math.pow(s,-FW[9])*(Math.exp((1-r)*FW[10])-1)*(g===2?FW[15]:1)*(g===4?FW[16]:1)),0.001,36500))}
+function fForgetS(d,s,r){const sf=fRound(fClamp(FW[11]*Math.pow(d,-FW[12])*(Math.pow(s+1,FW[13])-1)*Math.exp((1-r)*FW[14]),0.001,36500));
+  return fClamp(fRound(s/Math.exp(FW[17]*FW[18])),0.001,sf)}
+function fShortS(s,g){let k=Math.pow(s,-FW[19])*Math.exp(FW[17]*(g-3+FW[18]));if(g>=2)k=Math.max(k,1);return fRound(fClamp(s*k,0.001,36500))}
+// memory state after a review t days after the previous one, grade g (1 Again .. 4 Easy)
+function fNextState(st,t,g){
+  if(!st)return{s:fInitS(g),d:fClamp(fInitD(g),1,10)};
+  const r=fRetr(t,st.s);let s;
+  if(t===0)s=fShortS(st.s,g);else if(g===1)s=fForgetS(st.d,st.s,r);else s=fRecallS(st.d,st.s,r,g);
+  return{s,d:fNextD(st.d,g)};
+}
+const fIvl=(s,ret)=>Math.max(Math.round((s/F_FACTOR)*(Math.pow(ret,1/F_DECAY)-1)),1);
+
+const dayNo=ts=>Math.floor((ts-new Date(ts).getTimezoneOffset()*60000)/DAY);   // local calendar day
+// memory state; cards studied before FSRS start from their SM-2 interval and ease
+function fState(cs){
+  if(cs&&cs.fs>0)return{s:cs.fs,d:cs.fd};
+  if(cs&&!cs.learning&&cs.ivl>0)return{s:Math.max(cs.ivl,0.1),d:fClamp(5+(2.5-(cs.ease||2.5))*4,1,10)};
+  return null;
+}
+function scheduleFSRS(prev,g,now){
+  const G=g+1,ret=+S.set.retention||0.9;
+  const cs=prev?{...prev}:{ivl:0,ease:2.5,reps:0,lapses:0,step:0,learning:true};
+  const st0=fState(prev);
+  const last=prev&&(prev.last||(prev.due&&prev.ivl?prev.due-prev.ivl*DAY:0));
+  const t=st0&&last?Math.max(0,dayNo(now)-dayNo(last)):0;
+  const st=fNextState(st0,t,G);
+  cs.fs=st.s;cs.fd=st.d;cs.last=now;cs.reps=(cs.reps||0)+1;cs.ease=cs.ease||2.5;
+  if(cs.learning){
+    // learning steps (1 min, 10 min) as before, then FSRS takes over
+    if(G===1){cs.step=0;cs.due=now+STEPS[0]*MIN}
+    else if(G===2){cs.due=now+Math.round(STEPS[Math.min(cs.step,STEPS.length-1)]*1.5)*MIN}
+    // right first time on a brand-new card: no 10-minute repeat, straight to its first interval
+    else if(G===3&&!prev){cs.learning=false;cs.ivl=fIvl(st.s,ret);cs.due=now+cs.ivl*DAY}
+    else if(G===3){cs.step++;if(cs.step>=STEPS.length){cs.learning=false;cs.ivl=fIvl(st.s,ret);cs.due=now+cs.ivl*DAY}else cs.due=now+STEPS[cs.step]*MIN}
+    else{cs.learning=false;const good=fIvl(fNextState(st0,t,3).s,ret);cs.ivl=Math.max(fIvl(st.s,ret),good+1);cs.due=now+cs.ivl*DAY}
+  }else if(G===1){cs.lapses=(cs.lapses||0)+1;cs.learning=true;cs.step=1;cs.ivl=fIvl(st.s,ret);cs.due=now+STEPS[1]*MIN}
+  else{
+    // Hard < Good < Easy, at least a day apart (as in the reference scheduler)
+    const iv=[2,3,4].map(x=>fIvl(fNextState(st0,t,x).s,ret));
+    const a=Math.min(iv[0],36500),b=Math.min(Math.max(iv[1],a+1),36500),c=Math.min(Math.max(iv[2],b+1),36500);
+    cs.ivl=[a,b,c][G-2];cs.due=now+cs.ivl*DAY;
+  }
+  return cs;
+}
+function schedule(cs,g,now){return S.set.algo==='sm2'?scheduleSM2(cs,g,now):scheduleFSRS(cs,g,now)}
+function scheduleSM2(cs,g,now){
+  cs=cs?{...cs}:{ivl:0,ease:2.5,reps:0,lapses:0,step:0,learning:true};
+  cs.reps++;
+  if(cs.learning){
+    if(g===0){cs.step=0;cs.due=now+STEPS[0]*MIN}
+    else if(g===1){cs.due=now+Math.round(STEPS[cs.step]*1.5)*MIN}
+    else if(g===2){cs.step++;if(cs.step>=STEPS.length){cs.learning=false;cs.ivl=Math.max(1,cs.ivl);cs.due=now+cs.ivl*DAY}else cs.due=now+STEPS[cs.step]*MIN}
+    else{cs.learning=false;cs.ivl=cs.ivl>0?cs.ivl+1:4;cs.due=now+cs.ivl*DAY}
+  }else{
+    if(g===0){cs.lapses++;cs.ease=Math.max(1.3,cs.ease-.2);cs.ivl=Math.max(1,Math.round(cs.ivl*.5));cs.learning=true;cs.step=1;cs.due=now+STEPS[1]*MIN}
+    else{
+      if(g===1){cs.ivl=Math.max(cs.ivl+1,Math.round(cs.ivl*1.2));cs.ease=Math.max(1.3,cs.ease-.15)}
+      if(g===2){cs.ivl=Math.max(cs.ivl+1,Math.round(cs.ivl*cs.ease))}
+      if(g===3){cs.ivl=Math.max(cs.ivl+1,Math.round(cs.ivl*cs.ease*1.3));cs.ease+=.15}
+      cs.due=now+cs.ivl*DAY;
+    }
+  }
+  return cs;
+}
+function fmt(ms){const m=ms/MIN;if(m<60)return Math.max(1,Math.round(m))+'m';const h=m/60;if(h<24)return Math.round(h)+'h';const d=h/24;if(d<30)return Math.round(d)+'d';return (d/30).toFixed(1).replace('.0','')+'mo'}
+function grade(c,g){const isNew=!st(c);gradeBase(c,g);logReview(g,isNew);(S.revlog=S.revlog||[]).push([ck(c),Date.now(),g]);if(S.revlog.length>20000)S.revlog.splice(0,S.revlog.length-20000);save()}
+function gradeBase(c,g){rollDay();const now=Date.now();revSinceNew=st(c)?revSinceNew+1:0;if(!st(c)&&g<3)S.newDone[S.set.dir]++;S.cards[ck(c)]=schedule(st(c),g,now);save()}
+function counts(){
+  rollDay();const now=Date.now();let due=0,fresh=0;
+  for(const c of pool()){const s=st(c);if(!s)fresh++;else if(s.due<=now)due++}
+  return{due,fresh:Math.min(fresh,Math.max(0,S.set.newPerDay-S.newDone[S.set.dir]))};
+}
+let lastId=null;
+let walkSkip=new Set();
+// new cards are mixed in among reviews: one new card after every 3 reviews (reviews still come by their intervals)
+let revSinceNew=0;
+function nextCard(){
+  rollDay();const now=Date.now();const sk=c=>!(walking&&walkSkip.has(c.id));
+  const pick=list=>{list.sort((a,b)=>st(a).due-st(b).due);const f=list.find(c=>c.id!==lastId);return f||list[0]};
+  const due=pool().filter(c=>{const s=st(c);return s&&s.due<=now&&sk(c)});
+  let fresh=null;
+  if(S.newDone[S.set.dir]+(walking?walkNew:0)<S.set.newPerDay){
+    const ds=S.set.decks;
+    for(let i=0;i<ds.length&&!fresh;i++){const dk=ds[(S.newDone[S.set.dir]+i)%ds.length];fresh=pool().find(c=>c.deck===dk&&!st(c)&&c.id!==lastId&&sk(c))||null}
+  }
+  if(due.length>1||(due.length===1&&due[0].id!==lastId))return fresh&&revSinceNew>=3?fresh:pick(due);
+  if(fresh)return fresh;
+  if(due.length)return due[0];
+  const ahead=pool().filter(c=>{const s=st(c);return s&&s.learning&&s.due<=now+20*MIN&&sk(c)});
+  if(ahead.length)return pick(ahead);
+  return null;
+}
+
+/* ---------- native Android app bridge (used only inside the installed Android app) ---------- */
+const NAT=window.NativeApp||null;
+let _nid=0;const _ntts={},_nsr={};
+window.__nativeTtsDone=id=>{const f=_ntts[id];if(f){delete _ntts[id];f()}};
+window.__nativeSr=(id,kind,data)=>{const h=_nsr[id];if(h)h[kind](data)};
+function speakNative(text,lang){return new Promise(res=>{const id='t'+(++_nid);_ntts[id]=res;
+  NAT.speak(text,lang,lang.startsWith('en')?1:+S.set.rate,id,(S.set.voice||{})[lang.slice(0,2).toLowerCase()]||'');setTimeout(()=>window.__nativeTtsDone(id),4000+text.length*300)})}
+function listenNative(lang,ms,onHeard){return new Promise(res=>{
+  const id='r'+(++_nid);let interim='',done=false,t;
+  const fin=v=>{if(done)return;done=true;clearTimeout(t);delete _nsr[id];curRec=null;res(v)};
+  _nsr[id]={partial:x=>{if(x){interim=x;onHeard&&onHeard(x)}},result:a=>fin(a&&a.length?a:interim?[interim]:[]),
+    error:c=>{if(c==='not-allowed'||c==='unavailable'){micBlocked=true;showMicNote();fin(null)}else fin(interim?[interim]:[])}};
+  curRec={abort(){try{NAT.abortListening()}catch(e){}fin(interim?[interim]:[])}};
+  t=setTimeout(()=>{try{NAT.stopListening()}catch(e){}t=setTimeout(()=>fin(interim?[interim]:[]),2000)},ms);
+  if(NAT.listenWith)NAT.listenWith(lang,id,S.set.srMode==='search'?'search':'chrome');else NAT.listen(lang,id)})}
+/* ---------- speech out ---------- */
+let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function pickVoice(lang){const want=(S.set.voice||{})[lang.slice(0,2).toLowerCase()];if(want){const w=voices.find(v=>v.name===want);if(w)return w}
+  const L=lang.toLowerCase();const n=v=>v.lang.replace('_','-').toLowerCase();
+  return voices.find(v=>n(v)===L&&/google|siri|enhanced|premium|natural/i.test(v.name))||voices.find(v=>n(v)===L)||voices.find(v=>n(v).startsWith(L.slice(0,2)))}
+// phones put the speaker/Bluetooth to sleep between sounds, which clips the start of the next word:
+// keep it awake with an inaudible tone while speaking, and give it a moment after a quiet spell
+let _ka=null,_kaT=null,_lastSpoke=0;
+function audioAwake(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+  if(!_ka){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=30;g.gain.value=0.0006;o.connect(g).connect(actx.destination);o.start();_ka=o}
+  clearTimeout(_kaT);_kaT=setTimeout(audioSleep,2500)}catch(e){}}
+// never play anything while the microphone is listening: it makes phones process the mic differently
+function audioSleep(){clearTimeout(_kaT);try{_ka&&_ka.stop()}catch(e){}_ka=null}
+function speak(text,lang){const cold=Date.now()-_lastSpoke>3000||!_ka;audioAwake();
+  return (cold?wait(lang.startsWith('en')?150:350):Promise.resolve()).then(()=>NAT?speakNative(text,lang):speakWeb(text,lang)).then(v=>{_lastSpoke=Date.now();audioAwake();return v})}
+function speakWeb(text,lang){return new Promise(res=>{
+  if(!('speechSynthesis' in window))return res();
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=pickVoice(lang);if(v)u.voice=v;
+  u.rate=lang.startsWith('it')?+S.set.rate:1;
+  let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(t);res()};
+  u.onend=fin;u.onerror=fin;const t=setTimeout(fin,3000+text.length*120);
+  if(speechSynthesis.speaking)speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+})}
+const sayable=s=>s.replace(/\(.*?\)/g,'').replace(/…/g,'').split(';').map(x=>x.trim()).filter(Boolean);
+// spoken English prompt: keep the hints (formal, polite, male, weather…) so walk mode is unambiguous by ear
+const HINT_INLINE=/^(my|your|someone's|someone else's|one|one's|way|ok|a|the|to|to be)$/i;
+function enSay(c){return c.en.split(';').map(seg=>{const hints=[];
+  const base=seg.replace(/\(([^)]*)\)/g,(m,x)=>{x=x.trim();if(HINT_INLINE.test(x))return ' '+x+' ';
+    if(/^[ -~]+$/.test(x)&&!/^(mi piace|mi fa male|c'è|ok)$/i.test(x))hints.push(x);return ' '})
+    .replace(/…/g,'').replace(/\s+/g,' ').trim();
+  const h=hints.join(', ').replace(/\be\.g\.,?/g,'for example').replace(/\babbr\./g,'short form').replace(/\betc\./g,'and so on');
+  return base?(h?base+', '+h:base):''}).filter(Boolean).join('. Or, ')}
+const esSay=c=>c.es.replace(/…/g,'');
+const promptOf=c=>S.set.dir==='je'?[esSay(c),'it-IT']:phraseOn(c)?[plainPh(c.ph[1]),'en-GB']:[enSay(c),'en-GB'];
+const answerOf=c=>S.set.dir==='je'?[enSay(c),'en-GB']:phraseOn(c)?[plainPh(c.ph[0]),'it-IT']:[altShown&&c===cur?altShown.replace(/…/g,''):esSay(c),'it-IT'];
+
+let actx;
+function tone(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;
+  (ok?[660,880]:[300,220]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='sine';
+    g.gain.setValueAtTime(0,t+i*.13);g.gain.linearRampToValueAtTime(.18,t+i*.13+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.13+.22);
+    o.connect(g).connect(actx.destination);o.start(t+i*.13);o.stop(t+i*.13+.25)})}catch(e){}}
+
+/* ---------- speech in ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let micBlocked=NAT?!NAT.srAvailable():!SR,curRec=null;
+// keep listening until the answer time is up: phone recognizers often stop after a second or two of silence
+let listenGen=0;
+function abortListening(){listenGen++;try{curRec&&curRec.abort()}catch(e){}}
+async function listen(lang,ms,onHeard){
+  audioSleep();
+  const gen=++listenGen,until=Date.now()+ms;
+  await new Promise(r=>setTimeout(r,250));
+  while(gen===listenGen){
+    const left=until-Date.now();if(left<700)return [];
+    const h=await (NAT?listenNative:listenWeb)(lang,left,onHeard);
+    if(h===null)return null;
+    if(gen!==listenGen||h.some(x=>x&&x.trim()))return h;
+    await new Promise(r=>setTimeout(r,200));
+  }
+  return [];
+}
+function listenWeb(lang,ms,onHeard){return new Promise(res=>{
+  let rec,t,finished=false,alts=[],interim='';
+  const finish=v=>{if(finished)return;finished=true;clearTimeout(t);curRec=null;try{rec&&rec.abort()}catch(e){}res(v)};
+  try{rec=new SR()}catch(e){return finish(null)}
+  curRec=rec;rec.lang=lang;rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
+  rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){for(let j=0;j<r.length;j++)alts.push(r[j].transcript)}else interim=r[0].transcript}onHeard&&onHeard(alts[0]||interim)};
+  rec.onerror=e=>{if(e.error==='network'){micErr='network'}if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){micErr=e.error;micBlocked=true;showMicNote();finish(null)}};
+  rec.onend=()=>finish(alts.length?alts:interim?[interim]:[]);
+  t=setTimeout(()=>{try{rec.stop()}catch(e){}t=setTimeout(()=>finish(alts.length?alts:interim?[interim]:[]),900)},ms);
+  try{rec.start()}catch(e){finish(null)}
+})}
+
+
+// the removed on-phone recognizer stored 34 MB of speech data: free it
+try{indexedDB.deleteDatabase('/vosk')}catch(e){}
+
+/* ---------- phrase mode: answer a word card with an example phrase ---------- */
+const plainPh=s=>s.replace(/[\[\]]/g,'');
+const markPh=s=>escH(s).replace(/\[(.*?)\]/g,'<b class="tw">$1</b>');
+function phraseOn(c){if(!c||!c.ph||S.set.dir!=='ej'||c.type!=='w')return false;
+  const m=S.set.phraseMode||'auto';return m==='always'||(m==='auto'&&!!(S.phr||{})[c.id])}
+function setPhrase(c,on){S.phr=S.phr||{};S.miss=S.miss||{};if(on)S.phr[c.id]=1;else{delete S.phr[c.id];S.miss[c.id]=0}save()}
+function noteMiss(c){S.miss=S.miss||{};S.miss[c.id]=(S.miss[c.id]||0)+1;save();return S.miss[c.id]}
+function canSwitch(c){return c&&c.ph&&S.set.dir==='ej'&&c.type==='w'&&(S.set.phraseMode||'auto')==='auto'&&!phraseOn(c)}
+const NUMW='zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove venti'.split(' ');
+const phWords=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>/^\d+$/.test(w)&&+w<=20?NUMW[+w]:w);
+function wordHit(h,t){return h===t||phonEs(h)===phonEs(t)||(S.set.check!=='strict'&&softNear(phonEs(h),phonEs(t)))}
+// right if the card's word is in what you said and most of the phrase is there too
+function judgePhrase(c,heard){
+  const exp=phWords(plainPh(c.ph[0])),tgt=phWords((c.ph[0].match(/\[(.*?)\]/)||['',''])[1]);
+  return heard.some((h,i)=>{const H=phWords(h);if(!H.length)return false;
+    // the card's word, or any of its accepted alternatives (e.g. ragazzo, giovane…)
+    const opts=[tgt,...(c.esA||[]).map(x=>phWords(x.replace(/^(il|lo|la|i|gli|le|l|un|uno|una|dei|degli|delle) /i,'').replace(/^(l|un)'/i,'')))].filter(o=>o.length);
+    const hasT=opts.some(o=>o.every(t=>H.some(w=>wordHit(w,t))));
+    // most of the rest of the phrase should be there too (articles and endings may differ)
+    const rest=exp.filter(e=>!tgt.includes(e));
+    const found=rest.filter(e=>H.some(w=>wordHit(w,e)||(w.length>3&&e.length>3&&w.slice(0,4)===e.slice(0,4)))).length;
+    const ok=hasT&&(!rest.length||found/rest.length>=.5||H.length<=tgt.length+1);
+    if(ok){// exact if it's the phrase word for word, with the card's word or one of its accepted alternatives
+      const hs=H.join(' '),ti=exp.findIndex(e=>e===tgt[0]);
+      const vars=opts.map(o=>ti<0?exp:[...exp.slice(0,ti),...o,...exp.slice(ti+tgt.length)]);
+      const hit=vars.find(v=>v.join(' ')===hs||phonEs(v.join(' '))===phonEs(hs));
+      lastHit={i,said:h,ans:hit?h:plainPh(c.ph[0]),exact:!!hit}}
+    return ok});
+}
+
+let phShowMiss=0,phShowId=null;
+// on the Speak button: second miss on a short word in this showing switches the card to its phrase
+function phMaybeSwitch(){
+  if(phShowId!==cur.id){phShowId=cur.id;phShowMiss=0}
+  if(!canSwitch(cur))return false;
+  phShowMiss++;noteMiss(cur);
+  if(phShowMiss<2)return false;
+  setPhrase(cur,true);triedWrong=false;
+  feedback={cls:'info',text:'Your phone keeps mishearing this word, so try it in a phrase. Tap Speak and say the whole phrase.'};render();
+  const pr=promptOf(cur);if(+S.set.auto)speak(pr[0],pr[1]);
+  return true;
+}
+document.addEventListener('click',e=>{if(e.target.closest('#phSingle')){setPhrase(cur,false);phShowMiss=0;feedback=null;render();
+  const pr=promptOf(cur);if(+S.set.auto)speak(pr[0],pr[1])}});
+/* ---------- answer checking ---------- */
+function lev(a,b){const m=a.length,n=b.length;if(!m||!n)return Math.max(m,n);let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
+const sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
+const overlap=(h,t)=>{const tw=t.split(' ');if(tw.length<3)return 0;const hw=new Set(h.split(' '));return tw.filter(w=>hw.has(w)).length/tw.length};
+const NUM={one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10'};
+function normEn(s){s=s.toLowerCase().replace(/\(.*?\)/g,' ').replace(/…/g,' ').replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+  s=s.replace(/^(to|the|a|an|my|it's|its|it is)\s+/,'');return s.split(' ').map(w=>NUM[w]||w).join(' ')}
+const ESNUM={uno:'1',un:'1',una:'1',due:'2',tre:'3',quattro:'4',cinque:'5',sei:'6',sette:'7',otto:'8',nove:'9',dieci:'10'};
+// Italian: ignore accents, punctuation and a leading article, so "cane" counts for "il cane" and "acqua" for "l'acqua"
+function normEs(s){s=s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/…/g,' ').replace(/[’`]/g,"'").replace(/\b(l|un|dell|all|nell|sull|dall|quest|quell|c|d|s|m|t|v|n)'/g,'$1 ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  s=s.replace(/^(il|lo|la|i|gli|le|l|un|uno|una)\s+(?=\S)/,'');return s.split(' ').map(w=>ESNUM[w]||w).join(' ')}
+const enTargets=c=>[...c.en.split(';'),c.en,...c.enA].map(normEn).filter(Boolean);
+const esTargets=c=>[c.es,...c.esA,...c.enA.filter(x=>/^\d+$/.test(x))].map(normEs).filter(Boolean);
+let lastMatch=null,altShown=null;
+function judgeShow(c,heard){const ok=judge(c,heard);altShown=ok&&S.set.dir==='ej'?lastMatch:null;return ok}
+// Italian spellings that sound the same, and what phones often blur: silent h (ho/o), ch/k, double consonants, j/y/i
+function phonEs(s){return s.replace(/\s+/g,'').replace(/ch/g,'k').replace(/gh/g,'g').replace(/h/g,'').replace(/c([aou])/g,'k$1').replace(/cq|qu/g,'kw').replace(/q/g,'k')
+  .replace(/[jy]/g,'i').replace(/x/g,'ks').replace(/(.)\1+/g,'$1')}
+// Forgiving mode: phones often swap a voiced/unvoiced pair (t/d, p/b, k/g, s/z, f/v)
+let lastLenient=false;
+const SOFT='tdpbkgszfv';
+function softNear(a,b){
+  if(b.length<4)return false;
+  if(a.length===b.length){let d=0,ok=true;for(let i=0;i<a.length;i++)if(a[i]!==b[i]){d++;if(!(SOFT.includes(a[i])&&SOFT.includes(b[i])))ok=false}return d===1&&ok}
+  if(Math.abs(a.length-b.length)===1){const [l,sh]=a.length>b.length?[a,b]:[b,a];
+    for(let i=0;i<l.length;i++)if(l[i]==='i'&&l.slice(0,i)+l.slice(i+1)===sh)return true}  // a dropped i (scienza/scenza, ciliegia)
+  return false}
+function phonMatch(h,t){const a=phonEs(h),b=phonEs(t);if(a===b||(b.length>=5&&sim(a,b)>=.82))return true;
+  if(S.set.check!=='strict'&&softNear(a,b)){lastLenient=true;return true}return false}
+function heardAlts(heard){return (()=>{const o=[...new Set(heard.slice(1).filter(x=>x&&x.trim()&&x!==heard[0]))].slice(0,3);return o.length?' (or “'+o.join('”, “')+'”)':''})()}
+let lastHit=null;
+function judge(c,heard){
+  lastLenient=false;lastHit=null;
+  if(!heard||!heard.length)return false;
+  if(phraseOn(c)){lastMatch=null;return judgePhrase(c,heard)}
+  if(S.set.dir==='je'){const T=enTargets(c);const disp=[...c.en.split(';').map(x=>x.trim()),c.en,...c.enA];
+    for(const exact of [true,false])for(let i=0;i<heard.length;i++){const h=normEn(heard[i]);
+      for(let j=0;j<T.length;j++){const t=T[j];if(exact?h===t:((' '+h+' ').includes(' '+t+' ')||sim(h,t)>=.8||overlap(h,t)>=.75)){lastHit={i,said:heard[i],ans:disp[j]||c.en,exact};return true}}}
+    return false}
+  // find which answer you gave: exact matches first, then close ones; the card's own answer wins ties
+  // Italian usually drops the subject pronoun, so 'lui non può…' = 'non può…'
+  const dp=x=>x.replace(/^(io|tu|lui|lei|noi|voi|loro) (?=\S+ )/,'');
+  const P=[[c.es,[c.es,...c.enA.filter(x=>/^\d+$/.test(x))]],...c.esA.map(a=>[a,[a]])].map(([l,ts])=>[l,ts.map(normEs).map(dp).filter(Boolean)]);
+  const H=heard.map(normEs).map(dp);lastMatch=null;
+  const close=(h,t)=>phonMatch(h,t)||h===t||(t.length>=2&&(' '+h+' ').includes(' '+t+' '))||(t.length>6&&sim(h,t)>=(t.length>12?.75:.8))||overlap(h,t)>=.8;
+  // same sound, different spelling (b/v, ll/y…) still counts as exact
+  const same=(h,t)=>h===t||phonEs(h)===phonEs(t);
+  for(const [exact,pass] of [[true,same],[false,close]])for(const [l,ts] of P)for(let i=0;i<H.length;i++)if(ts.some(t=>pass(H[i],t))){
+    lastMatch=l===c.es?null:l;lastHit={i,said:heard[i],ans:l,exact:exact&&!lastLenient};return true}
+  return false;
+}
+function casualHit(c,heard){
+  if(!c.casual.size)return false;
+  const n=S.set.dir==='je'?normEn:normEs;const cas=[...c.casual].map(n);
+  const main=S.set.dir==='je'?c.en.split(';').map(normEn):[normEs(c.es)];
+  return heard.some(h=>cas.includes(n(h)))&&!heard.some(h=>main.includes(n(h)));
+}
+
+
+/* ---------- telling you exactly what was accepted ---------- */
+// words of a that aren't in b get marked
+function markDiff(a,b,norm){const B=new Set(b.split(/\s+/).map(norm).filter(Boolean));
+  return a.split(/\s+/).map(w=>{const n=norm(w);return n&&!B.has(n)?'<b class="dw">'+escH(w)+'</b>':escH(w)}).join(' ')}
+function okFeedback(heard){
+  const h=lastHit||{i:0,said:heard[0],ans:'',exact:true};
+  const extra=(casualHit(cur,heard)?' · casual form':'');
+  const first='';  // we show the guess that matched; the phone's other guesses are just noise
+  lastHeard=h.said;
+  if(h.exact)return{cls:'ok',text:'',html:`Correct — heard “${escH(h.said)}”${extra}${first}`};
+  const n=S.set.dir==='je'?normEn:normEs;
+  return{cls:'close',text:'',html:`<b>Accepted as close</b> — not an exact match${extra}`+
+    `<span class="fbcmp"><span class="fbl">You said</span> “${markDiff(h.said,h.ans,n)}”</span>`+
+    `<span class="fbcmp"><span class="fbl">Answer</span> “${markDiff(h.ans,h.said,n)}”</span>${first}`+
+    `<span class="fbsub">If the difference matters, tap “I got it wrong”.</span>`};
+}
+/* ---------- rendering ---------- */
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let cur=null,revealed=false,feedback=null,suggest=null,showAlts=false,showFix=false,fixKind='missing',fixText='',lastHeard='';
+const REPO='https://github.com/rosybence/n5-flashcards/issues/new';
+const KINDS={missing:'Add a missing answer',wrong:'Translation seems wrong',other:'Something else'};
+function fixUrl(){
+  const dir=S.set.dir==='je'?'Italian → English':'English → Italian';
+  const title=`[Italian] ${cur.es} (${cur.en}): ${KINDS[fixKind].toLowerCase()}${fixText?' — '+fixText.slice(0,60):''}`;
+  const body=[`Card: ${cur.es}`,`English: ${cur.en}`,`Level: ${LEVELS[cur.deck]}`,`Mode: ${dir}`,lastHeard?`App heard: ${lastHeard}`:'',`Type: ${KINDS[fixKind]}`,'',`Suggestion: ${fixText||'(none)'}`].filter((x,i)=>x||i===6).join('\n');
+  return REPO+'?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body)+'&labels=italian';
+}
+function fixHtml(){
+  if(!showFix)return `<button class="fix-btn" id="fixBtn">Suggest a fix</button>`;
+  return `<div class="fix"><div class="fix-kinds" role="group" aria-label="What's the problem">${Object.entries(KINDS).map(([k,v])=>`<button data-kind="${k}" aria-pressed="${fixKind===k}">${v}</button>`).join('')}</div>
+  <label class="fix-label" for="fixText">${fixKind==='missing'?'What answer should count?':fixKind==='wrong'?'What should it say instead?':'What’s the problem?'}</label>
+  <input id="fixText" type="text" autocomplete="off" value="${escH(fixText).replace(/"/g,'&quot;')}" placeholder="${fixKind==='missing'?'e.g. vale or OK':'Type your suggestion'}">
+  ${lastHeard?`<p class="fix-note">Includes what the app heard: “${escH(lastHeard)}”</p>`:''}
+  <div class="row"><button class="btn" id="fixCancel">Cancel</button><a class="btn primary" id="fixSend" href="${fixUrl()}" target="_blank" rel="noopener">Send on GitHub</a></div></div>`;
+}
+// other answers: only in the language you answer in
+function altsHtml(){
+  const es=S.set.dir==='ej';
+  const xs=(es?(altShown?[cur.es,...cur.esA.filter(x=>x!==altShown)]:cur.esA):cur.enA.filter(x=>!/^\d+$/.test(x)).filter(x=>!cur.en.split(';').map(normEn).includes(normEn(x))));
+  if(!xs.length)return '';
+  if(!showAlts)return `<button class="alts-btn" id="altsBtn" aria-expanded="false">Other answers · ${xs.length}</button>`;
+  const chips=xs.map(x=>{const c=cur.casual.has(x);const t=es?x:x.replace(/\bi\b/g,'I');return `<span class="chip${es?' esc':''}${c?' casual':''}">${escH(t)}${c?'<small>casual</small>':''}</span>`}).join('');
+  return `<button class="alts-btn" id="altsBtn" aria-expanded="true">Hide other answers</button><div class="alts"><div class="grp">${chips}</div></div>`;
+}
+// show the article in a lighter weight: "el perro"
+function esHtml(s){const m=s.match(/^(il |lo |la |i |gli |le |l'|l’)(.+)$/);return m?`<span class="art">${m[1].trim()}</span>${m[1].endsWith(' ')?' ':''}${escH(m[2])}`:escH(s)}
+function render(){
+  if(window.__rcReady&&(cur&&cur.id)!==rcCard)rcReset();
+  const k=counts();$('cDue').textContent=k.due;$('cNew').textContent=k.fresh;
+  document.querySelectorAll('[data-deck]').forEach(b=>b.setAttribute('aria-pressed',S.set.decks.includes(b.dataset.deck)));
+  $('brandSub').textContent=Object.keys(LEVELS).filter(d=>S.set.decks.includes(d)).map(d=>LEVELS[d]).join(' · ');
+  $('dJE').setAttribute('aria-pressed',S.set.dir==='je');$('dEJ').setAttribute('aria-pressed',S.set.dir==='ej');
+  const card=$('card');
+  if(!cur){card.innerHTML=`<div class="front"><div class="done"><b>¡Buen trabajo!</b>You're done for now. Come back later for reviews, or raise new cards per day in settings.</div></div>`;
+    $('actions').hidden=true;$('after').hidden=true;$('fbBar').hidden=true;return}
+  const isNew=!st(cur);const long=cur.es.length>18;
+  const ph=phraseOn(cur);
+  const front=S.set.dir==='je'?`<div class="es${long?' long':''}">${esHtml(cur.es)}</div>`:ph?`<div class="en-front ph"><span>${markPh(cur.ph[1])}</span><span class="phnote">Say the whole phrase in Italian</span>${(S.set.phraseMode||'auto')==='auto'?'<button class="phsingle" id="phSingle">Try the single word instead</button>':''}</div>`:`<div class="en-front">${escH(cur.en)}</div>`;
+  let html=`<span class="tag${isNew?' new':''}">${isNew?'New card':'Review'}${cur.type==='p'?' · Phrase':''}${ph?' · In a phrase':''} · ${LEVELS[cur.deck]}</span><div class="front">${front}</div>`;
+  if(revealed){
+    html+=`<div class="answer">${cur.pic?`<div class="pic" aria-hidden="true">${cur.pic}</div>`:''}${S.set.dir==='je'?`<div class="en">${escH(cur.en)}</div>`:(ph?`<div class="es long phans">${markPh(cur.ph[0])}</div><div class="phword">${esHtml(cur.es)} · ${escH(cur.en)}</div>`:`<div class="es${long?' long':''}">${esHtml(altShown||cur.es)}</div>`)}${altsHtml()}</div>`;
+  }
+  card.innerHTML=html;
+  const fb=$('fbBar');fb.hidden=!feedback;if(feedback){fb.className='feedback '+feedback.cls;if(feedback.html)fb.innerHTML=feedback.html;else fb.textContent=feedback.text}
+  $('fixArea').innerHTML=revealed?fixHtml():'';
+  $('actions').hidden=revealed;
+  $('mic').disabled=micBlocked;
+  $('after').hidden=!revealed||walking;
+  if(revealed){const now=Date.now(),s=st(cur);
+    const wrong=suggest===0;
+    const f=$('flip');f.className='btn '+(wrong?'right':'wrong');f.textContent=wrong?'✓ I was right':'✗ I got it wrong';
+    $('mark').innerHTML=wrong?`Marked <b class="no">wrong</b> · back in ${fmt(schedule(s,0,now).due-now)}`:`Marked <b class="ok">right</b> · next in ${fmt(schedule(s,2,now).due-now)}`;
+    $('grades').innerHTML=['Again','Hard','Good',s?'Easy':'Know it'].map((n,i)=>`<button data-g="${i}">${n}<small>${fmt(schedule(s,i,now).due-now)}</small></button>`).join('')}
+}
+function resetCard(){altShown=null;revealed=false;feedback=null;suggest=null;showAlts=false;showFix=false;fixText='';lastHeard=''}
+let triedWrong=false;
+function show(){triedWrong=false;cur=nextCard();resetCard();render();
+  const pr=cur&&promptOf(cur);if(pr&&+S.set.auto&&!walking&&userActed)speak(pr[0],pr[1])}
+function doReveal(){revealed=true;render();const [t,l]=answerOf(cur);return speak(t,l)}
+function answerGrade(g){if(!cur)return;grade(cur,g);lastId=cur.id;show()}
+function heardFeedback(ok,heard){lastHeard=heard&&heard[0]||'';
+  if(ok&&heard&&heard.length){feedback=okFeedback(heard);return}
+  feedback=heard&&heard.length?{cls:ok?'ok':'no',text:(ok?'Correct — heard “':'Not quite — heard “')+heard[0]+'”'+(ok?'':heardAlts(heard))+(ok&&casualHit(cur,heard)?' · casual form':'')+(ok&&lastLenient?' · close enough':'')}:{cls:'no',text:'Didn’t catch anything'}}
+
+/* ---------- manual controls ---------- */
+let userActed=false;
+document.addEventListener('pointerdown',()=>{userActed=true},{once:true,capture:true});
+const cardClick=e=>{
+  if(e.target.closest('#altsBtn')){showAlts=!showAlts;render()}
+  else if(e.target.closest('#fixBtn')){showFix=true;render();setTimeout(()=>{const i=$('fixText');i&&i.focus()},50)}
+  else if(e.target.closest('#fixCancel')){showFix=false;fixText='';render()}
+  else if(e.target.closest('[data-kind]')){fixKind=e.target.closest('[data-kind]').dataset.kind;render()}
+  else if(e.target.closest('#fixSend')){setTimeout(()=>{showFix=false;fixText='';feedback={cls:'info',text:'Thanks — suggestion opened on GitHub. Tap Submit there to send it.'};render()},400)}
+};
+const fixInput=e=>{if(e.target.id==='fixText'){fixText=e.target.value;const a=$('fixSend');if(a)a.href=fixUrl()}};
+['card','fixArea'].forEach(id=>{$(id).addEventListener('click',cardClick);$(id).addEventListener('input',fixInput)});
+$('play').onclick=()=>{if(!cur)return;const x=revealed?answerOf(cur):promptOf(cur);speak(x[0],x[1])};
+$('reveal').onclick=()=>{if(cur&&!revealed){if(triedWrong)suggest=0;else suggest=null;abortListening();doReveal()}};
+$('grades').onclick=e=>{const b=e.target.closest('button');if(b)answerGrade(+b.dataset.g)};
+$('next').onclick=()=>answerGrade(suggest===0?0:2);
+$('flip').onclick=()=>{suggest=suggest===0?2:0;render()};
+// the Italian/Spanish/Japanese side, whichever way round the card is
+function targetAudio(c){const a=answerOf(c),p=promptOf(c);return [a,p].find(x=>x&&x[1]&&!x[1].startsWith('en'))||a}
+$('hearAgain').onclick=()=>{if(!cur)return;const [t,l]=targetAudio(cur);speak(t,l)};
+$('mic').onclick=async()=>{
+  if(!cur||revealed||micBlocked)return;
+  const b=$('mic');
+  if(b.classList.contains('listening')){abortListening();return}   // tap again to stop
+  b.classList.add('listening');b.lastChild.textContent='Listening…';
+  feedback={cls:'info',text:'Listening… say your answer'};render();b.classList.add('listening');
+  const [,lang]=answerOf(cur);
+  const heard=await listen(lang,7000,h=>{if(h){feedback={cls:'info',text:'Heard: '+h};render();b.classList.add('listening')}});
+  b.classList.remove('listening');b.lastChild.textContent='Speak';
+  if(heard===null){feedback=null;return render()}
+  if(!heard.length||!heard.some(x=>x&&x.trim())){if(phMaybeSwitch())return;feedback={cls:'no',text:'Didn’t catch that. Tap Speak to try again.'};return render()}
+  const ok=judgeShow(cur,heard);tone(ok);lastHeard=heard[0];
+  if(!ok&&phMaybeSwitch())return;
+  if(ok&&!phraseOn(cur)&&S.miss)S.miss[cur.id]=0;
+  if(!ok){triedWrong=true;feedback={cls:'no',text:'Not quite — heard “'+heard[0]+'”'+heardAlts(heard)+'. Try again, or tap Show answer.'};return render()}
+  feedback=okFeedback(heard);
+  suggest=2;doReveal();
+};
+function setDir(d){if(walking)stopWalk();S.set.dir=d;save();lastId=null;show()}
+document.querySelector('.decks').onclick=e=>{const b=e.target.closest('[data-deck]');if(!b)return;const d=b.dataset.deck;
+  const on=S.set.decks.includes(d);if(on&&S.set.decks.length===1)return;
+  S.set.decks=on?S.set.decks.filter(x=>x!==d):[...S.set.decks,d];save();if(walking)stopWalk();lastId=null;show()};
+$('dJE').onclick=()=>setDir('je');$('dEJ').onclick=()=>setDir('ej');
+
+/* ---------- settings ---------- */
+const bind=(id,key,num)=>{const el=$(id);el.value=String(S.set[key]);el.onchange=()=>{S.set[key]=num?+el.value:el.value;save();render()}};
+bind('sNew','newPerDay',1);bind('sGap','gap',1);bind('sRate','rate',1);bind('sAuto','auto',1);
+$('sPhrase').value=S.set.phraseMode||'auto';$('sPhrase').onchange=()=>{S.set.phraseMode=$('sPhrase').value;save();render()};
+$('sCheck').value=S.set.check||'lenient';$('sCheck').onchange=()=>{S.set.check=$('sCheck').value;save()};
+$('sTypes').value=S.set.types;$('sTypes').onchange=()=>{S.set.types=$('sTypes').value;save();if(walking)stopWalk();lastId=null;show()};
+$('srModeRow').hidden=!(NAT&&NAT.listenWith);$('sSrMode').value=S.set.srMode==='search'?'search':'chrome';$('sSrMode').onchange=()=>{S.set.srMode=$('sSrMode').value;save()};
+$('sAlgo').value=S.set.algo==='sm2'?'sm2':'fsrs';$('sAlgo').onchange=()=>{S.set.algo=$('sAlgo').value;save();render()};
+$('sRet').value=String(S.set.retention||0.9);$('sRet').onchange=()=>{S.set.retention=+$('sRet').value;save();render()};
+$('setBtn').onclick=()=>{const s=$('settings');s.hidden=!s.hidden;if(!s.hidden)fillVoices();$('setBtn').setAttribute('aria-expanded',!s.hidden)};
+let resetArmed=false;
+$('reset').onclick=()=>{if(!resetArmed){resetArmed=true;$('reset').textContent='Tap again to erase all progress';setTimeout(()=>{resetArmed=false;$('reset').textContent='Reset all progress'},4000);return}
+  S.cards={};S.newDone={je:0,ej:0};save();resetArmed=false;$('reset').textContent='Progress reset';lastId=null;show()};
+
+/* ---------- walk mode ---------- */
+let walking=false,wake=null,graceRes=null;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function status(t){$('wStatus').textContent=t;const p=$('pocketStatus');if(p)p.textContent=t}
+// pocket mode: black screen that ignores touches; hold 2 s to exit
+function pocketOn(){try{NAT&&NAT.immersive(true)}catch(e){}$('pocket').hidden=false;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+function pocketOff(){try{NAT&&NAT.immersive(false)}catch(e){}$('pocket').hidden=true;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+{let ht=null,fingers=0;const pk=()=>$('pocket');
+ // hold to exit: only lifting your finger cancels it (Android's long-press 'cancel' and small movements don't)
+ const start=e=>{if(pk().hidden||!pk().contains(e.target))return;e.preventDefault();fingers++;if(ht)return;
+   pk().classList.add('holding');ht=setTimeout(()=>{ht=null;pk().classList.remove('holding');try{navigator.vibrate&&navigator.vibrate(40)}catch(_){}pocketOff()},1500)};
+ const end=e=>{if(e.touches&&e.touches.length)return;fingers=0;if(ht){clearTimeout(ht);ht=null}pk().classList.remove('holding')};
+ document.addEventListener('touchstart',start,{capture:true,passive:false});
+ document.addEventListener('mousedown',start,true);
+ document.addEventListener('touchend',end,true);document.addEventListener('mouseup',end,true);
+ document.addEventListener('contextmenu',e=>{if(!pk().hidden)e.preventDefault()},true);
+ document.addEventListener('click',e=>{if(!pk().hidden&&pk().contains(e.target)){e.preventDefault();e.stopPropagation()}},true)}
+function parseCmd(t){t=' '+t.toLowerCase().replace(/[^a-z' áéíóúñàèìòùァ-ン]+/g,' ').replace(/\s+/g,' ')+' ';
+  // longer phrases first ("I was right", "next card"…); short words and common mishearings as backup
+  // "correct" / "incorrect": checked first, including how the Japanese and Spanish recognisers write them
+  if(/ (in|un|and|an|on|im) ?correct| incorrect| incorrecto| incorrecta| incorrett[oa]| scorrett[oa]| sbagliat[oa]|インコレクト|インコレ/.test(t))return 'wrong';
+  if(/ correct| corrects| correcto| correcta| corrett[oa] | collect | corect|コレクト/.test(t))return 'right';
+  if(/ (i was|i got it|i'm|i am|that was|it was|was) (wrong|incorrect)| (i )?(didn'?t|did not) know| i (got it )?wrong| wrong | ron | rung | incorrect | mal /.test(t))return 'wrong';
+  if(/ (i was|i got it|i'm|i am|that was|it was|was) (right|correct)| i (got it|knew it)| right | write | alright | correct | bien /.test(t))return 'right';
+  if(/ next (card|question|one|word|please)| next | text | nest | skip | carry on| continue | go on| siguiente | prossima | prossimo | la prossima /.test(t))return 'next';
+  // fuzzy backup: "I was ___" where ___ sounds like wrong / right (phones hear wrong as long, strong, Ron, run…)
+  // fuzzy backup: "I was/with ___" — a foreign-language recogniser garbles English ("I with Frog"), so judge the last word by its sound
+  {const m=t.match(/ (?:i|eye|ai|i'm|eyes) (?:was|with|wa|wass|what|wuz|was a|is|as) ([a-z']+) /);if(m){const w=m[1];
+    if(/^(right|write|rite|ride|light|bright|white|wright|ryte|rights|rice|reich|alright|fright|bite|site|night|knight|might|tight|lied|rye)$/.test(w)||/(ight|ite|ide|yte)$/.test(w))return 'right';
+    if(/(ong|ung|rang|ron|run|long|og|ng|on|om|own)$/.test(w)||/o/.test(w))return 'wrong'}}
+  if(/違う|ちがう|間違|まちがい|だめ|ロング|ロン| ron | fall[eé] | me equivoqu[eé] | mistake | missed it | didn'?t get it | not right | no idea /.test(t))return 'wrong';
+  if(/正解|合ってた|あってた|合ってる|ライト/.test(t))return 'right';
+  if(/次|つぎ|ネクスト/.test(t))return 'next';
+  if(/ repeat| say (it|that) again| (once|one) more| again | pardon | otra vez| repite | ripeti | di nuovo /.test(t))return 'repeat';
+  return null}
+function commandWindow(flipLabel,ms){return new Promise(res=>{
+  const box=$('grace');box.hidden=false;
+  box.innerHTML=`<button class="btn" data-c="repeat">↻ Repeat</button><button class="btn" data-c="flip">${flipLabel}</button><button class="btn primary" data-c="next">Next →</button>`;
+  let done=false,t,deadline=Date.now()+ms;
+  const fin=v=>{if(done)return;done=true;clearTimeout(t);box.hidden=true;graceRes=null;abortListening();res(v)};
+  const arm=()=>{clearTimeout(t);t=setTimeout(()=>fin(null),Math.max(0,deadline-Date.now()))};
+  graceRes=fin;box.onclick=e=>{const b=e.target.closest('[data-c]');if(b)fin(b.dataset.c)};
+  arm();
+  if(micBlocked)return;
+  cue();
+  // the phone's recogniser stops after a short silence: keep restarting it until the window ends,
+  // give you more time as soon as you start talking, and act the moment a command is recognised
+  (async()=>{while(!done&&deadline-Date.now()>400){
+    const h=await listen('en-GB',deadline-Date.now(),x=>{if(!x||done)return;const c=parseCmd(x);if(c)return fin(c);
+      deadline=Math.max(deadline,Date.now()+3000);arm()});
+    if(done||h===null)return;
+    if(h&&h.length){const c=parseCmd(h.join(' '));if(c)return fin(c);deadline=Math.max(deadline,Date.now()+1500);arm()}
+  }})();
+})}
+// a soft tick: "I'm listening for a command now"
+function cue(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime;
+  o.frequency.value=1320;g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(0.08,n+0.01);g.gain.exponentialRampToValueAtTime(0.0001,n+0.12);
+  o.connect(g).connect(actx.destination);o.start(n);o.stop(n+0.13)}catch(e){}}
+async function replay(){const pr=promptOf(cur),an=answerOf(cur);await speak(pr[0],pr[1]);await wait(700);if(walking)await speak(an[0],an[1])}
+async function afterAnswer(ok){
+  for(let i=0;i<6&&walking;i++){
+    status((ok?'Marked right':'Marked wrong')+' — say “'+(ok?'incorrect':'correct')+'”, “next card” or “say it again”');
+    const c=await commandWindow(ok?'✗ I got it wrong':'✓ I was right',micBlocked?3500:6000);
+    if(!walking)return ok;
+    if(c==='repeat'){status('Repeating…');await replay();continue}
+    if(c==='flip')ok=!ok;else if(c==='wrong')ok=false;else if(c==='right')ok=true;
+    return ok;
+  }
+  return ok;
+}
+async function sayItBack(al){
+  const [rt,rl]=answerOf(cur);
+  for(let i=0;i<3&&walking;i++){
+    status('Now say it back'+(i?' — try again':''));await wait(250);
+    const h=await listen(al,S.set.gap*1000,x=>{if(x){feedback={cls:'info',text:'Heard: '+x};render()}});
+    if(!walking||h===null)return;
+    // a command instead of the answer ("I was right", "next card"…) is acted on straight away
+    {const cmd=h.length&&!judge(cur,h)&&parseCmd(h.join(' '));if(cmd&&cmd!=='repeat'){feedback={cls:'info',text:'Heard “'+h[0]+'”'};render();return cmd}}
+    if(judge(cur,h)){tone(true);feedback={cls:'ok',text:'Nice — you said it right'};render();status('Nice — you said it right');await wait(700);return}
+    tone(false);feedback={cls:'no',text:h.length?'Heard “'+h[0]+'” — listen again':'Didn’t catch that — listen again'};render();
+    if(i<2){await wait(300);await speak(rt,rl)}
+  }
+  status('Moving on — this one will come back soon');await wait(600);
+}
+async function walkLoop(){
+  while(walking){
+    cur=nextCard();resetCard();render();
+    if(!cur){status('All done for now');await speak('All done for now. Great work.','en-GB');stopWalk();break}
+    const pr=promptOf(cur);const [,al]=answerOf(cur);
+    status('Listen…');await speak(pr[0],pr[1]);if(!walking)break;
+    let ok=true,knewIt=false,sayCmd=null;
+    if(S.set.walkMode==='listen'||micBlocked){
+      for(let s=S.set.gap;s>0&&walking;s--){status('Think of the answer… '+s);await wait(1000)}
+      if(!walking)break;
+      status('Answer');await doReveal();if(!walking)break;
+      // hear the Spanish/Japanese a couple more times
+      {const [t,l]=targetAudio(cur);for(let r=0;r<2&&walking;r++){await wait(900);if(!walking)break;status('Again…');await speak(t,l)}}
+      if(!walking)break;
+    }else{
+      status('Your turn — say it '+(al.startsWith('it')?'in Italian':'in English'));
+      const heard=await listen(al,S.set.gap*1000,h=>{if(h){feedback={cls:'info',text:'Heard: '+h};render()}});
+      if(!walking)break;
+      if(heard===null){for(let t=S.set.gap;t>0&&walking;t--){status('Think of the answer… '+t);await wait(1000)}if(!walking)break}
+      ok=heard!==null&&judgeShow(cur,heard);knewIt=ok&&!st(cur);
+      if(!ok&&heard!==null&&canSwitch(cur)){
+        setPhrase(cur,true);render();status('Let’s try it in a phrase');
+        await speak('Try it in a phrase.','en-GB');if(!walking)break;
+        await speak(plainPh(cur.ph[1]),'en-GB');if(!walking)break;
+        status('Your turn — say the whole phrase in Italian');
+        const h2=await listen(al,(S.set.gap+3)*1000,h=>{if(h){feedback={cls:'info',text:'Heard: '+h};render()}});
+        if(!walking)break;
+        ok=h2!==null&&judgeShow(cur,h2);heardFeedback(ok,h2&&h2.length?h2:heard);
+        if(!ok)setPhrase(cur,false),noteMiss(cur);
+      }
+      tone(ok);if(!feedback||feedback.cls==='info')heardFeedback(ok,heard);
+      status(ok?'Correct':'Here’s the answer');await doReveal();if(!walking)break;
+      if(!ok){await wait(500);const [rt,rl]=answerOf(cur);await speak(rt,rl);if(!walking)break;sayCmd=await sayItBack(al);if(!walking)break}
+    }
+    if(sayCmd==='right'||sayCmd==='wrong'||sayCmd==='next'){if(sayCmd==='right')ok=true;status(ok?'Marked right':'Marked wrong');tone(ok);await wait(500)}
+    else ok=await afterAnswer(ok);if(!walking)break;
+    if(S.set.walkMode==='listen'||micBlocked){
+      // just listening isn't an answer: keep the card's schedule unless you said you got it wrong
+      if(!ok)grade(cur,0);else{if(!st(cur)){walkNew++;revSinceNew=0}else revSinceNew++;walkSkip.add(cur.id)}  // listening still counts towards 'a new card every 3'
+    }else grade(cur,ok?(knewIt?3:2):0);
+    lastId=cur.id;await wait(400);
+  }
+}
+function walkHelp(on){const L=S.set.walkMode==='listen'||micBlocked;
+  const steps=L?['You hear the prompt.','Think of the answer during the pause.','You hear the translation.','Say <b>“say it again”</b> to hear it again, <b>“incorrect”</b> if you missed it, or <b>“next card”</b>.','Just listening doesn’t count as a correct answer: the card keeps its schedule. Say “incorrect” and it comes back soon.']
+    :['You hear the prompt.','Say the answer out loud.','If you get it wrong, it says the correct answer and waits for you to <b>say it back</b> (up to 3 tries).','Then say <b>“correct”</b> or <b>“incorrect”</b> to change the mark, <b>“next card”</b>, or <b>“say it again”</b>. Say nothing and it moves on.'];
+  return `<ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol><p>Keep this screen on and the app open.${micBlocked&&!L?' Speaking back isn’t available here, so this works like Listen only.':''}</p>`}
+function setWalkMode(m){S.set.walkMode=m;save();$('wmSpeak').setAttribute('aria-pressed',m==='speak');$('wmListen').setAttribute('aria-pressed',m==='listen');$('wHelp').innerHTML=walkHelp(false)}
+$('wmSpeak').onclick=()=>setWalkMode('speak');$('wmListen').onclick=()=>setWalkMode('listen');
+let walkNew=0;
+async function startWalk(){
+  walkSkip=new Set();walkNew=0;
+  walking=true;userActed=true;try{NAT&&NAT.keepAwake(true)}catch(e){}
+  $('walkBtn').lastChild.textContent='Stop walk mode';$('walkBtn').classList.remove('primary');
+  $('walkModes').hidden=true;$('pocketBtn').hidden=false;$('wHelp').innerHTML=walkHelp(true);
+  try{wake=await navigator.wakeLock.request('screen')}catch(e){wake=null}
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  walkLoop();
+}
+function stopWalk(){
+  walking=false;try{NAT?(NAT.stopSpeaking(),NAT.keepAwake(false)):speechSynthesis.cancel()}catch(e){}abortListening();graceRes&&graceRes(null);
+  try{wake&&wake.release()}catch(e){}wake=null;
+  $('walkBtn').lastChild.textContent='Start walk mode';$('walkBtn').classList.add('primary');status('Walk mode');
+  $('walkModes').hidden=false;$('pocketBtn').hidden=true;pocketOff();$('wHelp').innerHTML=walkHelp(false);
+  resetCard();cur=nextCard();render();
+}
+$('walkBtn').onclick=()=>walking?stopWalk():startWalk();
+$('pocketBtn').onclick=pocketOn;
+// if the phone locks, the browser pauses the page: stop cleanly and say why
+document.addEventListener('visibilitychange',()=>{if(walking&&document.visibilityState==='hidden'){stopWalk();status('Walk mode stopped because the screen locked — use pocket mode instead')}});
+document.addEventListener('visibilitychange',async()=>{if(walking&&document.visibilityState==='visible'&&!wake){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}});
+
+let micErr='';
+function showMicNote(){const n=$('micNote');n.hidden=false;
+  let msg;
+  if(!SR&&!NAT)msg='<strong>This browser can’t listen.</strong> Use Chrome (Android) or Safari (iPhone) to answer by voice. You can still study by tapping.';
+  else if(micErr==='audio-capture')msg='<strong>The microphone is busy.</strong> Another app may be using it (for example the Android version of this app, a call or a voice recorder). Close it, then tap Try again.';
+  else if(micErr==='network')msg='<strong>Speech recognition needs internet.</strong> Check your signal, then tap Try again.';
+  else if(NAT)msg='<strong>The app isn’t allowed to use the microphone.</strong> Go to phone Settings → Apps → this app → Permissions → Microphone → Allow, then tap Try again.';
+  else msg='<strong>Chrome isn’t allowed to use the microphone on this page.</strong> Tap the icon left of the web address → Permissions → Microphone → Allow. Also check phone Settings → Apps → Chrome → Permissions → Microphone. Then tap Try again.';
+  n.innerHTML=msg+'<div class="row" style="margin-top:8px"><button class="btn" id="micRetry">Try again</button></div>';
+  $('micRetry').onclick=()=>{micBlocked=false;micErr='';n.hidden=true;render()};
+  render()}
+if(micBlocked)showMicNote();
+setWalkMode(S.set.walkMode);
+show();
+
+/* ---------- voice picker ---------- */
+const TL='it',TTAG='it-IT',TSAMPLE='Ciao, come stai? Facciamo pratica di italiano insieme.',ESAMPLE='Hello! Let’s practise together.';
+function voiceList(pre){
+  if(NAT){try{return JSON.parse(NAT.voices(pre))}catch(e){return[]}}
+  const L=v=>v.lang.replace('_','-').toLowerCase();
+  return voices.filter(v=>L(v).startsWith(pre)).sort((a,b)=>(b.localService===false)-(a.localService===false)||a.name.localeCompare(b.name))
+    .map(v=>({name:v.name,label:v.name.replace(/^(Microsoft|Google)\s+/,'')+' ('+v.lang+')'+(v.localService===false?' · online':'')}))}
+function fillVoices(){
+  S.set.voice=S.set.voice||{};
+  for(const [id,pre] of [['sVoiceT',TL],['sVoiceE','en']]){
+    const el=$(id),list=voiceList(pre),cur=S.set.voice[pre]||'';
+    el.innerHTML='<option value="">Automatic</option>'+list.map(v=>`<option value="${escH(v.name).replace(/"/g,'&quot;')}">${escH(v.label)}</option>`).join('');
+    el.value=list.some(v=>v.name===cur)?cur:'';
+    el.onchange=()=>{S.set.voice[pre]=el.value;save();speak(pre==='en'?ESAMPLE:TSAMPLE,pre==='en'?'en-GB':TTAG)};
+  }
+  const n=voiceList(TL).length;
+  let rec='';try{rec=NAT&&NAT.recognizerName?NAT.recognizerName():''}catch(e){}
+  $('vNote').innerHTML=(rec?'Listening with '+rec+' speech recognition. ':'')+(n?'':'No Italian voices found on this phone. ')+'Voices sound robotic? Install <b>Speech Services by Google</b>, then in phone Settings → General management → Language and input → Text-to-speech output, choose it and download the Italian and English voices.';
+}
+document.querySelectorAll('[data-test]').forEach(b=>b.onclick=()=>{userActed=true;const t=b.dataset.test==='t';speak(t?TSAMPLE:ESAMPLE,t?TTAG:'en-GB')});
+window.__nativeTtsReady=()=>{try{fillVoices()}catch(e){}};
+if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',()=>{try{fillVoices()}catch(e){}});
+fillVoices();
+
+/* ---------- progress log, stats screen and backup ---------- */
+const DECKNAMES=typeof DECKS!=='undefined'?DECKS:LEVELS;
+const APPNAME=KEY.startsWith('n5')?'nihongo':KEY.startsWith('it')?'italiano':'espanol';
+function dayKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function logReview(g,isNew){
+  S.log=S.log||{};const k=today();const e=S.log[k]||(S.log[k]={r:0,c:0,n:0});
+  e.r++;if(g>=1)e.c++;if(isNew)e.n++;
+  const cut=new Date(Date.now()-150*DAY);
+  for(const key of Object.keys(S.log)){const [y,m,d]=key.split('-').map(Number);if(new Date(y,m-1,d)<cut)delete S.log[key]}
+  save();
+}
+let statsDir=S.set.dir;
+const cardById=new Map(CARDS.map(c=>[c.id,c]));
+function stateOf(c,dir){return S.cards[dir+':'+c.id]}
+function bucket(s){if(!s)return 'new';if(s.learning)return 'learn';return s.ivl>=21?'master':'known'}
+function renderStats(){
+  const log=S.log||{},dir=statsDir,now=Date.now();
+  $('stJE').textContent=$('dJE').textContent;$('stEJ').textContent=$('dEJ').textContent;
+  $('stJE').setAttribute('aria-pressed',dir==='je');$('stEJ').setAttribute('aria-pressed',dir==='ej');
+  // last 14 days
+  const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);const e=log[dayKey(d)]||{r:0,c:0,n:0};days.push({d,...e})}
+  const max=Math.max(1,...days.map(x=>x.r));
+  $('stBars').innerHTML=days.map((x,i)=>`<button role="listitem" data-i="${i}" class="${i===13?'today':''}" aria-label="${x.d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}: ${x.r} reviews"><span class="b${x.r?'':' zero'}" style="height:${(x.r/max*100).toFixed(1)}%"></span></button>`).join('');
+  let dl=$('stDays');if(!dl){dl=document.createElement('div');dl.id='stDays';dl.className='days';$('stBars').after(dl)}
+  dl.innerHTML=days.map((x,i)=>`<span>${i===13?'Today':x.d.toLocaleDateString('en-GB',{weekday:'narrow'})}</span>`).join('').replace('<span>Today</span>','<span>•</span>');
+  $('stBars').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=days[+b.dataset.i];
+    document.querySelectorAll('#stBars button').forEach(q=>q.setAttribute('aria-pressed',q===b));
+    const label=+b.dataset.i===13?'Today':x.d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+    $('stBarInfo').textContent=x.r?`${label}: ${x.r} reviews · ${x.c} right (${Math.round(x.c/x.r*100)}%) · ${x.n} new cards`:`${label}: no reviews`};
+  $('stBarInfo').textContent=days.some(x=>x.r)?'Tap a day to see the details. Today is the darker bar.':'No reviews yet. Study some cards and your history appears here.';
+  // streak and week
+  let streak=0;for(let i=0;i<400;i++){const d=new Date();d.setDate(d.getDate()-i);const e=log[dayKey(d)];if(e&&e.r)streak++;else if(i>0)break}
+  const wk=days.slice(7);const r=wk.reduce((a,x)=>a+x.r,0),c=wk.reduce((a,x)=>a+x.c,0);
+  $('stStreak').textContent=streak;$('stWeek').textContent=r;$('stAcc').textContent=r?Math.round(c/r*100)+'%':'–';
+  // cards by level
+  let learned=0;const rows=[];
+  for(const [dk,name] of Object.entries(DECKNAMES)){
+    const cs=CARDS.filter(x=>x.deck===dk);if(!cs.length)continue;
+    const n={new:0,learn:0,known:0,master:0};for(const x of cs)n[bucket(stateOf(x,dir))]++;
+    learned+=n.known+n.master;
+    const seg=['learn','known','master','new'].filter(k=>n[k]).map(k=>`<i class="s-${k}" style="flex:${n[k]}" title="${n[k]} ${k}"></i>`).join('');
+    rows.push(`<div class="drow"><div class="top"><b>${name}</b><span>${n.known+n.master} of ${cs.length} learned${n.learn?` · ${n.learn} learning`:''}</span></div><div class="pstack">${seg}</div></div>`);
+  }
+  $('stDecks').innerHTML=rows.join('');$('stKnown').textContent=learned;
+  // coming up
+  const end=new Date();end.setHours(23,59,59,999);const t1=end.getTime()+DAY,t7=end.getTime()+7*DAY;
+  let dueNow=0,tom=0,week=0;
+  for(const [k,s] of Object.entries(S.cards)){if(!k.startsWith(dir+':'))continue;if(s.due<=now)dueNow++;else if(s.due<=t1)tom++;if(s.due>now&&s.due<=t7)week++}
+  $('stDue').innerHTML=`<div><b>${dueNow}</b><span>due now</span></div><div><b>${tom}</b><span>tomorrow</span></div><div><b>${week}</b><span>next 7 days</span></div>`;
+  // trickiest
+  const tricky=Object.entries(S.cards).filter(([k,s])=>k.startsWith(dir+':')&&s.lapses>0).sort((a,b)=>b[1].lapses-a[1].lapses).slice(0,5)
+    .map(([k,s])=>{const card=cardById.get(k.slice(3));return card?`<li><span class="w">${escH(card.k||card.es)}</span> <span class="m">· ${escH(card.en)} · missed ${s.lapses}×</span></li>`:''}).join('');
+  $('stTricky').innerHTML=tricky||'<li class="m" style="list-style:none;margin-left:-20px">Nothing yet. Cards you forget after learning them show up here.</li>';
+}
+function openStats(){if(walking)stopWalk();statsDir=S.set.dir;$('settings').hidden=true;$('setBtn').setAttribute('aria-expanded',false);
+  document.querySelector('.app').classList.add('stats-open');$('stats').hidden=false;renderStats();window.scrollTo(0,0)}
+function closeStats(){document.querySelector('.app').classList.remove('stats-open');$('stats').hidden=true;render()}
+$('statsBtn').onclick=()=>$('stats').hidden?openStats():closeStats();
+$('statsBack').onclick=closeStats;
+$('stJE').onclick=()=>{statsDir='je';renderStats()};$('stEJ').onclick=()=>{statsDir='ej';renderStats()};
+
+/* backup */
+function bkNote(t){$('bkNote').textContent=t}
+window.__nativeSaved=ok=>{if(ok){S.lastBackup=Date.now();save()}bkNote(ok?'Backup saved.':'Backup not saved.')};
+$('bkSave').onclick=()=>{
+  const data=JSON.stringify({app:KEY,version:1,exported:new Date().toISOString(),data:S});
+  const d=new Date(),name=`${APPNAME}-progress-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  if(NAT&&NAT.saveFile){NAT.saveFile(name,data);bkNote('Choose where to save the backup…');return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);S.lastBackup=Date.now();save();bkNote(`Saved ${name} to your Downloads folder.`)}
+  catch(e){bkNote('This browser couldn’t save the file.')}
+};
+let bkPending=null;
+$('bkRestore').onclick=()=>{$('bkFile').value='';$('bkFile').click()};
+$('bkFile').onchange=()=>{
+  const f=$('bkFile').files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{bkPending=null;$('bkConfirm').hidden=true;
+    let o;try{o=JSON.parse(rd.result)}catch(e){return bkNote('That file isn’t a progress backup.')}
+    if(!o||!o.data||typeof o.data.cards!=='object')return bkNote('That file isn’t a progress backup.');
+    if(o.app!==KEY)return bkNote(`That backup is from the ${o.app&&o.app.startsWith('n5')?'Japanese':o.app&&o.app.startsWith('it')?'Italian':'Spanish'} app. Restore it there instead.`);
+    const n=Object.keys(o.data.cards).length,when=o.exported?new Date(o.exported).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'an unknown date';
+    bkPending=o.data;$('bkConfirm').hidden=false;bkNote(`Backup from ${when} with ${n} studied cards. Restoring replaces your current progress.`)};
+  rd.onerror=()=>bkNote('Couldn’t read that file.');rd.readAsText(f);
+};
+$('bkConfirm').onclick=()=>{if(!bkPending)return;S={...S,...bkPending,set:{...S.set,...(bkPending.set||{})}};save();bkNote('Progress restored.');setTimeout(()=>location.reload(),600)};
+
+/* ---------- record & compare: hear yourself next to the native audio ---------- */
+let rcUrl=null,rcBusy=false,rcCard=null,rcStop=null;
+function rcReset(){if(rcUrl){URL.revokeObjectURL(rcUrl);rcUrl=null}rcCard=cur&&cur.id;$('rcMine').hidden=true;$('rcNative').hidden=true;
+  $('rcBtn').classList.remove('recording');$('rcBtn').lastChild.textContent='Record & compare'}
+function rcPlay(url){return new Promise(res=>{const a=new Audio(url);a.onended=res;a.onerror=res;a.play().catch(res)})}
+async function rcNativePlay(){const [t,l]=answerOf(cur);await speak(t,l)}
+async function rcRecord(){
+  if(rcStop){rcStop();return}
+  if(rcBusy||!cur)return;
+  if(!(navigator.mediaDevices&&window.MediaRecorder)){feedback={cls:'no',text:'Recording isn’t supported in this browser.'};return render()}
+  rcBusy=true;const b=$('rcBtn');
+  try{
+    try{speechSynthesis.cancel()}catch(e){}try{NAT&&NAT.stopSpeaking()}catch(e){}
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    const mr=new MediaRecorder(stream),chunks=[];
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    const stopped=new Promise(r=>mr.onstop=r);
+    mr.start();b.classList.add('recording');b.lastChild.textContent='Recording… tap to stop';
+    const auto=setTimeout(()=>rcStop&&rcStop(),5000);
+    rcStop=()=>{clearTimeout(auto);rcStop=null;if(mr.state!=='inactive')mr.stop()};
+    await stopped;stream.getTracks().forEach(t=>t.stop());b.classList.remove('recording');
+    if(rcUrl)URL.revokeObjectURL(rcUrl);
+    rcUrl=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||'audio/webm'}));
+    b.lastChild.textContent='Playing yours…';await rcPlay(rcUrl);
+    await new Promise(r=>setTimeout(r,350));
+    b.lastChild.textContent='Playing native…';await rcNativePlay();
+    $('rcMine').hidden=false;$('rcNative').hidden=false;b.lastChild.textContent='Record again';
+  }catch(e){
+    b.classList.remove('recording');b.lastChild.textContent='Record & compare';
+    feedback={cls:'no',text:'Couldn’t record: the microphone isn’t available. Check the app’s microphone permission.'};render();
+  }finally{rcBusy=false;rcStop=null}
+}
+$('rcBtn').onclick=rcRecord;
+$('rcMine').onclick=()=>{if(rcUrl)rcPlay(rcUrl)};
+$('rcNative').onclick=rcNativePlay;
+window.__rcReady=true;rcReset();
+</script>
+
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>

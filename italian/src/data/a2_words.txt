@@ -1,0 +1,334 @@
+# Italian | English | other Italian answers | other English answers | picture
+lo zio|uncle|||👨
+la zia|aunt|||👩
+il cugino|cousin (male)|||🧑
+la cugina|cousin (female)|||👩
+il nipote|grandson; nephew|||👦
+la nipote|granddaughter; niece|||👧
+il fidanzato|boyfriend; fiancé|il ragazzo||💑
+la fidanzata|girlfriend; fiancée|la ragazza||💑
+il collega|colleague (male)|||🧑‍💼
+la collega|colleague (female)|||👩‍💼
+il vicino|neighbour (male)|il vicino di casa||🏘️|neighbor
+la vicina|neighbour (female)|la vicina di casa||🏘️|neighbor
+il capo|boss|||🧑‍💼
+il cliente|customer; client|la cliente||🧾
+l'infermiere|nurse (male)|||🩺
+l'infermiera|nurse (female)|||🩺
+l'avvocato|lawyer|l'avvocata,l'avvocatessa||⚖️
+l'ingegnere|engineer|||👷
+il poliziotto|police officer (male)|il vigile|policeman|👮
+la poliziotta|police officer (female)||policewoman|👮
+il cuoco|cook; chef|la cuoca,lo chef||🧑‍🍳
+il commesso|shop assistant (male)|||🛍️
+la commessa|shop assistant (female)|||🛍️
+l'impiegato|office worker (male)|||🧑‍💼|clerk
+l'impiegata|office worker (female)|||👩‍💼|clerk
+il dentista|dentist|la dentista||🦷
+l'autista|driver|||🚌
+il giardino|garden|||🌷|yard
+il balcone|balcony|||🏙️
+il piano|floor (storey)|||🏢|story
+la scala|stairs; ladder|le scale||🪜
+l'ascensore|lift|||🛗|elevator
+il muro|wall|la parete||🧱
+il pavimento|floor (surface you walk on)|||🟫
+il tetto|roof|||🏠
+il frigorifero|fridge|~il frigo|refrigerator|🧊
+il forno|oven|||🔥
+la lavatrice|washing machine|||🧺
+il divano|sofa|||🛋️|couch
+l'armadio|wardrobe|||🚪|closet
+la lampada|lamp|||💡
+lo specchio|mirror|||🪞
+la doccia|shower|||🚿
+l'asciugamano|towel|||🧻
+il sapone|soap|||🧼
+il computer|computer|||💻
+la televisione|television|~la tv,~la tele||📺|TV
+la lettera|letter|||✉️
+il messaggio|message; text message|||💬
+la foto|photo|la fotografia|picture|📷
+l'orologio|clock; watch|||⌚
+l'ombrello|umbrella|||☂️
+il portafoglio|wallet|||👛
+la giacca|jacket|||🧥
+il cappotto|coat|||🧥
+la camicia|shirt|||👔
+la gonna|skirt|||👗
+il vestito|dress; suit|||👗
+il cappello|hat|||👒
+i calzini|socks|le calze||🧦
+gli occhiali|glasses|||👓
+la taglia|size (of clothes)|||📏
+il prezzo|price|||🏷️
+lo sconto|discount|||🏷️
+lo scontrino|receipt|la ricevuta||🧾
+la carta di credito|credit card|la carta||💳
+il bancomat|cash machine; debit card|||🏧|ATM
+il pacco|parcel; package|||📦
+la posta|post; mail; post office|l'ufficio postale||📮
+il francobollo|stamp|||📮
+la panetteria|bakery|il forno,il panificio||🥖
+la macelleria|butcher's|||🥩
+la pasticceria|cake shop; pastry shop|||🍰
+l'edicola|newsstand; kiosk|||📰
+la libreria|bookshop; bookcase|||📚|bookstore
+la biblioteca|library|||📚
+il cinema|cinema|||🎬|movie theater
+il teatro|theatre|||🎭|theater
+lo stadio|stadium|||🏟️
+la palestra|gym|||🏋️
+la piscina|swimming pool|||🏊
+il ponte|bridge|||🌉
+l'incrocio|crossroads; junction|||🚦|intersection
+il semaforo|traffic lights|||🚦
+l'angolo|corner|||📐
+il centro|centre; town centre|il centro città||🏙️|center,downtown
+la periferia|outskirts; suburbs|||🏘️
+il quartiere|neighbourhood; area|la zona||🏘️|neighborhood
+la campagna|countryside|||🌾
+il lago|lake|||🏞️
+il fiume|river|||🏞️
+l'isola|island|||🏝️
+il bosco|wood; woods|la foresta|forest|🌲
+il cielo|sky|||🌤️
+la nuvola|cloud|||☁️
+la temperatura|temperature|||🌡️
+il viaggio|journey; trip|||🧳
+la metropolitana|underground; metro|~la metro||🚇|subway
+il binario|platform (train)|||🚉
+la fermata|stop (bus or tram)|||🚏
+l'orario|timetable; opening hours; schedule|||🕒
+il ritardo|delay|||⏳
+la nave|ship|||🚢
+il traghetto|ferry|||⛴️
+il passaporto|passport|||🛂
+la carta d'identità|identity card; ID card|||🪪
+la prenotazione|booking; reservation|||📅
+la camera singola|single room|||🛏️
+la camera doppia|double room|la matrimoniale||🛏️
+la colazione inclusa|breakfast included|||🥐
+il menù|menu|||📜
+l'antipasto|starter|||🥗|appetizer
+il primo|first course (pasta, rice or soup)|il primo piatto||🍝
+il secondo|main course (meat or fish)|il secondo piatto||🍗
+il contorno|side dish|||🥦
+il dolce|dessert; cake|||🍰
+il gelato|ice cream|||🍨
+la torta|cake|||🎂
+il biscotto|biscuit|||🍪|cookie
+il panino|sandwich; bread roll|||🥪
+la minestra|soup|la zuppa||🍲
+l'olio|oil|l'olio d'oliva|olive oil|🫒
+l'aceto|vinegar|||🍶
+il pepe|pepper (spice)|||🧂
+l'aglio|garlic|||🧄
+la cipolla|onion|||🧅
+la carota|carrot|||🥕
+il fagiolo|bean|i fagioli|beans|🫘
+il limone|lemon|||🍋
+la fragola|strawberry|||🍓
+l'uva|grapes|||🍇
+la pesca|peach; fishing|||🍑
+la bottiglia|bottle|||🍾
+il chilo|kilo|il chilogrammo||⚖️
+il litro|litre|||🧴|liter
+la salute|health|||💚
+la malattia|illness; disease|||🤒
+il raffreddore|cold (illness)|||🤧
+la febbre|fever; temperature|||🌡️
+la tosse|cough|||😷
+la medicina|medicine|il farmaco||💊
+la ricetta|recipe; prescription|||📝
+il dolore|pain|il male||🤕
+il braccio|arm|||💪
+la gamba|leg|||🦵
+il dito|finger; toe|||☝️
+la schiena|back (body)|||🧍
+lo stomaco|stomach|la pancia|tummy,belly|🫃
+il dente|tooth|||🦷
+l'orecchio|ear|||👂
+il naso|nose|||👃
+i capelli|hair (on your head)|||💇
+la faccia|face|il viso||🙂
+il cuore|heart|||❤️
+il calcio|football; soccer|||⚽
+la partita|match; game|||🏟️
+la squadra|team|||👥
+il gioco|game|||🎲
+la canzone|song|||🎵
+il concerto|concert|||🎤
+la mostra|exhibition|||🖼️
+il giornale|newspaper|||📰
+la rivista|magazine|||📰
+la notizia|piece of news|le notizie|news|📰
+il compleanno|birthday|||🎂
+il Natale|Christmas|||🎄
+la Pasqua|Easter|||🐣
+il fine settimana|weekend|il weekend||🗓️
+la data|date (day)|||📅
+il mezzogiorno|midday; noon|||🕛
+la mezzanotte|midnight|||🕛
+il secolo|century|||📜
+il passato|past|||⏪
+il futuro|future|||⏩
+il problema|problem|||⚠️
+la domanda|question; application|||❓
+la risposta|answer; reply|||💬
+l'idea|idea|||💡
+l'esempio|example|||📝
+il modo|way; manner|la maniera||🧭
+la cosa|thing|||📦
+il posto|place; seat; job|il luogo||📍
+la parte|part; side|||🧩
+la fine|end|||🏁
+l'inizio|beginning; start|||🚩
+già|already|||✅
+ancora|still; again; yet|||🔁
+subito|straight away; immediately|||⚡|right away
+presto|early; soon|||🌅
+tardi|late|||🌙
+dopo|after; afterwards; later|||⏩
+prima|before; first|||⏪
+poi|then; afterwards|||➡️
+mentre|while|||⏳
+fuori|outside; out|||🚪
+dentro|inside; in|||📦
+sopra|on; above; upstairs|su||⬆️
+sotto|under; below; downstairs|||⬇️
+davanti|in front|||⬆️
+dietro|behind|||⬇️
+vicino|near; close (by)|||📍
+lontano|far; far away|||🗺️
+a destra|on the right; to the right|||👉
+a sinistra|on the left; to the left|||👈
+dritto|straight on; straight ahead|diritto,sempre dritto||⬆️
+insieme|together|||🤝
+da solo|alone; on my own|da sola||🧍
+forse|maybe; perhaps|magari||🤷
+quasi|almost; nearly|||🤏
+troppo|too; too much|||➕
+abbastanza|enough; quite|||👌
+soprattutto|above all; especially|||⭐
+allora|so; then; well|||➡️
+quindi|so; therefore|||➡️
+se|if|||❓
+qualcosa|something; anything|||📦
+niente|nothing; anything|nulla||🚫
+qualcuno|someone; anyone|||🧑
+nessuno|nobody; no one; anyone|||🚫
+tutto|everything; all|||🌐
+ogni|every; each|||🔁
+altro|other; another|altra||➕
+stesso|same|stessa||🟰
+diverso|different|diversa||↔️
+importante|important|||⭐
+interessante|interesting|||🤔
+noioso|boring|noiosa||🥱
+simpatico|nice; friendly (person)|simpatica||😊
+antipatico|unpleasant; not likeable|antipatica||😒
+gentile|kind; polite|||🤗
+divertente|fun; funny|||😂
+famoso|famous|famosa||⭐
+pieno|full|piena||🫙
+vuoto|empty|vuota||🫙
+pulito|clean|pulita||🧼
+sporco|dirty|sporca||🪣
+lungo|long|lunga||📏
+corto|short (in length)|corta||✂️
+largo|wide; loose|larga||↔️
+stretto|narrow; tight|stretta||↕️
+veloce|fast; quick|rapido,rapida||⚡
+lento|slow|lenta||🐢
+forte|strong; loud|||💪
+debole|weak|||🪶
+leggero|light (not heavy)|leggera||🪶
+pesante|heavy|||🏋️
+economico|cheap|economica||🪙
+gratis|free (no cost)|gratuito,gratuita||🆓
+libero|free (not busy or taken)|libera||🕊️
+occupato|busy; taken; engaged|occupata||⛔
+malato|ill; sick|malata||🤒
+arrabbiato|angry|arrabbiata||😠
+preoccupato|worried|preoccupata||😟
+contento|pleased; happy|contenta||😊
+innamorato|in love|innamorata||😍
+sposato|married|sposata||💍
+single|single (not in a relationship)|||🧍
+straniero|foreign; foreigner|straniera||🌍
+marrone|brown|||🟤
+grigio|grey|grigia||🩶|gray
+rosa|pink|||🩷
+arancione|orange (colour)|||🟠|orange color
+viola|purple|||🟣
+azzurro|light blue; sky blue|azzurra||🩵
+alzarsi|to get up|||🛏️
+svegliarsi|to wake up|||⏰
+lavarsi|to wash (yourself)|||🧼
+vestirsi|to get dressed|||👕
+sedersi|to sit down|||🪑
+divertirsi|to have fun; to enjoy yourself|||🎉
+riposarsi|to rest|||🛋️
+fermarsi|to stop|||🛑
+incontrare|to meet|||🤝
+invitare|to invite|||✉️
+visitare|to visit (a place)|||🏛️
+viaggiare|to travel|||🧳
+camminare|to walk|||🚶
+correre|to run|||🏃
+nuotare|to swim|||🏊
+ballare|to dance|||💃
+cantare|to sing|||🎤
+suonare|to play (an instrument); to ring|||🎸
+disegnare|to draw|||✏️
+vincere|to win|||🏆
+perdere|to lose; to miss (a train)|||📉
+cominciare|to start; to begin|iniziare||🚩
+finire|to finish; to end|||🏁
+continuare|to continue; to carry on|||➡️
+cambiare|to change|||🔄
+usare|to use|||🛠️
+portare|to bring; to carry; to wear|||🎒
+mettere|to put; to put on|||📥
+lasciare|to leave (something or someone); to let|||👋
+mandare|to send|inviare||📤
+ricevere|to receive; to get|||📥
+rispondere|to answer; to reply|||💬
+chiedere|to ask|domandare||❓
+spiegare|to explain|||🧑‍🏫
+imparare|to learn|||📚
+insegnare|to teach|||🧑‍🏫
+ricordare|to remember|ricordarsi||🧠
+dimenticare|to forget|dimenticarsi||🤔
+pensare|to think|||💭
+credere|to believe; to think|||🙏
+sperare|to hope|||🤞
+preferire|to prefer|||⭐
+decidere|to decide|||⚖️
+provare|to try; to try on|||🧪
+aiutare|to help|||🤝
+vendere|to sell|||🏷️
+costare|to cost|||💶
+spendere|to spend (money)|||💸
+prenotare|to book; to reserve|||📅
+affittare|to rent|||🔑
+pulire|to clean|||🧽
+lavare|to wash (something)|||🧼
+preparare|to prepare; to get ready|||🍳
+salire|to go up; to get on|||⬆️
+scendere|to go down; to get off|||⬇️
+girare|to turn|||↪️
+attraversare|to cross|||🚸
+guidare|to drive|||🚗
+volare|to fly|||✈️
+nascere|to be born|||👶
+morire|to die|||🪦
+vivere|to live; to be alive|||🌱
+piangere|to cry|||😢
+ridere|to laugh|||😂
+sorridere|to smile|||😊
+succedere|to happen|||❗
+sembrare|to seem; to look like|||🤔
+bisognare|to be necessary (bisogna = you have to)|||☝️
+servire|to be needed; to serve|||🍽️

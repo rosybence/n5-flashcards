@@ -1,0 +1,208 @@
+# card (Italian exactly as on the card) | Italian phrase with [target word] | English phrase with [target word]
+lo zio|Mio [zio] abita in Sicilia.|My [uncle] lives in Sicily.
+la zia|Mia [zia] fa una torta buonissima.|My [aunt] makes a delicious cake.
+il cugino|Mio [cugino] gioca a calcio.|My [cousin] plays football.
+la cugina|Mia [cugina] si sposa a giugno.|My [cousin] is getting married in June.
+il nipote|Mio [nipote] ha tre anni.|My [grandson] is three.
+la nipote|Mia [nipote] va all'università.|My [niece] goes to university.
+il vicino|Il mio [vicino] ha un cane.|My [neighbour] has a dog.
+la vicina|La [vicina] è molto simpatica.|The [neighbour] is very nice.
+il capo|Il mio [capo] è in vacanza.|My [boss] is on holiday.
+il cuoco|Il [cuoco] prepara la pasta.|The [cook] is making the pasta.
+il piano|Abito al terzo [piano].|I live on the third [floor].
+la scala|Prendi le [scale], l'ascensore è rotto.|Take the [stairs], the lift is broken.
+il muro|Il quadro è sul [muro].|The painting is on the [wall].
+il tetto|Il gatto è sul [tetto].|The cat is on the [roof].
+il forno|La pizza è nel [forno].|The pizza is in the [oven].
+il divano|Dormo sul [divano].|I'm sleeping on the [sofa].
+la doccia|Faccio la [doccia] la mattina.|I have a [shower] in the morning.
+il sapone|Non c'è [sapone] in bagno.|There's no [soap] in the bathroom.
+la foto|Facciamo una [foto]!|Let's take a [photo]!
+la giacca|Prendi la [giacca], fa freddo.|Take your [jacket], it's cold.
+la gonna|Questa [gonna] è troppo corta.|This [skirt] is too short.
+la taglia|Che [taglia] porta?|What [size] are you?
+il prezzo|Il [prezzo] è giusto.|The [price] is fair.
+lo sconto|Mi fa uno [sconto]?|Can you give me a [discount]?
+il pacco|È arrivato un [pacco] per te.|A [parcel] has come for you.
+la posta|Devo andare alla [posta].|I have to go to the [post office].
+il cinema|Andiamo al [cinema] stasera?|Shall we go to the [cinema] tonight?
+il teatro|Il [teatro] è pieno.|The [theatre] is full.
+lo stadio|Lo [stadio] è vicino a casa mia.|The [stadium] is near my house.
+il ponte|Attraversiamo il [ponte].|Let's cross the [bridge].
+l'angolo|Il bar è all'[angolo].|The café is on the [corner].
+il centro|Abito in [centro].|I live in the [town centre].
+il lago|Andiamo al [lago].|Let's go to the [lake].
+il fiume|Il [fiume] è molto lungo.|The [river] is very long.
+l'isola|La Sicilia è un'[isola].|Sicily is an [island].
+il bosco|Facciamo una passeggiata nel [bosco].|Let's go for a walk in the [woods].
+il cielo|Il [cielo] è azzurro.|The [sky] is blue.
+la nuvola|Non c'è una [nuvola].|There isn't a [cloud].
+l'orario|Qual è l'[orario] del museo?|What are the museum's [opening hours]?
+la nave|La [nave] parte da Genova.|The [ship] leaves from Genoa.
+il menù|Posso vedere il [menù]?|Can I see the [menu]?
+il primo|Come [primo] prendo gli spaghetti.|For the [first course] I'll have spaghetti.
+il dolce|Prendiamo un [dolce]?|Shall we have a [dessert]?
+il gelato|Un [gelato] al cioccolato, per favore.|A chocolate [ice cream], please.
+la torta|Ho fatto una [torta].|I've made a [cake].
+il panino|Mangio un [panino] a pranzo.|I have a [sandwich] for lunch.
+l'olio|Un po' d'[olio] sull'insalata.|A bit of [oil] on the salad.
+l'aceto|Olio e [aceto], per favore.|Oil and [vinegar], please.
+il pepe|Sale e [pepe]?|Salt and [pepper]?
+l'aglio|Non mi piace l'[aglio].|I don't like [garlic].
+la carota|Il coniglio mangia una [carota].|The rabbit is eating a [carrot].
+il limone|Un tè al [limone].|A [lemon] tea.
+l'uva|L'[uva] è dolce.|The [grapes] are sweet.
+la pesca|Questa [pesca] è matura.|This [peach] is ripe.
+il chilo|Un [chilo] di mele, per favore.|A [kilo] of apples, please.
+il litro|Un [litro] di latte.|A [litre] of milk.
+la salute|Alla [salute]!|To your [health]!
+la febbre|Ho la [febbre].|I've got a [temperature].
+la tosse|Ho la [tosse] da una settimana.|I've had a [cough] for a week.
+il dolore|Ho un [dolore] alla schiena.|I've got a [pain] in my back.
+la gamba|Mi sono rotto la [gamba].|I've broken my [leg].
+il dito|Mi sono tagliato il [dito].|I've cut my [finger].
+il dente|Mi fa male un [dente].|I've got a [tooth] that hurts.
+il naso|Ho il [naso] chiuso.|My [nose] is blocked.
+la faccia|Lavati la [faccia].|Wash your [face].
+il cuore|Ti ringrazio di [cuore].|Thank you from the bottom of my [heart].
+il calcio|Guardi il [calcio]?|Do you watch [football]?
+il gioco|È solo un [gioco].|It's only a [game].
+la mostra|Andiamo a vedere la [mostra].|Let's go and see the [exhibition].
+il Natale|Buon [Natale]!|Merry [Christmas]!
+la Pasqua|Buona [Pasqua]!|Happy [Easter]!
+la data|Qual è la [data] di oggi?|What's the [date] today?
+il secolo|È una chiesa del sedicesimo [secolo].|It's a sixteenth-[century] church.
+il futuro|Nel [futuro] voglio vivere in Italia.|In the [future] I want to live in Italy.
+l'idea|Che bella [idea]!|What a good [idea]!
+il modo|Non c'è [modo] di farlo.|There's no [way] to do it.
+la cosa|Ho una [cosa] per te.|I've got a [thing] for you.
+il posto|È un bel [posto].|It's a lovely [place].
+la parte|Da che [parte] è la stazione?|Which [way] is the station?
+la fine|Alla [fine] del film piango sempre.|At the [end] of the film I always cry.
+l'inizio|All'[inizio] è difficile.|At the [beginning] it's hard.
+già|Ho [già] mangiato.|I've [already] eaten.
+ancora|Sei [ancora] qui?|Are you [still] here?
+subito|Arrivo [subito]!|I'm coming [straight away]!
+presto|Mi alzo [presto].|I get up [early].
+tardi|È [tardi], andiamo.|It's [late], let's go.
+dopo|Ci vediamo [dopo].|See you [later].
+prima|[Prima] mangiamo, poi usciamo.|[First] we eat, then we go out.
+poi|Prima studio, [poi] esco.|First I study, [then] I go out.
+mentre|Ascolto la musica [mentre] cucino.|I listen to music [while] I cook.
+fuori|Mangiamo [fuori] stasera.|Let's eat [out] tonight.
+dentro|Il gatto è [dentro].|The cat is [inside].
+sopra|Il libro è [sopra] il tavolo.|The book is [on] the table.
+sotto|Il cane è [sotto] il letto.|The dog is [under] the bed.
+dietro|Il giardino è [dietro] la casa.|The garden is [behind] the house.
+vicino|Abito [vicino] alla stazione.|I live [near] the station.
+dritto|Vada sempre [dritto].|Go [straight on].
+forse|[Forse] piove domani.|[Maybe] it'll rain tomorrow.
+quasi|Sono [quasi] le otto.|It's [nearly] eight.
+troppo|Fa [troppo] caldo.|It's [too] hot.
+allora|[Allora], che facciamo?|[So], what shall we do?
+quindi|Piove, [quindi] resto a casa.|It's raining, [so] I'm staying at home.
+se|[Se] piove, resto a casa.|[If] it rains, I'll stay at home.
+niente|Non ho fatto [niente].|I haven't done [anything].
+tutto|Va [tutto] bene.|[Everything]'s fine.
+ogni|Vado in palestra [ogni] giorno.|I go to the gym [every] day.
+altro|Vuoi un [altro] caffè?|Do you want [another] coffee?
+stesso|Abbiamo lo [stesso] telefono.|We've got the [same] phone.
+noioso|Il film è [noioso].|The film is [boring].
+famoso|È un attore [famoso].|He's a [famous] actor.
+pieno|Il ristorante è [pieno].|The restaurant is [full].
+vuoto|Il frigo è [vuoto].|The fridge is [empty].
+pulito|La cucina è [pulita].|The kitchen is [clean].
+sporco|La macchina è [sporca].|The car is [dirty].
+lungo|È un viaggio [lungo].|It's a [long] journey.
+corto|Ho i capelli [corti].|I have [short] hair.
+largo|Questi pantaloni sono [larghi].|These trousers are [loose].
+veloce|Il treno è molto [veloce].|The train is very [fast].
+lento|Internet è [lento] oggi.|The internet is [slow] today.
+forte|Parla più [forte], per favore.|Speak [louder], please.
+debole|Mi sento [debole].|I feel [weak].
+gratis|L'ingresso è [gratis].|Entry is [free].
+libero|Questo posto è [libero]?|Is this seat [free]?
+malato|Oggi sono [malato].|I'm [ill] today.
+single|Sono [single].|I'm [single].
+grigio|Oggi il cielo è [grigio].|The sky is [grey] today.
+rosa|Ha una borsa [rosa].|She has a [pink] bag.
+viola|Mi piace il [viola].|I like [purple].
+finire|Devo [finire] questo lavoro.|I have [to finish] this work.
+usare|Posso [usare] il bagno?|Can I [use] the toilet?
+pulire|Devo [pulire] la casa.|I have [to clean] the house.
+lavare|Devo [lavare] i piatti.|I have [to wash] the dishes.
+salire|Dobbiamo [salire] al quarto piano.|We have [to go up] to the fourth floor.
+girare|Deve [girare] a destra.|You have [to turn] right.
+volare|Ho paura di [volare].|I'm afraid of [flying].
+morire|Sto per [morire] di fame!|I'm [dying] of hunger!
+vivere|Voglio [vivere] al mare.|I want [to live] by the sea.
+ridere|Mi fai [ridere]!|You make me [laugh]!
+l'adulto|Il biglietto per un [adulto] costa dieci euro.|An [adult] ticket costs ten euros.
+la paura|Ho [paura] dei cani.|I'm [afraid] of dogs.
+la gioia|Che [gioia] vederti!|What a [joy] to see you!
+la rabbia|Non riesco a controllare la [rabbia].|I can't control my [anger].
+il sogno|È il mio [sogno].|It's my [dream].
+la verità|Dimmi la [verità].|Tell me the [truth].
+la bugia|Non dire [bugie]!|Don't tell [lies]!
+l'errore|Ho fatto un [errore].|I made a [mistake].
+lo scopo|Qual è lo [scopo] del viaggio?|What's the [purpose] of the trip?
+la ditta|Lavoro per una [ditta] di Milano.|I work for a [company] in Milan.
+le tasse|Le [tasse] sono alte.|[Taxes] are high.
+il debito|Ho un [debito] con la banca.|I have a [debt] with the bank.
+la legge|È contro la [legge].|It's against the [law].
+il dovere|È il mio [dovere].|It's my [duty].
+la pace|Lasciami in [pace]!|Leave me in [peace]!
+la guerra|La [guerra] è finita.|The [war] is over.
+il mondo|Voglio girare il [mondo].|I want to travel the [world].
+la natura|Amo la [natura].|I love [nature].
+il clima|Il [clima] è mite.|The [climate] is mild.
+la cura|Non c'è una [cura].|There's no [cure].
+la dieta|Sono a [dieta].|I'm on a [diet].
+lo stress|Ho troppo [stress].|I've got too much [stress].
+la rete|Non c'è [rete] qui.|There's no [signal] here.
+il sito|Guarda sul [sito].|Look on the [website].
+i social|Passo troppo tempo sui [social].|I spend too much time on [social media].
+l'arte|Mi interessa l'[arte].|I'm interested in [art].
+il quadro|Che bel [quadro]!|What a lovely [painting]!
+la poesia|Ho scritto una [poesia].|I wrote a [poem].
+la storia|Mi racconti una [storia]?|Will you tell me a [story]?
+l'esame|Domani ho un [esame].|I have an [exam] tomorrow.
+il voto|Ho preso un bel [voto].|I got a good [mark].
+la laurea|Dopo la [laurea] voglio viaggiare.|After my [degree] I want to travel.
+il corso|Faccio un [corso] di italiano.|I'm doing an Italian [course].
+la multa|Ho preso una [multa].|I got a [fine].
+il viale|Camminiamo lungo il [viale].|Let's walk along the [avenue].
+la folla|C'è una gran [folla].|There's a big [crowd].
+la guida|Abbiamo una [guida] in inglese.|We've got a [guide] in English.
+la dogana|Devo passare la [dogana].|I have to go through [customs].
+il volo|Il [volo] è in ritardo.|The [flight] is delayed.
+l'arrivo|L'[arrivo] è previsto alle sei.|[Arrival] is expected at six.
+la tenda|Dormiamo in [tenda].|We're sleeping in a [tent].
+lo zaino|Il mio [zaino] è pesante.|My [rucksack] is heavy.
+la mancia|Lasciamo la [mancia]?|Shall we leave a [tip]?
+il sapore|Ha un [sapore] strano.|It has a strange [taste].
+crudo|Il pesce è [crudo].|The fish is [raw].
+cotto|La pasta è [cotta].|The pasta is [cooked].
+fresco|Il pane è [fresco].|The bread is [fresh].
+dolce|Questo vino è [dolce].|This wine is [sweet].
+salato|La minestra è troppo [salata].|The soup is too [salty].
+amaro|Il caffè è [amaro].|The coffee is [bitter].
+maturo|La banana non è [matura].|The banana isn't [ripe].
+onesto|È un uomo [onesto].|He's an [honest] man.
+geloso|Sei [geloso]?|Are you [jealous]?
+timido|Mio figlio è [timido].|My son is [shy].
+pigro|Oggi sono [pigro].|I'm [lazy] today.
+deluso|Sono [deluso].|I'm [disappointed].
+sicuro|Sei [sicuro]?|Are you [sure]?
+utile|È molto [utile].|It's very [useful].
+antico|È un palazzo [antico].|It's an [old] building.
+comodo|Il divano è [comodo].|The sofa is [comfortable].
+raro|È un caso [raro].|It's a [rare] case.
+strano|Che [strano]!|How [strange]!
+invece|Io prendo il tè, lui [invece] il caffè.|I'm having tea; he's having coffee [instead].
+ormai|[Ormai] è troppo tardi.|It's too late [by now].
+appena|Ti chiamo [appena] arrivo.|I'll call you [as soon as] I arrive.
+eppure|[Eppure] ti ho detto di no.|[And yet] I told you no.
+almeno|[Almeno] prova!|[At least] try!
+circa|Ci vogliono [circa] due ore.|It takes [about] two hours.
+benché|Esco, [benché] piova.|I'm going out, [although] it's raining.

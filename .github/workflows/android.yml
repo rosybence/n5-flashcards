@@ -33,7 +33,7 @@ jobs:
         working-directory: android
         run: |
           set -o pipefail
-          gradle compileJpReleaseJavaWithJavac compileEsReleaseJavaWithJavac --no-daemon --console=plain 2>&1 | tee ../build.log
+          gradle compileJpReleaseJavaWithJavac compileEsReleaseJavaWithJavac compileItReleaseJavaWithJavac --no-daemon --console=plain 2>&1 | tee ../build.log
 
       - name: Signing key
         env:
@@ -52,7 +52,7 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - name: Build both apps
+      - name: Build the apps
         env:
           KS_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         working-directory: android
@@ -77,12 +77,13 @@ jobs:
           mkdir out
           cp android/app/build/outputs/apk/jp/release/app-jp-release.apk out/nihongo.apk
           cp android/app/build/outputs/apk/es/release/app-es-release.apk out/espanol.apk
+          cp android/app/build/outputs/apk/it/release/app-it-release.apk out/italiano.apk
 
       - name: Publish download
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-${{ github.run_number }}
           name: Android apps (build ${{ github.run_number }})
-          body: Install nihongo.apk (日本語) and/or espanol.apk (Español) on your Android phone.
+          body: Install nihongo.apk (日本語), espanol.apk (Español) and/or italiano.apk (Italiano) on your Android phone.
           files: out/*.apk
           make_latest: true

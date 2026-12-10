@@ -1,0 +1,252 @@
+# card (Italian exactly as on the card) | Italian phrase with [target word] | English phrase with [target word]
+io|[Io] sono di Londra.|[I] am from London.
+tu|[Tu] parli inglese?|Do [you] speak English?
+Lei|[Lei] è il professore?|Are [you] the teacher?
+lui|[Lui] lavora in banca.|[He] works in a bank.
+lei|[Lei] abita a Roma.|[She] lives in Rome.
+noi|[Noi] andiamo al mare.|[We] are going to the seaside.
+voi|[Voi] siete italiani?|Are [you] Italian?
+loro|[Loro] sono miei amici.|[They] are my friends.
+l'uomo|L'[uomo] porta un cappello.|The [man] is wearing a hat.
+la donna|La [donna] è nel negozio.|The [woman] is in the shop.
+il bambino|Il [bambino] gioca nel parco.|The [child] is playing in the park.
+la bambina|La [bambina] ha sei anni.|The [little girl] is six years old.
+il ragazzo|Il [ragazzo] è molto alto.|The [boy] is very tall.
+la ragazza|La [ragazza] parla tre lingue.|The [girl] speaks three languages.
+la gente|C'è molta [gente] in strada.|There are a lot of [people] in the street.
+la persona|È una [persona] molto gentile.|He's a very kind [person].
+il padre|Mio [padre] fa il medico.|My [father] is a doctor.
+la madre|Mia [madre] cucina molto bene.|My [mother] cooks very well.
+il figlio|Mio [figlio] ha dieci anni.|My [son] is ten.
+la figlia|Mia [figlia] studia a Milano.|My [daughter] studies in Milan.
+la sorella|Mia [sorella] abita a Napoli.|My [sister] lives in Naples.
+il nonno|Il [nonno] legge il giornale.|[Grandad] is reading the paper.
+la nonna|La [nonna] fa la pasta.|[Grandma] is making pasta.
+il marito|Suo [marito] è italiano.|Her [husband] is Italian.
+la moglie|Mia [moglie] lavora in ospedale.|My [wife] works in a hospital.
+l'amico|Il mio [amico] si chiama Marco.|My [friend] is called Marco.
+l'amica|La mia [amica] è di Firenze.|My [friend] is from Florence.
+il nome|Qual è il tuo [nome]?|What's your [name]?
+il cognome|Il mio [cognome] è Rossi.|My [surname] is Rossi.
+l'età|Non conosco la sua [età].|I don't know her [age].
+la casa|La mia [casa] è piccola.|My [house] is small.
+la camera|La [camera] ha due letti.|The [room] has two beds.
+la cucina|La [cucina] è molto grande.|The [kitchen] is very big.
+il bagno|Il [bagno] è a destra.|The [bathroom] is on the right.
+la porta|Chiudi la [porta], per favore.|Close the [door], please.
+il letto|Il [letto] è comodo.|The [bed] is comfortable.
+il tavolo|Il pane è sul [tavolo].|The bread is on the [table].
+la sedia|Prendi una [sedia].|Take a [chair].
+la chiave|Non trovo la [chiave].|I can't find the [key].
+la scuola|La [scuola] comincia alle otto.|[School] starts at eight.
+la classe|Siamo venti nella [classe].|There are twenty of us in the [class].
+il libro|Questo [libro] è interessante.|This [book] is interesting.
+la penna|Hai una [penna]?|Have you got a [pen]?
+la matita|Scrivo con la [matita].|I write with a [pencil].
+la lezione|La [lezione] finisce alle undici.|The [lesson] ends at eleven.
+la parola|Non conosco questa [parola].|I don't know this [word].
+la lingua|L'italiano è una bella [lingua].|Italian is a beautiful [language].
+l'inglese|Parlo [inglese] e italiano.|I speak [English] and Italian.
+il lavoro|Il mio [lavoro] è interessante.|My [job] is interesting.
+l'ufficio|Sono in [ufficio] fino alle sei.|I'm at the [office] until six.
+il medico|Devo andare dal [medico].|I have to go to the [doctor].
+la città|Roma è una [città] bellissima.|Rome is a beautiful [city].
+il paese|Il mio [paese] è molto piccolo.|My [village] is very small.
+la strada|La [strada] è chiusa.|The [road] is closed.
+la piazza|Ci vediamo in [piazza].|See you in the [square].
+il negozio|Il [negozio] apre alle nove.|The [shop] opens at nine.
+il mercato|Compro la frutta al [mercato].|I buy fruit at the [market].
+la banca|La [banca] è chiusa oggi.|The [bank] is closed today.
+l'albergo|L'[albergo] è vicino alla stazione.|The [hotel] is near the station.
+il bar|Prendiamo un caffè al [bar].|Let's have a coffee at the [café].
+la chiesa|La [chiesa] è molto antica.|The [church] is very old.
+il museo|Il [museo] è chiuso il lunedì.|The [museum] is closed on Mondays.
+il parco|Andiamo al [parco].|Let's go to the [park].
+il mare|D'estate andiamo al [mare].|In summer we go to the [seaside].
+il treno|Il [treno] parte alle tre.|The [train] leaves at three.
+l'autobus|Prendo l'[autobus] per andare al lavoro.|I take the [bus] to work.
+l'aereo|L'[aereo] arriva a mezzogiorno.|The [plane] arrives at midday.
+la valigia|La mia [valigia] è pesante.|My [suitcase] is heavy.
+il cibo|Il [cibo] italiano è buonissimo.|Italian [food] is delicious.
+l'acqua|Vorrei un bicchiere d'[acqua].|I'd like a glass of [water].
+il caffè|Prendo un [caffè], grazie.|I'll have a [coffee], thanks.
+il tè|Preferisco il [tè] al caffè.|I prefer [tea] to coffee.
+il latte|Il [latte] è nel frigo.|The [milk] is in the fridge.
+il vino|Un bicchiere di [vino] rosso, per favore.|A glass of red [wine], please.
+la birra|Una [birra] piccola, per favore.|A small [beer], please.
+il succo|Un [succo] d'arancia, per favore.|An orange [juice], please.
+il pane|Compro il [pane] ogni mattina.|I buy [bread] every morning.
+il burro|Pane e [burro], per favore.|Bread and [butter], please.
+l'uovo|Mangio un [uovo] a colazione.|I eat an [egg] for breakfast.
+la carne|Non mangio la [carne].|I don't eat [meat].
+il pollo|Stasera mangiamo [pollo].|Tonight we're having [chicken].
+il pesce|Il [pesce] è fresco oggi.|The [fish] is fresh today.
+la pasta|Mangio la [pasta] tutti i giorni.|I eat [pasta] every day.
+la pizza|Ordiniamo una [pizza]?|Shall we order a [pizza]?
+il riso|Mi piace il [riso].|I like [rice].
+la frutta|Mangio molta [frutta].|I eat a lot of [fruit].
+la mela|Vuoi una [mela]?|Do you want an [apple]?
+l'arancia|Questa [arancia] è dolce.|This [orange] is sweet.
+la banana|Mangio una [banana] dopo lo sport.|I eat a [banana] after sport.
+la verdura|La [verdura] fa bene.|[Vegetables] are good for you.
+la patata|Una [patata] grande, per favore.|A big [potato], please.
+il sale|Mi passi il [sale]?|Can you pass me the [salt]?
+il pranzo|Il [pranzo] è all'una.|[Lunch] is at one.
+la cena|La [cena] è pronta.|[Dinner] is ready.
+la tazza|Una [tazza] di tè, per favore.|A [cup] of tea, please.
+il piatto|Il [piatto] è caldo.|The [plate] is hot.
+il conto|Posso avere il [conto]?|Can I have the [bill]?
+i soldi|Non ho [soldi].|I haven't got any [money].
+l'euro|Costa un [euro].|It costs one [euro].
+il giorno|Che [giorno] è oggi?|What [day] is it today?
+la notte|Di [notte] fa freddo.|It's cold at [night].
+la mattina|La [mattina] bevo un caffè.|In the [morning] I drink a coffee.
+la sera|La [sera] guardo la TV.|In the [evening] I watch TV.
+il mese|Il [mese] prossimo vado in Italia.|Next [month] I'm going to Italy.
+l'anno|Quest'[anno] studio l'italiano.|This [year] I'm studying Italian.
+l'ora|Il film dura un'[ora].|The film lasts an [hour].
+il minuto|Aspetta un [minuto]!|Wait a [minute]!
+oggi|[Oggi] fa caldo.|It's hot [today].
+domani|Ci vediamo [domani].|See you [tomorrow].
+ieri|[Ieri] sono andato al cinema.|[Yesterday] I went to the cinema.
+adesso|[Adesso] non posso.|I can't [now].
+sempre|Arrivi [sempre] tardi.|You [always] arrive late.
+mai|Non bevo [mai] il caffè.|I [never] drink coffee.
+spesso|Vado [spesso] al cinema.|I [often] go to the cinema.
+lunedì|[Lunedì] ho un esame.|On [Monday] I have an exam.
+martedì|Ci vediamo [martedì].|See you on [Tuesday].
+giovedì|Il [giovedì] vado in palestra.|On [Thursdays] I go to the gym.
+venerdì|[Venerdì] sera usciamo.|On [Friday] evening we're going out.
+sabato|[Sabato] non lavoro.|I don't work on [Saturday].
+gennaio|A [gennaio] fa freddo.|It's cold in [January].
+marzo|Il mio compleanno è a [marzo].|My birthday is in [March].
+aprile|Ad [aprile] piove spesso.|It often rains in [April].
+maggio|A [maggio] vado a Roma.|In [May] I'm going to Rome.
+giugno|La scuola finisce a [giugno].|School finishes in [June].
+luglio|A [luglio] andiamo al mare.|In [July] we go to the seaside.
+agosto|Ad [agosto] fa molto caldo.|It's very hot in [August].
+ottobre|Torno a [ottobre].|I'm coming back in [October].
+uno|Ne ho solo [uno].|I only have [one].
+due|Ho [due] fratelli.|I have [two] brothers.
+tre|Sono le [tre].|It's [three] o'clock.
+quattro|Siamo in [quattro].|There are [four] of us.
+cinque|Il treno parte alle [cinque].|The train leaves at [five].
+sei|Mio figlio ha [sei] anni.|My son is [six].
+sette|Lavoro [sette] ore al giorno.|I work [seven] hours a day.
+otto|Mi alzo alle [otto].|I get up at [eight].
+nove|Il negozio apre alle [nove].|The shop opens at [nine].
+dieci|Costa [dieci] euro.|It costs [ten] euros.
+undici|Mia figlia ha [undici] anni.|My daughter is [eleven].
+dodici|Compro [dodici] uova.|I'm buying [twelve] eggs.
+venti|Ho [venti] anni.|I'm [twenty].
+trenta|Aspetto da [trenta] minuti.|I've been waiting for [thirty] minutes.
+cento|Costa [cento] euro.|It costs [a hundred] euros.
+mille|Costa [mille] euro.|It costs [a thousand] euros.
+il colore|Di che [colore] è?|What [colour] is it?
+rosso|La mia macchina è [rossa].|My car is [red].
+blu|Ho gli occhi [blu].|I have [blue] eyes.
+verde|La porta è [verde].|The door is [green].
+giallo|Il limone è [giallo].|The lemon is [yellow].
+nero|Ho un gatto [nero].|I have a [black] cat.
+bianco|Un bicchiere di vino [bianco].|A glass of [white] wine.
+grande|La casa è molto [grande].|The house is very [big].
+piccolo|Ho un cane [piccolo].|I have a [small] dog.
+nuovo|Ho un telefono [nuovo].|I've got a [new] phone.
+vecchio|Questa macchina è [vecchia].|This car is [old].
+giovane|Mia madre è ancora [giovane].|My mother is still [young].
+bello|Che [bella] giornata!|What a [beautiful] day!
+brutto|Oggi fa [brutto] tempo.|The weather is [bad] today.
+buono|Questo gelato è molto [buono].|This ice cream is really [good].
+cattivo|Il cane non è [cattivo].|The dog isn't [nasty].
+alto|Mio fratello è molto [alto].|My brother is very [tall].
+basso|Sono [bassa] come mia madre.|I'm [short] like my mother.
+caldo|Il caffè è troppo [caldo].|The coffee is too [hot].
+freddo|L'acqua è [fredda].|The water is [cold].
+facile|L'esame è [facile].|The exam is [easy].
+caro|Questo ristorante è [caro].|This restaurant is [expensive].
+felice|Sono molto [felice] oggi.|I'm very [happy] today.
+triste|Perché sei [triste]?|Why are you [sad]?
+stanco|Sono [stanco] dopo il lavoro.|I'm [tired] after work.
+pronto|La cena è [pronta].|Dinner is [ready].
+aperto|Il negozio è [aperto].|The shop is [open].
+chiuso|Il museo è [chiuso] oggi.|The museum is [closed] today.
+qui|Abito [qui] vicino.|I live near [here].
+lì|Il bagno è [lì].|The bathroom is over [there].
+molto|Ti ringrazio [molto].|Thank you [very much].
+poco|Mangio [poco] la sera.|I eat [little] in the evening.
+bene|Parli [bene] l'italiano!|You speak Italian [well]!
+male|Dormo [male].|I sleep [badly].
+anche|Vengo [anche] io.|I'm coming [too].
+ma|È caro, [ma] è buono.|It's expensive, [but] it's good.
+e|Pane [e] formaggio.|Bread [and] cheese.
+o|Caffè [o] tè?|Coffee [or] tea?
+perché|[Perché] studi l'italiano?|[Why] are you studying Italian?
+sì|[Sì], grazie.|[Yes], thanks.
+no|[No], grazie.|[No], thanks.
+grazie|[Grazie] di tutto.|[Thank you] for everything.
+scusa|[Scusa], non ho capito.|[Sorry], I didn't understand.
+scusi|[Scusi], dov'è la stazione?|[Excuse me], where's the station?
+ciao|[Ciao], come stai?|[Hi], how are you?
+chi|[Chi] è quella ragazza?|[Who] is that girl?
+dove|[Dove] abiti?|[Where] do you live?
+quando|[Quando] parti?|[When] are you leaving?
+come|[Come] stai?|[How] are you?
+quanto|[Quanto] costa?|[How much] is it?
+quale|[Quale] preferisci?|[Which] one do you prefer?
+essere|Voglio [essere] medico.|I want [to be] a doctor.
+avere|Vorrei [avere] un cane.|I'd like [to have] a dog.
+fare|Che cosa vuoi [fare] stasera?|What do you want [to do] tonight?
+andare|Devo [andare] a casa.|I have [to go] home.
+venire|Vuoi [venire] con me?|Do you want [to come] with me?
+stare|Preferisco [stare] a casa.|I prefer [to stay] at home.
+parlare|Mi piace [parlare] italiano.|I like [to speak] Italian.
+bere|Vuoi [bere] qualcosa?|Do you want [to drink] something?
+dormire|Ho bisogno di [dormire].|I need [to sleep].
+abitare|Vorrei [abitare] in Italia.|I'd like [to live] in Italy.
+leggere|Mi piace [leggere] a letto.|I like [to read] in bed.
+vedere|Voglio [vedere] il Colosseo.|I want [to see] the Colosseum.
+sentire|Non riesco a [sentire] niente.|I can't [hear] anything.
+capire|È difficile [capire] il dialetto.|It's hard [to understand] the dialect.
+sapere|Vorrei [sapere] la verità.|I'd like [to know] the truth.
+volere|Ho rotto il bicchiere senza [volere].|I broke the glass without [meaning] to.
+potere|Spero di [potere] venire.|I hope [to be able] to come.
+dovere|Odio [dovere] alzarmi presto.|I hate [having to] get up early.
+pagare|Posso [pagare] con la carta?|Can I [pay] by card?
+aprire|Puoi [aprire] la finestra?|Can you [open] the window?
+dare|Mi puoi [dare] una mano?|Can you [give] me a hand?
+dire|Ti devo [dire] una cosa.|I need [to tell] you something.
+cercare|Devo [cercare] un lavoro.|I have [to look for] a job.
+trovare|Non riesco a [trovare] le chiavi.|I can't [find] the keys.
+partire|Domani dobbiamo [partire] presto.|Tomorrow we have [to leave] early.
+tornare|Voglio [tornare] in Italia.|I want [to go back] to Italy.
+uscire|Stasera voglio [uscire].|Tonight I want [to go out].
+entrare|Posso [entrare]?|May I [come in]?
+giocare|I bambini vogliono [giocare].|The children want [to play].
+piacere|Mi [piace] la pizza.|I [like] pizza.
+amare|È bello [amare] qualcuno.|It's lovely [to love] someone.
+il cane|Il mio [cane] si chiama Fido.|My [dog] is called Fido.
+il gatto|Il [gatto] dorme sul divano.|The [cat] is sleeping on the sofa.
+l'animale|Il cane è il mio [animale] preferito.|The dog is my favourite [animal].
+il tempo|Che [tempo] fa oggi?|What's the [weather] like today?
+il sole|Oggi c'è il [sole].|The [sun] is out today.
+la pioggia|Non mi piace la [pioggia].|I don't like the [rain].
+la neve|In montagna c'è la [neve].|There's [snow] in the mountains.
+il vento|C'è molto [vento] oggi.|There's a lot of [wind] today.
+l'estate|D'[estate] fa caldo.|It's hot in [summer].
+l'inverno|L'[inverno] è lungo.|[Winter] is long.
+l'autunno|In [autunno] cadono le foglie.|In [autumn] the leaves fall.
+il corpo|Il nuoto fa bene al [corpo].|Swimming is good for the [body].
+la testa|Mi fa male la [testa].|My [head] hurts.
+l'occhio|Ho qualcosa nell'[occhio].|I've got something in my [eye].
+la bocca|Non parlare con la [bocca] piena.|Don't talk with your [mouth] full.
+la mano|Dammi la [mano].|Give me your [hand].
+il piede|Mi fa male il [piede].|My [foot] hurts.
+i vestiti|Metto i [vestiti] in valigia.|I'm putting my [clothes] in the suitcase.
+le scarpe|Queste [scarpe] sono nuove.|These [shoes] are new.
+la borsa|Ho perso la [borsa].|I've lost my [bag].
+il film|Il [film] comincia alle nove.|The [film] starts at nine.
+la musica|Ascolto [musica] in macchina.|I listen to [music] in the car.
+lo sport|Faccio [sport] tre volte a settimana.|I do [sport] three times a week.
+la festa|Sabato c'è una [festa].|There's a [party] on Saturday.
+il regalo|Questo [regalo] è per te.|This [present] is for you.
+le vacanze|Dove vai in [vacanza]?|Where are you going on [holiday]?

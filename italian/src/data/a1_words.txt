@@ -1,0 +1,322 @@
+# Italian | English | other Italian answers | other English answers | picture
+io|I||me|🙋
+tu|you (informal)||you|👉
+Lei|you (formal)|||🤝
+lui|he|||👨
+lei|she|||👩
+noi|we|||👥
+voi|you (plural)||you all,you guys|👥
+loro|they|||👥
+l'uomo|man|il signore|gentleman|👨
+la donna|woman|la signora|lady|👩
+il bambino|child; little boy|il bimbo|kid|👦
+la bambina|little girl|la bimba|kid|👧
+il ragazzo|boy; young man; boyfriend||lad,guy|👦
+la ragazza|girl; young woman; girlfriend|||👧
+la gente|people|le persone||👥
+la persona|person|||🧑
+la famiglia|family|||👨‍👩‍👧
+il padre|father|~il papà,~il babbo|dad|👨
+la madre|mother|~la mamma|mum,mom|👩
+i genitori|parents|||👨‍👩‍👧
+il figlio|son|||👦
+la figlia|daughter|||👧
+il fratello|brother|||👦
+la sorella|sister|||👧
+il nonno|grandfather|||👴|grandad,grandpa
+la nonna|grandmother|||👵|grandma,granny
+il marito|husband|||🤵
+la moglie|wife|||👰
+l'amico|friend (male)|||🧑‍🤝‍🧑|mate,pal
+l'amica|friend (female)|||🧑‍🤝‍🧑
+il nome|name; first name|||📛
+il cognome|surname|||📛|last name,family name
+l'età|age|||🎂
+l'indirizzo|address|||🏠
+il numero di telefono|phone number|il numero||📞
+il telefono|telephone; phone|||☎️
+il cellulare|mobile phone|il telefonino|cell phone,mobile|📱
+la casa|house; home|||🏠
+l'appartamento|flat; apartment|||🏢
+la camera|room; bedroom|la stanza||🛏️
+la cucina|kitchen; cooking|||🍳
+il bagno|bathroom; toilet; bath|||🛁
+il soggiorno|living room|il salotto|lounge,sitting room|🛋️
+la porta|door|||🚪
+la finestra|window|||🪟
+il letto|bed|||🛏️
+il tavolo|table|la tavola||🍽️
+la sedia|chair|||🪑
+la chiave|key|||🔑
+la scuola|school|||🏫
+l'università|university|||🎓|college
+la classe|class; classroom|||🧑‍🏫
+il professore|teacher (male); professor|il maestro,~il prof||🧑‍🏫
+la professoressa|teacher (female); professor|la maestra,~la prof||👩‍🏫
+lo studente|student (male)|||🧑‍🎓
+la studentessa|student (female)|||👩‍🎓
+il libro|book|||📕
+il quaderno|exercise book; notebook|||📓
+la penna|pen|||🖊️
+la matita|pencil|||✏️
+la lezione|lesson|||📖
+la parola|word|||🔤
+la lingua|language; tongue|||👅
+l'italiano|Italian (language)|||🇮🇹
+l'inglese|English (language)|||🇬🇧
+il lavoro|work; job|||💼
+l'ufficio|office|||🏢
+il medico|doctor|il dottore,la dottoressa||🩺
+il cameriere|waiter|la cameriera|waitress|🧑‍🍳
+la città|city; town|||🏙️
+il paese|country; village|||🏘️
+la strada|road; street|la via||🛣️
+la piazza|square (in a town)|||⛲
+il negozio|shop|||🏪|store
+il supermercato|supermarket|||🛒
+il mercato|market|||🧺
+la banca|bank|||🏦
+l'ospedale|hospital|||🏥
+la farmacia|chemist's; pharmacy|||💊|drugstore
+la stazione|station|||🚉
+l'aeroporto|airport|||✈️
+l'albergo|hotel|l'hotel||🏨
+il ristorante|restaurant|||🍽️
+il bar|café; bar|il caffè||☕
+la chiesa|church|||⛪
+il museo|museum|||🏛️
+il parco|park|||🌳
+la spiaggia|beach|||🏖️
+il mare|sea|||🌊
+la montagna|mountain|||⛰️
+il treno|train|||🚆
+l'autobus|bus|il bus,il pullman|coach|🚌
+la macchina|car|l'auto,l'automobile||🚗
+la bicicletta|bicycle|~la bici|bike|🚲
+l'aereo|plane|||✈️|airplane
+il biglietto|ticket|||🎫
+la valigia|suitcase|||🧳
+il cibo|food|il mangiare||🍲
+l'acqua|water|||💧
+il caffè|coffee|||☕
+il tè|tea|||🍵
+il latte|milk|||🥛
+il vino|wine|||🍷
+la birra|beer|||🍺
+il succo|juice|il succo di frutta||🧃
+il pane|bread|||🍞
+il formaggio|cheese|||🧀
+il burro|butter|||🧈
+l'uovo|egg|||🥚
+la carne|meat|||🥩
+il pollo|chicken|||🍗
+il pesce|fish|||🐟
+il prosciutto|ham|||🍖
+la pasta|pasta|||🍝
+la pizza|pizza|||🍕
+il riso|rice|||🍚
+la frutta|fruit|||🍎
+la mela|apple|||🍎
+l'arancia|orange (fruit)|||🍊
+la banana|banana|||🍌
+la verdura|vegetables|le verdure|veg,veggies|🥦
+l'insalata|salad; lettuce|||🥗
+la patata|potato|||🥔
+il pomodoro|tomato|||🍅
+lo zucchero|sugar|||🍬
+il sale|salt|||🧂
+la colazione|breakfast|||🥐
+il pranzo|lunch|||🥪
+la cena|dinner; supper|||🍽️
+il bicchiere|glass (for drinking)|||🥛
+la tazza|cup; mug|||☕
+il piatto|plate; dish|||🍽️
+la forchetta|fork|||🍴
+il coltello|knife|||🔪
+il cucchiaio|spoon|||🥄
+il conto|bill; check|||🧾
+i soldi|money|il denaro||💶
+l'euro|euro|gli euro||💶
+il giorno|day|la giornata||📅
+la notte|night|||🌙
+la mattina|morning|il mattino||🌅
+il pomeriggio|afternoon|||🌇
+la sera|evening|||🌆
+la settimana|week|||🗓️
+il mese|month|||🗓️
+l'anno|year|||📅
+l'ora|hour; time (o'clock)|||🕒
+il minuto|minute|||⏱️
+oggi|today|||📅
+domani|tomorrow|||📅
+ieri|yesterday|||📅
+adesso|now|ora|right now|⏰
+sempre|always|||🔁
+mai|never; ever|||🚫
+spesso|often|||🔁
+lunedì|Monday|||📅
+martedì|Tuesday|||📅
+mercoledì|Wednesday|||📅
+giovedì|Thursday|||📅
+venerdì|Friday|||📅
+sabato|Saturday|||📅
+domenica|Sunday|||📅
+gennaio|January|||❄️
+febbraio|February|||❄️
+marzo|March|||🌱
+aprile|April|||🌷
+maggio|May|||🌼
+giugno|June|||☀️
+luglio|July|||☀️
+agosto|August|||🏖️
+settembre|September|||🍂
+ottobre|October|||🍂
+novembre|November|||🍁
+dicembre|December|||🎄
+uno|one||1|1️⃣
+due|two||2|2️⃣
+tre|three||3|3️⃣
+quattro|four||4|4️⃣
+cinque|five||5|5️⃣
+sei|six||6|6️⃣
+sette|seven||7|7️⃣
+otto|eight||8|8️⃣
+nove|nine||9|9️⃣
+dieci|ten||10|🔟
+undici|eleven||11|🔢
+dodici|twelve||12|🔢
+venti|twenty||20|🔢
+trenta|thirty||30|🔢
+cinquanta|fifty||50|🔢
+cento|a hundred|100|one hundred,100|💯
+mille|a thousand|1000|one thousand,1000|🔢
+il colore|colour|||🎨|color
+rosso|red|rossa||🔴
+blu|blue|azzurro,azzurra||🔵
+verde|green|||🟢
+giallo|yellow|gialla||🟡
+nero|black|nera||⚫
+bianco|white|bianca||⚪
+grande|big; large|||🐘
+piccolo|small; little|piccola||🐭
+nuovo|new|nuova||✨
+vecchio|old|vecchia||🏚️
+giovane|young|||🧒
+bello|beautiful; nice|bella||🌸|lovely,handsome
+brutto|ugly; bad|brutta||👹
+buono|good; tasty|buona||👍
+cattivo|bad; naughty|cattiva||👎
+alto|tall; high|alta||🦒
+basso|short; low|bassa||📏
+caldo|hot; warm|calda||🔥
+freddo|cold|fredda||🧊
+facile|easy|||✅
+difficile|difficult; hard|||🧩
+caro|expensive; dear|cara||💸
+felice|happy|contento,contenta||😄
+triste|sad|||😢
+stanco|tired|stanca||😮‍💨
+pronto|ready|pronta||✅
+aperto|open|aperta||🔓
+chiuso|closed; shut|chiusa||🔒
+qui|here|qua||📍
+lì|there|là||👉
+molto|very; a lot|tanto||➕
+poco|little; not much|||🤏
+bene|well; fine|||👍
+male|badly; bad|||👎
+anche|also; too|||➕
+ma|but|però||↔️
+e|and|||➕
+o|or|oppure||🔀
+perché|why; because|||❓
+sì|yes|||✅
+no|no|||❌
+grazie|thank you; thanks|grazie mille|thanks a lot|🙏
+per favore|please|per piacere,per cortesia||🙏
+scusa|sorry; excuse me (informal)|scusami||🙇
+scusi|excuse me (formal); sorry|mi scusi||🙇
+ciao|hi; bye (informal)|||👋
+arrivederci|goodbye|~ciao,arrivederLa||👋
+chi|who|||❓
+che cosa|what|cosa,~che||❓
+dove|where|||📍
+quando|when|||⏰
+come|how; like|||❓
+quanto|how much; how many|quanti,quanta,quante||🔢
+quale|which|qual||❓
+essere|to be|||🟰
+avere|to have|||🤲
+fare|to do; to make|||🛠️
+andare|to go|||🚶
+venire|to come|||👋
+stare|to stay; to be (how you are)|||🧍
+parlare|to speak; to talk|||🗣️
+mangiare|to eat|||🍽️
+bere|to drink|||🥤
+dormire|to sleep|||😴
+lavorare|to work|||💼
+studiare|to study|||📚
+abitare|to live (somewhere)|vivere||🏠
+leggere|to read|||📖
+scrivere|to write|||✍️
+ascoltare|to listen (to)|||👂
+guardare|to look at; to watch|||👀
+vedere|to see|||👁️
+sentire|to hear; to feel|||👂
+capire|to understand|||💡
+sapere|to know (a fact); to know how to|||🧠
+conoscere|to know (a person or place); to meet|||🤝
+volere|to want|||🙋
+potere|can; to be able to|||💪
+dovere|must; to have to|||☝️
+comprare|to buy|||🛍️
+pagare|to pay|||💳
+aprire|to open|||🔓
+chiudere|to close; to shut|||🔒
+prendere|to take; to have (food or drink)|||✋
+dare|to give|||🎁
+dire|to say; to tell|||💬
+chiamare|to call|||📞
+chiamarsi|to be called (your name)|||📛
+aspettare|to wait (for)|||⏳
+cercare|to look for|||🔍
+trovare|to find|||🔎
+arrivare|to arrive|||🛬
+partire|to leave (on a journey)|||🛫
+tornare|to come back; to go back|||↩️
+uscire|to go out|||🚪
+entrare|to go in; to come in|||🚪
+cucinare|to cook|||🍳
+giocare|to play (a game or sport)|||⚽
+piacere|to be liked (mi piace = I like)|||👍
+amare|to love|||❤️
+il cane|dog|||🐕
+il gatto|cat|||🐈
+l'animale|animal|||🐾
+il tempo|weather; time|||⛅
+il sole|sun|||☀️
+la pioggia|rain|||🌧️
+la neve|snow|||❄️
+il vento|wind|||💨
+l'estate|summer|||☀️
+l'inverno|winter|||❄️
+la primavera|spring (season)|||🌸
+l'autunno|autumn|||🍂|fall
+il corpo|body|||🧍
+la testa|head|||🙂
+l'occhio|eye|||👁️
+la bocca|mouth|||👄
+la mano|hand|||✋
+il piede|foot|||🦶
+i vestiti|clothes|||👕
+la maglietta|T-shirt|||👕
+i pantaloni|trousers|||👖|pants
+le scarpe|shoes|||👟
+la borsa|bag; handbag|||👜
+il film|film; movie|||🎬
+la musica|music|||🎵
+lo sport|sport|||⚽
+la festa|party; holiday|||🎉
+il regalo|present; gift|||🎁
+le vacanze|holidays; vacation|la vacanza||🏖️

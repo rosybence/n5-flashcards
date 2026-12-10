@@ -1,0 +1,71 @@
+# Italian | English | other Italian answers | other English answers | picture
+buongiorno|good morning; hello|||🌅
+buonasera|good evening; good afternoon|||🌇
+buonanotte|good night|||🌙
+Come stai?|how are you? (informal)|come va?,tutto bene?|how's it going|🙂
+Come sta?|how are you? (formal)|come sta Lei?|how are you|🙂
+Come va?|how's it going?|come stai?,tutto bene?|how are things|🙂
+Sto bene, grazie.|I'm fine, thanks.|bene grazie,benissimo grazie,tutto bene grazie,sto bene|i'm well thanks,i'm good thanks|👍
+E tu?|and you? (informal)|e te?|what about you|👉
+E Lei?|and you? (formal)||what about you|🤝
+Piacere.|nice to meet you|piacere mio,molto piacere,piacere di conoscerti,piacere di conoscerLa,lieto di conoscerLa,lieta di conoscerLa|pleased to meet you|🤝
+Come ti chiami?|what's your name? (informal)|qual è il tuo nome?|what is your name|📛
+Come si chiama?|what's your name? (formal)|qual è il Suo nome?|what is your name|📛
+Mi chiamo…|my name is…|il mio nome è,sono|i'm called,i am|📛
+Di dove sei?|where are you from? (informal)|da dove vieni?|where do you come from|🌍
+Di dov'è?|where are you from? (formal)|da dove viene?|where do you come from|🌍
+Sono inglese.|I'm English.|sono di Londra|i am english|🇬🇧
+Sono britannico.|I'm British.|sono britannica|i am british|🇬🇧
+Quanti anni hai?|how old are you? (informal)|quanti anni ha?|what's your age|🎂
+Ho trent'anni.|I'm thirty (years old).|ho trenta anni,ho 30 anni|i am thirty,i'm 30|🎂
+Parli inglese?|do you speak English? (informal)|parla inglese?,sai l'inglese?|can you speak english|🇬🇧
+Parla inglese?|do you speak English? (formal)|Lei parla inglese?|can you speak english|🇬🇧
+Parlo un po' di italiano.|I speak a little Italian.|parlo un po' l'italiano,parlo un pochino di italiano|i speak some italian|🇮🇹
+Non capisco.|I don't understand.|non ho capito,non ti capisco|i do not understand|🤷
+Può ripetere, per favore?|can you repeat that, please? (formal)|può ripetere?,puoi ripetere?,come scusi?,scusi?|say that again please,again please|🔁
+Puoi ripetere?|can you repeat that? (informal)|puoi ripetere per favore?,come?,~eh?|say that again|🔁
+Più piano, per favore.|more slowly, please|più lentamente per favore,può parlare più piano?,puoi parlare più piano?|slower please,speak slowly please|🐢
+Che cosa vuol dire…?|what does … mean?|cosa vuol dire?,che cosa significa?,cosa significa?|what does it mean|❓
+Come si dice … in italiano?|how do you say … in Italian?|come si dice?|how do you say it in italian|❓
+Non lo so.|I don't know.|non so,~boh|no idea|🤷
+Mi dispiace.|I'm sorry.|scusa,scusi,mi scusi,mi dispiace molto|sorry|🙇
+Prego.|you're welcome|di niente,di nulla,figurati,si figuri|no problem,not at all|😊
+A dopo!|see you later!|ci vediamo dopo,a più tardi|see you|👋
+A domani!|see you tomorrow!|ci vediamo domani|until tomorrow|📅
+Ci vediamo.|see you|ci vediamo presto,a presto|see you around,see you soon|👋
+Buona giornata!|have a good day!|buona giornata anche a te,buona giornata anche a Lei|have a nice day|☀️
+Un tavolo per due, per favore.|a table for two, please|per due per favore,siamo in due|table for two please|🍽️
+Il menù, per favore.|the menu, please|posso avere il menù?,ci porta il menù?|can i have the menu|📜
+Vorrei un caffè, per favore.|I'd like a coffee, please.|un caffè per favore,mi fa un caffè?,prendo un caffè,per me un caffè|a coffee please,can i have a coffee|☕
+Per me una birra.|a beer for me|una birra per favore,per me una birra per favore|i'll have a beer|🍺
+Posso avere un bicchiere d'acqua?|could I have a glass of water?|un bicchiere d'acqua per favore,mi porta un bicchiere d'acqua?|can i have a glass of water,a glass of water please|💧
+Il conto, per favore.|the bill, please|ci porta il conto?,mi porta il conto?,posso avere il conto?|check please,the check please|🧾
+Quanto costa?|how much is it?|quant'è?,quanto viene?|how much does it cost|💶
+Quanto costa questo?|how much is this?|quanto viene questo?|how much does this cost|💶
+È molto caro.|it's very expensive|è troppo caro,è carissimo|it's too expensive|💸
+Posso pagare con la carta?|can I pay by card?|si può pagare con la carta?,accettate carte?,posso pagare con il bancomat?|do you take cards,can i pay with card|💳
+Dov'è il bagno?|where is the toilet?|dove sono i bagni?,dov'è la toilette?,scusi dov'è il bagno?|where's the toilet,where is the bathroom|🚻
+Dov'è la stazione?|where is the station?|dov'è la stazione dei treni?|where's the station|🚉
+È a destra.|it's on the right|a destra,sulla destra|on the right|👉
+È a sinistra.|it's on the left|a sinistra,sulla sinistra|on the left|👈
+Sempre dritto.|straight on|dritto,vada sempre dritto,vai sempre dritto|straight ahead|⬆️
+Che ore sono?|what time is it?|che ora è?,sa che ore sono?|what's the time|🕒
+Sono le tre.|it's three o'clock|sono le 3|it's three,three o'clock|🕒
+È l'una.|it's one o'clock|è l'1|it's one|🕐
+Mi piace il caffè.|I like coffee.|adoro il caffè|i like coffee|☕
+Non mi piace.|I don't like it.|non mi piace per niente,non mi piace molto|i don't like that|👎
+Ho fame.|I'm hungry.|ho molta fame,ho tanta fame|i am hungry|🍽️
+Ho sete.|I'm thirsty.|ho molta sete|i am thirsty|🥤
+Ho freddo.|I'm cold.|ho molto freddo,ho tanto freddo|i am cold|🥶
+Ho caldo.|I'm hot.|ho molto caldo,ho tanto caldo|i am hot|🥵
+Sono stanco.|I'm tired.|sono stanca,sono stanchissimo,sono stanchissima|i am tired|😮‍💨
+Fa caldo.|it's hot (weather)|fa molto caldo,che caldo|it's hot,it is hot|🥵
+Fa freddo.|it's cold (weather)|fa molto freddo,che freddo|it's cold,it is cold|🥶
+Piove.|it's raining|sta piovendo|it is raining|🌧️
+Abito a Londra.|I live in London.|vivo a Londra|i'm living in london|🏙️
+Lavoro in un ufficio.|I work in an office.||i'm working in an office|🏢
+Studio l'italiano.|I'm studying Italian.|sto studiando italiano,studio italiano,imparo l'italiano|i study italian,i'm learning italian|📚
+Salute!|cheers!; bless you!|cin cin|cheers|🥂
+Va bene!|OK!|d'accordo,~ok,~vabbè|okay,all right|👌
+Certo!|of course!|certamente,sicuro,certo che sì|sure|👍
+Che bello!|great!; how nice!|fantastico,~che figata,ottimo,benissimo|that's great,brilliant|🎉

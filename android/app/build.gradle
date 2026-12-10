@@ -49,6 +49,13 @@ android {
             buildConfigField 'String', 'START_URL', '"https://rosybence.github.io/n5-flashcards/spanish/"'
             buildConfigField 'String', 'SCOPE', '"/n5-flashcards/spanish/"'
         }
+        it {
+            dimension 'lang'
+            applicationIdSuffix '.it'
+            resValue 'string', 'app_name', 'Italiano'
+            buildConfigField 'String', 'START_URL', '"https://rosybence.github.io/n5-flashcards/italian/"'
+            buildConfigField 'String', 'SCOPE', '"/n5-flashcards/italian/"'
+        }
     }
 
     compileOptions {
